@@ -2,7 +2,7 @@ export const CONTACT = {
   // facebook.com/<username> or the numeric page ID. Leave "" to hide Messenger.
   messengerUsername: "61596572079097",
   // Include the country code, e.g. +639171234567. Leave "" to hide SMS.
-  smsNumber: "+639XXXXXXXXX",
+  smsNumber: "",
 };
 
 export function messengerUrl(): string | null {

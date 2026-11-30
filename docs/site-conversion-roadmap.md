@@ -216,7 +216,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Barkada 4+1 promo: group of 5 on 299/399, 1 head 50% off; "Opening Treat" wording (Loyalty, ReservationForm, reservation.ts)
 - [ ] Inclusions: unlimited House Iced Tea (299), USDA Beef Belly, bulgogi, cheesy corn, steamed egg (399)
 - [ ] Hero claims: "No Timer", "8+ Sides", "Starts PHP 199"
-- [ ] Reservation contact: Messenger page + phone number set in lib/contact.ts
-- [ ] Set NEXT_PUBLIC_SITE_URL in hosting env (canonical and OG URLs)
-- [ ] BLOCKER (partial): Messenger set (61596572079097); smsNumber in lib/contact.ts still a placeholder (SMS button hidden until set)
+- [x] Reservation contact: Messenger set, SMS off. Test https://m.me/61596572079097 on a phone.
+- [ ] Set SITE_URL in hosting env to the marketing domain (canonical and OG URLs read it)
+- [x] Contact: Messenger only (61596572079097); SMS intentionally off (smsNumber is empty)
 - [x] Lighthouse 100 / 100 / 100 / 100 (a11y fixed)

@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site-data";
+import { ADDRESS_STREET, SITE } from "@/lib/site-data";
 
 export default function JsonLd() {
   const data = {
@@ -9,7 +9,7 @@ export default function JsonLd() {
     priceRange: "\u20B1199-\u20B1499",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "364 National Highway 1, Brgy. Dila",
+      streetAddress: ADDRESS_STREET,
       addressLocality: "Santa Rosa",
       addressRegion: "Laguna",
       addressCountry: "PH",

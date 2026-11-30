@@ -1,11 +1,5 @@
 export const PESO = "\u20B1";
 
-// TODO(phase 8): delete KO once Header, Footer, Hero and BookingDialogs stop importing it.
-export const KO = {
-  samgyupsal: "\uC0BC\uACB9\uC0B4",
-  unlimitedPork: "\uBB34\uD55C\uB9AC\uD544 \uC0BC\uACB9\uC0B4",
-} as const;
-
 // Hours confirmed by owner 2026-11-30. Refill last-call time is UNVERIFIED:
 // do not add or publish one until the owner confirms it.
 export const SITE = {
@@ -21,7 +15,7 @@ export const PROMO_ACTIVE = true;
 
 export const NAV = [
   { href: "#tiers", label: "Menu" },
-  { href: "#banchan", label: "Side Dishes" },
+  { href: "#side-dishes", label: "Side Dishes" },
   { href: "#loyalty", label: "Rewards" },
   { href: "#location", label: "Location" },
 ] as const;

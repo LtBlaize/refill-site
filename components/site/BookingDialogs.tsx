@@ -27,9 +27,6 @@ export function BookingDialog({
     >
       <div className="mb-4 flex items-center justify-between border-b border-gold/30 pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta font-kr text-xs font-black text-white">
-            {"\uACE0\uAE30"}
-          </span>
           <div>
             <h3 id="booking-title" className="font-display text-lg font-extrabold text-charcoal">
               Book a Grill Table

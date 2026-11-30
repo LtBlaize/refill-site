@@ -1,4 +1,4 @@
-import Banchan from "@/components/site/Banchan";
+import SideDishes from "@/components/site/SideDishes";
 import BookingProvider from "@/components/site/BookingProvider";
 import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
@@ -17,7 +17,7 @@ export default function SiteHome() {
       <main className="mx-auto max-w-3xl space-y-10 px-4 pt-5">
         <Hero />
         <TierExplorer />
-        <Banchan />
+        <SideDishes />
         <Loyalty />
         <Location />
         <Footer />

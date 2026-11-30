@@ -22,12 +22,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "SAMGYUPBOB UNLIMITED (\uC0BC\uACB9\uC0B4) | Santa Rosa, Laguna",
-  description: "Unlimited K-BBQ in Brgy. Dila, Santa Rosa, Laguna.",
+  title: "SAMGYUPBOB | Santa Rosa, Laguna",
+  description: "Eat-all-you-can grilled pork, chicken and beef in Brgy. Dila, Santa Rosa, Laguna.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "SAMGYUPBOB UNLIMITED | Santa Rosa, Laguna",
-    description: "Unlimited K-BBQ in Brgy. Dila, Santa Rosa, Laguna.",
+    title: "SAMGYUPBOB | Santa Rosa, Laguna",
+    description: "Eat-all-you-can grilled pork, chicken and beef in Brgy. Dila, Santa Rosa, Laguna.",
     type: "website",
     locale: "en_PH",
   },

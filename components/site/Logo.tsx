@@ -1,6 +1,6 @@
-﻿export default function Logo() {
+export default function Logo() {
   return (
-    <svg viewBox="0 0 120 120" className="h-full w-full drop-shadow-sm" role="img" aria-label="Samgyupbob Unlimited Logo">
+    <svg viewBox="0 0 120 120" className="h-full w-full drop-shadow-sm" role="img" aria-label="Samgyupbob">
       <circle cx="60" cy="60" r="57" fill="#FFFDF9" stroke="#2A1D17" strokeWidth="3.5" />
       <circle cx="60" cy="60" r="51" fill="none" stroke="#D4B483" strokeWidth="2" strokeDasharray="4 3" />
       <g stroke="#EDE4D3" strokeWidth="2.5" strokeLinecap="round">

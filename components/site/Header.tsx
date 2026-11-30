@@ -1,6 +1,6 @@
 import BookButton from "./BookButton";
 import Logo from "./Logo";
-import { KO, NAV, SITE } from "@/lib/site-data";
+import { NAV, SITE } from "@/lib/site-data";
 
 export default function Header() {
   return (
@@ -11,13 +11,9 @@ export default function Header() {
             <Logo />
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-kr text-xs font-black tracking-wider text-terracotta-ink">{KO.samgyupsal}</span>
-              <span className="h-1 w-1 rounded-full bg-gold" />
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-charcoal-muted">Santa Rosa</span>
-            </div>
+            <span className="block text-[11px] font-semibold uppercase tracking-widest text-charcoal-muted">Santa Rosa</span>
             <h1 className="whitespace-nowrap font-display text-lg font-extrabold leading-tight tracking-tight text-charcoal">
-              SAMGYUPBOB <span className="text-terracotta-ink">UNLI</span>
+              SAMGYUPBOB
             </h1>
           </div>
         </a>
@@ -42,4 +38,3 @@ export default function Header() {
     </header>
   );
 }
-

@@ -1,5 +1,5 @@
-﻿import BookButton from "./BookButton";
-import { KO, PESO, SITE, TIERS } from "@/lib/site-data";
+import BookButton from "./BookButton";
+import { PESO, SITE, TIERS } from "@/lib/site-data";
 
 export default function Hero() {
   return (
@@ -20,19 +20,17 @@ export default function Hero() {
 
       <div className="relative z-10 p-6 sm:p-9">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
-          <span className="font-kr text-xs font-bold text-gold">{KO.unlimitedPork}</span>
-          <span className="text-white/40">{"\u2022"}</span>
           <span className="text-xs font-medium text-cream/90">{SITE.branch}</span>
         </div>
 
         <h2 className="mb-3 font-display text-3xl font-black leading-[1.08] tracking-tight text-cream-light sm:text-5xl">
-          KAIN SULIT,
+          EAT ALL
           <br />
-          <span className="text-gold">BUSOG TODO!</span>
+          <span className="text-gold">YOU CAN!</span>
         </h2>
 
         <p className="mb-6 max-w-md text-sm leading-relaxed text-cream/85 sm:text-base">
-          Your favorite unlimited Korean BBQ experience in Santa Rosa, Laguna. Sizzling premium cuts, bottomless banchan, and zero time-limit stress.
+          Eat-all-you-can grilled pork, chicken and beef in Santa Rosa, Laguna. Lettuce, rice and side dishes are refillable with every menu.
         </p>
 
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -46,7 +44,7 @@ export default function Hero() {
             Book a Table
           </BookButton>
           <a href="#tiers" className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 font-display text-base font-bold text-cream-light transition-all hover:bg-white/20 active:scale-[0.98] sm:w-auto">
-            View Unli Tiers
+            View Menus
             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -56,15 +54,15 @@ export default function Hero() {
         <div className="mt-7 grid grid-cols-3 gap-2 border-t border-white/15 pt-5 text-center sm:text-left">
           <div>
             <p className="font-display text-base font-extrabold text-gold sm:text-lg">Starts {PESO}{TIERS[0].price}</p>
-            <p className="text-[11px] text-cream/70">Unli Pork Set</p>
+            <p className="text-[11px] text-cream/70">Pork Menu</p>
           </div>
           <div>
-            <p className="font-display text-base font-extrabold text-cream-light sm:text-lg">8+ Sides</p>
-            <p className="text-[11px] text-cream/70">Refillable Banchan</p>
+            <p className="font-display text-base font-extrabold text-cream-light sm:text-lg">6+ Sides</p>
+            <p className="text-[11px] text-cream/70">Refillable Side Dishes</p>
           </div>
           <div>
-            <p className="font-display text-base font-extrabold text-cream-light sm:text-lg">No Timer</p>
-            <p className="text-[11px] text-cream/70">Chill Barkada Feast</p>
+            <p className="font-display text-base font-extrabold text-cream-light sm:text-lg">4 Menus</p>
+            <p className="text-[11px] text-cream/70">Pork to All Beef</p>
           </div>
         </div>
       </div>

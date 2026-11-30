@@ -186,7 +186,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [x] icon.svg + generated OG image (text only; swap for a real photo later)
 - [ ] Photos (when available) via `next/image` in `public/`
 - [x] Mobile pass: sticky bottom nav, body padding, iOS safe-area inset on booking drawer
-- [ ] Commit
+- [x] Commit
 
 ## Phase 7: Verify and deploy
 - [x] `npm run build` passes (strict TS)
@@ -206,8 +206,8 @@ Reservations: -> CHOSE B (Messenger/SMS)
 
 ## Remaining
 - [x] Phase 5: stamp card decision (kept as labeled preview)
-- [ ] Phase 6 and Phase 7 (above)
-- [ ] Before launch: confirm prices, promos, hours, "last call 9:30 PM" and the kids discount are real (the HTML may have been a mockup)
+- [ ] Phase 7: human checks only (see Status below)
+- [ ] Before launch: owner confirmation list (below; replaces this line)
 
 ## Owner confirmation list (nothing below is verified; the HTML may have been a mockup)
 - [ ] Prices: PHP 199 / 299 / 399 per head; kids 4ft and below at 50% off
@@ -220,3 +220,25 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Set SITE_URL in hosting env to the marketing domain (canonical and OG URLs read it)
 - [x] Contact: Messenger only (61596572079097); SMS intentionally off (smsNumber is empty)
 - [x] Lighthouse 100 / 100 / 100 / 100 (a11y fixed)
+
+## Status as of 2026-11-30
+Code work is complete on branch `marketing-site`. Nothing is merged or deployed.
+
+Commits since Phase 5:
+- a750c61 stamp card labeled as preview, metadata/OG/canonical, robots.ts, JSON-LD
+- 6044af6 safe-area bottom nav, icon.svg, generated OG image
+- 47df56a drawer + body safe-area, owner confirmation list
+- e4c4f49 a11y: contrast token (terracotta-ink), stamp button names; metadataBase reads SITE_URL; placeholder contacts hidden
+- 39554a3 / a87be62 Messenger page ID set (61596572079097); SMS intentionally off
+
+Verified: `tsc` clean, `next build` passes, `/` indexable with canonical + OG + JSON-LD, `/r/*` noindex, robots.txt blocks `/r/` and `/api/`, Lighthouse 99/100/100/100 (mobile and desktop).
+
+Still open:
+- You: open https://m.me/61596572079097 on a phone (must be a Facebook Page that accepts messages)
+- You: visual compare vs original HTML at 390px and 1280px (tier cards known tight)
+- You: refill regression on /r/<token> (real order, invalid token, closed table, status polling)
+- You: booking form on a real phone (Messenger copies the message, opens chat)
+- Owner: confirm every item in the owner list above; copy gets edited to match their answers
+- Owner/you: marketing domain, then set SITE_URL in hosting env (currently refill.fluxpoint-os.com in .env.local)
+- Deferred: real photos via next/image (OG image and icon are text/vector placeholders)
+- Last: merge `marketing-site` and deploy. QR codes only need reprinting if the domain changes.

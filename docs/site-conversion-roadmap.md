@@ -251,9 +251,9 @@ Source of truth: the owner's printed menu poster (2026-11-30). It replaces the H
 - [ ] Sides per poster: all tiers refill lettuce, rice and side dishes. 199 and 299: cheese 1 serving. 299 also: enoki 1 serving. 379 and 499: cheese and enoki refillable.
 - [ ] Side dishes (9): Tofu, Pipino, Kimchi, Fishcake, Potato Marble, Corn, Sweet Banana, Atchara, Japchae. Hero says "6+ Sides".
 - [ ] Remove the "No Timer" claim.
-- [ ] Remove the word "Unli" from site copy (confirm scope, see Questions).
-- [ ] Nothing Korean: no Hangul, no Korean font, no Korean-language labels.
-- [ ] New logo (owner logo from the poster).
+- [ ] Brand name is "SAMGYUPBOB" only. No "Unlimited" or "Unli" in the name: page title, header, footer, JSON-LD name, OG image, logo, alt text.
+- [ ] Nothing Korean: no Hangul, no Korean font, no Korean labels, and no "Korean", "K-BBQ" or "Korean BBQ" wording anywhere (copy, SEO title/description, JSON-LD, alt text, OG image). Kimchi and Japchae stay only as side dish names the owner listed.
+- [ ] New logo from the poster, edited: remove the "UNLIMITED" line and the red Hangul stamp. Logo shows SAMGYUPBOB only.
 - [ ] Promo: 50% off for the first 50 customers replaces Barkada 4+1.
 - [ ] Loyalty card: 100 cards, 12 stamps, rewards on stamp 6 and stamp 12.
 - [ ] Theme aligned to the poster.
@@ -267,15 +267,15 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [ ] BillEstimator.tsx: 4-tier dropdown; remove kids stepper and kids discount; remove "No hidden service charge".
 - [ ] Banchan.tsx: rename section to Side Dishes; 9 cards from the list above; drop Steamed Egg, Cheesy Corn, Ssamjang; drop Korean-name labels; update nav link text in Header and MobileNav.
 - [ ] Hero.tsx: remove Hangul badge, "unlimited Korean BBQ" copy, "No Timer", "8+ Sides". Stats: Starts PHP 199 / 6+ Sides / 4 Menus. Tagline "Eat All You Can!" is on the poster.
-- [ ] Header.tsx, Footer.tsx, MobileNav.tsx: remove Hangul, "UNLI" in the title, and "Stamp Card" nav label if renamed.
+- [ ] Header.tsx, Footer.tsx, MobileNav.tsx: remove Hangul, remove "UNLI"/"UNLIMITED" (brand reads SAMGYUPBOB), rename nav links to match (Menu, Side Dishes, Rewards, Location).
 - [ ] Logo.tsx: replace SVG with the owner logo via next/image (needs the file).
 - [ ] Loyalty.tsx: new promo copy, 50% off first 50 customers. Add a PROMO_ACTIVE flag in site-data so it can be switched off when the 50 are gone (the site cannot count customers).
 - [ ] StampCard.tsx: 12 stamps, rewards on 6 and 12, plain mark instead of Hangul stamp, wording per owner answers.
 - [ ] reservation.ts / ReservationForm.tsx: tier options (4), PROMO_VALUE and the message text, remove Hangul badge.
 - [ ] BookingDialogs.tsx: remove Hangul badge in the drawer header.
-- [ ] layout.tsx: remove Hangul from title, remove Noto_Sans_KR font; site.css: remove --font-kr.
-- [ ] JsonLd.tsx: priceRange PHP 199-499; servesCuisine wording per Questions.
-- [ ] icon.svg + opengraph-image.tsx: new logo, remove "UNLIMITED K-BBQ" text.
+- [ ] layout.tsx: title "SAMGYUPBOB | Santa Rosa, Laguna"; description "Eat-all-you-can grilled pork, chicken and beef in Brgy. Dila, Santa Rosa, Laguna." (no Hangul, no "Unlimited", no "K-BBQ"); remove Noto_Sans_KR font; site.css: remove --font-kr.
+- [ ] JsonLd.tsx: name "Samgyupbob", priceRange PHP 199-499, servesCuisine "Grilled pork, chicken and beef" (no "Korean").
+- [ ] icon.svg + opengraph-image.tsx: new logo, text "SAMGYUPBOB" and "Eat All You Can!" only (no "UNLIMITED K-BBQ").
 - [ ] Verify no Hangul left: grep for '\\u(A[C-F]|[B-C][0-9A-F]|D[0-7])[0-9A-F]{2}' and for raw Hangul characters in app, components, lib.
 
 ### Theme (align to poster)
@@ -286,12 +286,12 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [ ] Re-check at 390px and 1280px.
 
 ### Needed from owner / you
-- [ ] Logo file (transparent PNG or SVG). The poster logo has a small red Hangul stamp: need a version without it, or crop it.
+- [ ] Logo file (transparent PNG or SVG) WITHOUT "UNLIMITED" and WITHOUT the red Hangul stamp. If only the poster exists, I crop the logo and the owner approves it.
 - [ ] Poster original (high-res) and permission to use its artwork; any food photos. Put in public/.
 
 ### Questions (answers change the copy)
-- [ ] "No unli": drop the "Unli" shorthand only, or the word "Unlimited" everywhere? The poster logo itself says UNLIMITED and each price badge says UNLI. Plan: remove "Unli" in copy, keep the logo as is, use "Eat All You Can".
-- [ ] "Nothing Korean": does it also cover "Korean BBQ" / "K-BBQ" wording? Plan: remove those too; keep Kimchi and Japchae because the owner listed them.
+- [x] RESOLVED: "Unli" is removed from the brand name only. Open: the poster price badges say "UNLI 199"; keep that menu wording or switch to "Eat All You Can" on the tier cards? Plan: use "Eat All You Can" so the word is gone from the site entirely, unless the owner wants it.
+- [x] RESOLVED: nothing Korean anywhere. Open: Kimchi and Japchae are Korean dishes the owner listed; plan keeps them as plain side dish names with no Korean labels. Say if they should go.
 - [ ] Loyalty: what are the rewards on stamp 6 and 12? How is a stamp earned (per visit or per spend)? Is the site card just an explainer of the physical card?
 - [ ] Promo: 50% off what (per head, all tiers, dine-in only)? Start and end date? Who decides when the first 50 are used up?
 - [ ] Kids discount: removed because it is not on the poster. Confirm.

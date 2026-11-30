@@ -242,3 +242,57 @@ Still open:
 - Owner/you: marketing domain, then set SITE_URL in hosting env (currently refill.fluxpoint-os.com in .env.local)
 - Deferred: real photos via next/image (OG image and icon are text/vector placeholders)
 - Last: merge `marketing-site` and deploy. QR codes only need reprinting if the domain changes.
+
+## Phase 8: Owner menu + brand update (planned, nothing built yet)
+Source of truth: the owner's printed menu poster (2026-11-30). It replaces the HTML mockup for prices, tiers, inclusions, promo and branding. The old "Owner confirmation list" items on tiers, inclusions, Hero claims and the 4+1 promo are superseded by this phase.
+
+### Decided
+- [ ] Four menus (poster prices): PHP 199 Pork / 299 Pork and Chicken / 379 Pork, Chicken and Beef / 499 All Beef. 379 and 499 replace the old 399.
+- [ ] Sides per poster: all tiers refill lettuce, rice and side dishes. 199 and 299: cheese 1 serving. 299 also: enoki 1 serving. 379 and 499: cheese and enoki refillable.
+- [ ] Side dishes (9): Tofu, Pipino, Kimchi, Fishcake, Potato Marble, Corn, Sweet Banana, Atchara, Japchae. Hero says "6+ Sides".
+- [ ] Remove the "No Timer" claim.
+- [ ] Remove the word "Unli" from site copy (confirm scope, see Questions).
+- [ ] Nothing Korean: no Hangul, no Korean font, no Korean-language labels.
+- [ ] New logo (owner logo from the poster).
+- [ ] Promo: 50% off for the first 50 customers replaces Barkada 4+1.
+- [ ] Loyalty card: 100 cards, 12 stamps, rewards on stamp 6 and stamp 12.
+- [ ] Theme aligned to the poster.
+
+### Remove (not on the poster, unverified)
+Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; honey butter / yangnyeom / garlic soy flavor names; ssamjang and dips card; kids 50% discount; "No hidden service charge"; "8+ Sides"; "No Timer"; Barkada 4+1 and "Opening Treat" wording.
+
+### Work items by file
+- [ ] tier-data.ts / lib/site-data.ts: 4 tiers, poster names, prices, side rules. Tier type 199|299|379|499.
+- [ ] TierExplorer.tsx: 4 tiers (tabs grid-cols-3 becomes 4 or 2x2). Layout like the poster: one row per tier with a big price badge, instead of 3 narrow cards in the 768px column.
+- [ ] BillEstimator.tsx: 4-tier dropdown; remove kids stepper and kids discount; remove "No hidden service charge".
+- [ ] Banchan.tsx: rename section to Side Dishes; 9 cards from the list above; drop Steamed Egg, Cheesy Corn, Ssamjang; drop Korean-name labels; update nav link text in Header and MobileNav.
+- [ ] Hero.tsx: remove Hangul badge, "unlimited Korean BBQ" copy, "No Timer", "8+ Sides". Stats: Starts PHP 199 / 6+ Sides / 4 Menus. Tagline "Eat All You Can!" is on the poster.
+- [ ] Header.tsx, Footer.tsx, MobileNav.tsx: remove Hangul, "UNLI" in the title, and "Stamp Card" nav label if renamed.
+- [ ] Logo.tsx: replace SVG with the owner logo via next/image (needs the file).
+- [ ] Loyalty.tsx: new promo copy, 50% off first 50 customers. Add a PROMO_ACTIVE flag in site-data so it can be switched off when the 50 are gone (the site cannot count customers).
+- [ ] StampCard.tsx: 12 stamps, rewards on 6 and 12, plain mark instead of Hangul stamp, wording per owner answers.
+- [ ] reservation.ts / ReservationForm.tsx: tier options (4), PROMO_VALUE and the message text, remove Hangul badge.
+- [ ] BookingDialogs.tsx: remove Hangul badge in the drawer header.
+- [ ] layout.tsx: remove Hangul from title, remove Noto_Sans_KR font; site.css: remove --font-kr.
+- [ ] JsonLd.tsx: priceRange PHP 199-499; servesCuisine wording per Questions.
+- [ ] icon.svg + opengraph-image.tsx: new logo, remove "UNLIMITED K-BBQ" text.
+- [ ] Verify no Hangul left: grep for '\\u(A[C-F]|[B-C][0-9A-F]|D[0-7])[0-9A-F]{2}' and for raw Hangul characters in app, components, lib.
+
+### Theme (align to poster)
+- [ ] Look: parchment cream background; dark brown brush-stroke price banners with cream numerals; caramel label bands; illustrated grill pans; ornate corner brackets; brush-script tagline.
+- [ ] Palette: sample exact colors from the poster file (eyedropper). Move the accent from terracotta red to brown and caramel; keep red only as a small beef accent.
+- [ ] Fonts: chunky rounded display for prices plus a brush script for the tagline; drop Outfit and Noto KR if replaced.
+- [ ] Contrast: caramel text on cream usually fails 4.5:1. Use dark brown for text, caramel for backgrounds. Re-run Lighthouse after (a11y was 100).
+- [ ] Re-check at 390px and 1280px.
+
+### Needed from owner / you
+- [ ] Logo file (transparent PNG or SVG). The poster logo has a small red Hangul stamp: need a version without it, or crop it.
+- [ ] Poster original (high-res) and permission to use its artwork; any food photos. Put in public/.
+
+### Questions (answers change the copy)
+- [ ] "No unli": drop the "Unli" shorthand only, or the word "Unlimited" everywhere? The poster logo itself says UNLIMITED and each price badge says UNLI. Plan: remove "Unli" in copy, keep the logo as is, use "Eat All You Can".
+- [ ] "Nothing Korean": does it also cover "Korean BBQ" / "K-BBQ" wording? Plan: remove those too; keep Kimchi and Japchae because the owner listed them.
+- [ ] Loyalty: what are the rewards on stamp 6 and 12? How is a stamp earned (per visit or per spend)? Is the site card just an explainer of the physical card?
+- [ ] Promo: 50% off what (per head, all tiers, dine-in only)? Start and end date? Who decides when the first 50 are used up?
+- [ ] Kids discount: removed because it is not on the poster. Confirm.
+- [ ] Still unverified, not on the poster: hours 11AM-10PM, last call 9:30 PM, address.

@@ -212,7 +212,8 @@ Reservations: -> CHOSE B (Messenger/SMS)
 ## Owner confirmation list (nothing below is verified; the HTML may have been a mockup)
 - [ ] Prices: PHP 199 / 299 / 399 per head; kids 4ft and below at 50% off
 - [ ] "No hidden service charge" (BillEstimator)
-- [ ] Hours 11AM-10PM daily; "Last call for grill refills at 9:30 PM" (Location). Also in JSON-LD.
+- [x] Hours: 4:00 PM-12:00 AM daily (set 2026-11-30). Update site-data.ts, Location.tsx and JsonLd.tsx (opens 16:00, closes 24:00). Remove the old last-call line everywhere.
+- [ ] Refill last-call time: UNVERIFIED - owner confirmation required. Publish no last-call time anywhere (Location, JSON-LD, OG image, booking message). Do not assume 11:00 PM because closing is midnight.
 - [ ] Barkada 4+1 promo: group of 5 on 299/399, 1 head 50% off; "Opening Treat" wording (Loyalty, ReservationForm, reservation.ts)
 - [ ] Inclusions: unlimited House Iced Tea (299), USDA Beef Belly, bulgogi, cheesy corn, steamed egg (399)
 - [ ] Hero claims: "No Timer", "8+ Sides", "Starts PHP 199"
@@ -295,4 +296,4 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [ ] Loyalty: what are the rewards on stamp 6 and 12? How is a stamp earned (per visit or per spend)? Is the site card just an explainer of the physical card?
 - [ ] Promo: 50% off what (per head, all tiers, dine-in only)? Start and end date? Who decides when the first 50 are used up?
 - [ ] Kids discount: removed because it is not on the poster. Confirm.
-- [ ] Still unverified, not on the poster: hours 11AM-10PM, last call 9:30 PM, address.
+- [x] RESOLVED 2026-11-30: hours 4:00 PM-12:00 AM daily; address kept as is for now. Last-call time is tracked separately above as UNVERIFIED.

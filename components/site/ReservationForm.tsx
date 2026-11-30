@@ -8,6 +8,7 @@ import {
   TIME_SLOTS,
   buildMessage,
   todayISO,
+  tierValue,
   type FormDefaults,
 } from "@/lib/reservation";
 import { PROMO_ACTIVE } from "@/lib/site-data";
@@ -26,7 +27,7 @@ export default function ReservationForm({
   variant: "inline" | "modal";
   defaults: FormDefaults;
 }) {
-  const { submit } = useBooking();
+  const { submit, selectedTier } = useBooking();
   const inline = variant === "inline";
 
   const [name, setName] = useState("");
@@ -46,6 +47,11 @@ export default function ReservationForm({
     setToday(t);
     setDate((d) => d || t);
   }, []);
+
+  // The inline form follows the menu picked in the menu section.
+  useEffect(() => {
+    if (inline) setTier(tierValue(selectedTier));
+  }, [inline, selectedTier]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

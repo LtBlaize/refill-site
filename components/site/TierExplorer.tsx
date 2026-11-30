@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, type KeyboardEvent } from "react";
 import BillEstimator from "./BillEstimator";
 import BookButton from "./BookButton";
+import { useBooking } from "./booking-context";
 import Photo from "./Photo";
 import type { PhotoKey } from "@/lib/photos";
 import { PESO } from "@/lib/site-data";
@@ -39,7 +40,7 @@ function Features({ items }: { items: readonly string[] }) {
 }
 
 export default function TierExplorer() {
-  const [tier, setTier] = useState<TierPrice>(299);
+  const { selectedTier: tier, setSelectedTier: setTier } = useBooking();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const order = TIER_CARDS.map((c) => c.price);
   const active = TIER_CARDS.find((c) => c.price === tier) ?? TIER_CARDS[0];

@@ -11,22 +11,28 @@ import {
   type ReservationInput,
   type ReservationRequest,
 } from "@/lib/reservation";
+import type { TierPrice } from "@/lib/tier-data";
 
 export default function BookingProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [defaults, setDefaults] = useState<FormDefaults>(DEFAULT_FORM);
   const [request, setRequest] = useState<ReservationRequest | null>(null);
+  // The menu picked in the menu section. Reserve buttons without an explicit menu use it.
+  const [selectedTier, setSelectedTier] = useState<TierPrice>(299);
 
-  const open = useCallback((o: OpenOptions = {}) => {
-    setDefaults({
-      tier: o.promo ?? tierValue(o.tier ?? 299),
-      adults: o.adults ?? DEFAULT_FORM.adults,
-      kids: o.kids ?? DEFAULT_FORM.kids,
-    });
-    setFormKey((k) => k + 1); // remount the form so it picks up the new defaults
-    setIsOpen(true);
-  }, []);
+  const open = useCallback(
+    (o: OpenOptions = {}) => {
+      setDefaults({
+        tier: o.promo ?? tierValue(o.tier ?? selectedTier),
+        adults: o.adults ?? DEFAULT_FORM.adults,
+        kids: o.kids ?? DEFAULT_FORM.kids,
+      });
+      setFormKey((k) => k + 1); // remount the form so it picks up the new defaults
+      setIsOpen(true);
+    },
+    [selectedTier],
+  );
 
   const submit = useCallback(async (input: ReservationInput) => {
     setIsOpen(false);
@@ -36,7 +42,10 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
   const closeBooking = useCallback(() => setIsOpen(false), []);
   const closeRequest = useCallback(() => setRequest(null), []);
 
-  const api = useMemo(() => ({ open, submit }), [open, submit]);
+  const api = useMemo(
+    () => ({ open, submit, selectedTier, setSelectedTier }),
+    [open, submit, selectedTier],
+  );
 
   return (
     <BookingContext.Provider value={api}>

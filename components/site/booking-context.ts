@@ -9,6 +9,8 @@ export type OpenOptions = { tier?: TierPrice; adults?: number; kids?: number; pr
 export type BookingApi = {
   open: (options?: OpenOptions) => void;
   submit: (input: ReservationInput) => Promise<void>;
+  selectedTier: TierPrice;
+  setSelectedTier: (t: TierPrice) => void;
 };
 
 export const BookingContext = createContext<BookingApi | null>(null);

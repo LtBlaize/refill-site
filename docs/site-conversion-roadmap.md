@@ -254,18 +254,18 @@ Source of truth: the owner's printed menu poster (2026-11-30). It replaces the H
 - [ ] Remove the "No Timer" claim.
 - [ ] Brand name is "SAMGYUPBOB" only. No "Unlimited" or "Unli" in the name: page title, header, footer, JSON-LD name, OG image, logo, alt text.
 - [ ] Nothing Korean: no Hangul, no Korean font, no Korean labels, and no "Korean", "K-BBQ" or "Korean BBQ" wording anywhere (copy, SEO title/description, JSON-LD, alt text, OG image). Kimchi and Japchae stay only as side dish names the owner listed.
-- [ ] New logo from the poster, edited: remove the "UNLIMITED" line and the red Hangul stamp. Logo shows SAMGYUPBOB only.
+- [ ] Logo: use the poster logo exactly as is (owner decision 2026-11-30), including its "UNLIMITED" line and red Hangul stamp. This is the only place they appear; all site text, alt text, JSON-LD and OG text say SAMGYUPBOB only.
 - [ ] Promo: 50% off for the first 50 customers replaces Barkada 4+1.
 - [ ] Loyalty card: 100 cards, 12 stamps, rewards on stamp 6 and stamp 12.
 - [ ] Theme aligned to the poster.
 
 ### Remove (not on the poster, unverified)
-Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; honey butter / yangnyeom / garlic soy flavor names; ssamjang and dips card; kids 50% discount; "No hidden service charge"; "8+ Sides"; "No Timer"; Barkada 4+1 and "Opening Treat" wording.
+Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; honey butter / yangnyeom / garlic soy flavor names; ssamjang and dips card; "No hidden service charge"; "8+ Sides"; "No Timer"; Barkada 4+1 and "Opening Treat" wording.
 
 ### Work items by file
 - [ ] tier-data.ts / lib/site-data.ts: 4 tiers, poster names, prices, side rules. Tier type 199|299|379|499.
 - [ ] TierExplorer.tsx: 4 tiers (tabs grid-cols-3 becomes 4 or 2x2). Layout like the poster: one row per tier with a big price badge, instead of 3 narrow cards in the 768px column.
-- [ ] BillEstimator.tsx: 4-tier dropdown; remove kids stepper and kids discount; remove "No hidden service charge".
+- [ ] BillEstimator.tsx: 4-tier dropdown; KEEP kids stepper at 50% off (kids 4ft and below) on all tiers; remove "No hidden service charge".
 - [ ] Banchan.tsx: rename section to Side Dishes; 9 cards from the list above; drop Steamed Egg, Cheesy Corn, Ssamjang; drop Korean-name labels; update nav link text in Header and MobileNav.
 - [ ] Hero.tsx: remove Hangul badge, "unlimited Korean BBQ" copy, "No Timer", "8+ Sides". Stats: Starts PHP 199 / 6+ Sides / 4 Menus. Tagline "Eat All You Can!" is on the poster.
 - [ ] Header.tsx, Footer.tsx, MobileNav.tsx: remove Hangul, remove "UNLI"/"UNLIMITED" (brand reads SAMGYUPBOB), rename nav links to match (Menu, Side Dishes, Rewards, Location).
@@ -287,7 +287,7 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [ ] Re-check at 390px and 1280px.
 
 ### Needed from owner / you
-- [ ] Logo file (transparent PNG or SVG) WITHOUT "UNLIMITED" and WITHOUT the red Hangul stamp. If only the poster exists, I crop the logo and the owner approves it.
+- [ ] Logo file (transparent PNG or SVG), unedited. The screenshot is too small (about 436px wide) for header and OG use, so get the original from the owner.
 - [ ] Poster original (high-res) and permission to use its artwork; any food photos. Put in public/.
 
 ### Questions (answers change the copy)
@@ -295,5 +295,5 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [x] RESOLVED: nothing Korean anywhere. Open: Kimchi and Japchae are Korean dishes the owner listed; plan keeps them as plain side dish names with no Korean labels. Say if they should go.
 - [ ] Loyalty: what are the rewards on stamp 6 and 12? How is a stamp earned (per visit or per spend)? Is the site card just an explainer of the physical card?
 - [ ] Promo: 50% off what (per head, all tiers, dine-in only)? Start and end date? Who decides when the first 50 are used up?
-- [ ] Kids discount: removed because it is not on the poster. Confirm.
+- [x] RESOLVED 2026-11-30: keep kids 50% off for now. Still not on the poster, so keep it on the owner confirmation list.
 - [x] RESOLVED 2026-11-30: hours 4:00 PM-12:00 AM daily; address kept as is for now. Last-call time is tracked separately above as UNVERIFIED.

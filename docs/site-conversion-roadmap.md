@@ -276,7 +276,7 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [x] BookingDialogs.tsx: remove Hangul badge in the drawer header.
 - [x] layout.tsx: title "SAMGYUPBOB | Santa Rosa, Laguna"; description "Eat-all-you-can grilled pork, chicken and beef in Brgy. Dila, Santa Rosa, Laguna." (no Hangul, no "Unlimited", no "K-BBQ"); remove Noto_Sans_KR font; site.css: remove --font-kr.
 - [x] JsonLd.tsx: name "Samgyupbob", priceRange PHP 199-499, servesCuisine "Grilled pork, chicken and beef" (no "Korean").
-- [ ] icon.svg + opengraph-image.tsx: new logo, text "SAMGYUPBOB" and "Eat All You Can!" only (no "UNLIMITED K-BBQ").
+- [x] icon.svg + opengraph-image.tsx (2026-12-01): OG image uses the poster logo on cream with "Eat All You Can!" and the location; icon is a plain S mark (swap for a vector logo mark later).
 - [x] Verify no Hangul left: grep for '\\u(A[C-F]|[B-C][0-9A-F]|D[0-7])[0-9A-F]{2}' and for raw Hangul characters in app, components, lib. (code clean 2026-11-30; logo image excluded)
 
 ### Theme (align to poster)
@@ -304,7 +304,7 @@ Verified on a production build: tsc clean, next build passes, Lighthouse mobile 
 
 Still open, code (optional polish):
 - [ ] Theme extras from the poster: brush-script tagline font, chunky price font, brush-stroke price banners, corner brackets, illustrated grill pans
-- [ ] opengraph-image.tsx is text only (no logo); icon.svg is the old drawn mark, recolored only
+- [x] opengraph-image.tsx now has the logo; icon.svg is a plain S mark (done 2026-12-01)
 - [ ] Real food photos via next/image, plus the poster original (high-res) and permission to use its artwork
 - [ ] Tofu icon is a plain white square emoji; swap for real art when available
 

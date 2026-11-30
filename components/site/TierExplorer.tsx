@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Caveat_Brush } from "next/font/google";
+import { Caveat_Brush, Lilita_One } from "next/font/google";
 import BillEstimator from "./BillEstimator";
 import BookButton from "./BookButton";
 import { PESO } from "@/lib/site-data";
 import { TIER_CARDS, type TierPrice } from "@/lib/tier-data";
 
 const brush = Caveat_Brush({ subsets: ["latin"], weight: "400" });
+const chunky = Lilita_One({ subsets: ["latin"], weight: "400" });
 
 export default function TierExplorer() {
   const [tier, setTier] = useState<TierPrice>(299);
@@ -64,10 +65,7 @@ export default function TierExplorer() {
                   Eat All You Can
                 </span>
                 <span aria-hidden="true" className="my-1.5 h-1 w-10 rounded-full bg-gold-dark" />
-                <span className="whitespace-nowrap font-display text-[2rem] font-extrabold leading-none tracking-tight text-cream-light sm:text-5xl">
-                  {PESO}
-                  {c.price}
-                </span>
+                <span className="whitespace-nowrap font-display text-[2rem] font-extrabold leading-none tracking-tight text-cream-light sm:text-5xl"><span className="font-display font-extrabold">{PESO}</span><span className={`${chunky.className} font-normal`}>{c.price}</span></span>
                 <span className="mt-1.5 text-[10px] font-semibold text-cream/60">/ person</span>
               </div>
 

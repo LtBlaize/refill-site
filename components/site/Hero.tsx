@@ -1,5 +1,5 @@
 import BookButton from "./BookButton";
-import { PESO, SITE, TIERS } from "@/lib/site-data";
+import { PESO, SIDE_DISHES, SITE, TIERS } from "@/lib/site-data";
 
 export default function Hero() {
   return (
@@ -23,11 +23,11 @@ export default function Hero() {
           <span className="text-xs font-medium text-cream/90">{SITE.branch}</span>
         </div>
 
-        <h2 className="mb-3 font-display text-3xl font-black leading-[1.08] tracking-tight text-cream-light sm:text-5xl">
+        <h1 className="mb-3 font-display text-3xl font-black leading-[1.08] tracking-tight text-cream-light sm:text-5xl">
           EAT ALL
           <br />
           <span className="text-gold">YOU CAN!</span>
-        </h2>
+        </h1>
 
         <p className="mb-6 max-w-md text-sm leading-relaxed text-cream/85 sm:text-base">
           Eat-all-you-can grilled pork, chicken and beef in Santa Rosa, Laguna. Lettuce, rice and side dishes are refillable with every menu.
@@ -53,11 +53,11 @@ export default function Hero() {
 
         <div className="mt-7 grid grid-cols-3 gap-2 border-t border-white/15 pt-5 text-center sm:text-left">
           <div>
-            <p className="font-display text-base font-extrabold text-gold sm:text-lg">Starts {PESO}{TIERS[0].price}</p>
+            <p className="font-display text-base font-extrabold text-caramel-tint sm:text-lg">Starts {PESO}{TIERS[0].price}</p>
             <p className="text-[11px] text-cream/70">Pork Menu</p>
           </div>
           <div>
-            <p className="font-display text-base font-extrabold text-cream-light sm:text-lg">6+ Sides</p>
+            <p className="font-display text-base font-extrabold text-cream-light sm:text-lg">{SIDE_DISHES.length} Sides</p>
             <p className="text-[11px] text-cream/70">Refillable Side Dishes</p>
           </div>
           <div>

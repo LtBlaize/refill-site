@@ -39,3 +39,6 @@ export const SIDE_DISHES = [
   "Atchara",
   "Japchae",
 ] as const;
+export const ADDRESS_FULL = "364 National Highway 1, Brgy. Dila, Santa Rosa, Laguna";
+export const ADDRESS_SHORT = "Brgy. Dila, Santa Rosa, Laguna";
+export const MAPS_URL = "https://maps.google.com/?q=364+National+Highway+1+Brgy+Dila+Santa+Rosa+Laguna";

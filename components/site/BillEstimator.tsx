@@ -113,7 +113,7 @@ export default function BillEstimator({
             )}
           </div>
         </div>
-        <BookButton tier={tier} pax={pax} className="btn-primary w-full sm:w-auto">
+        <BookButton tier={tier} adults={adults} kids={kids} className="btn-primary w-full sm:w-auto">
           Reserve This Group {"\u2192"}
         </BookButton>
       </div>

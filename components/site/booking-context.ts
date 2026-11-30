@@ -1,10 +1,10 @@
-﻿"use client";
+"use client";
 
 import { createContext, useContext } from "react";
 import type { ReservationInput } from "@/lib/reservation";
 import type { TierPrice } from "@/lib/tier-data";
 
-export type OpenOptions = { tier?: TierPrice; pax?: number; promo?: string };
+export type OpenOptions = { tier?: TierPrice; adults?: number; kids?: number; promo?: string };
 
 export type BookingApi = {
   open: (options?: OpenOptions) => void;

@@ -3,18 +3,21 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useBooking } from "./booking-context";
 import {
-  PAX_OPTIONS,
   PROMO_VALUE,
   TIER_CHOICES,
   TIME_SLOTS,
+  buildMessage,
   todayISO,
   type FormDefaults,
 } from "@/lib/reservation";
 import { PROMO_ACTIVE } from "@/lib/site-data";
+import { MAX_ADULTS, MAX_KIDS } from "@/lib/tier-data";
 
-const field =
-  "block h-11 w-full min-w-0 max-w-full rounded-xl border border-gold/50 bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-terracotta focus:outline-none";
-const label = "mb-1 block text-xs font-bold text-charcoal";
+const field = "hairline block h-11 w-full min-w-0 max-w-full bg-cream-light px-3.5 text-sm text-charcoal";
+const label = "mb-1 block text-xs font-bold uppercase tracking-wider text-charcoal-muted";
+
+const ADULT_OPTIONS = Array.from({ length: MAX_ADULTS }, (_, i) => i + 1);
+const KID_OPTIONS = Array.from({ length: MAX_KIDS + 1 }, (_, i) => i);
 
 export default function ReservationForm({
   variant,
@@ -30,8 +33,10 @@ export default function ReservationForm({
   const [date, setDate] = useState("");
   const [today, setToday] = useState("");
   const [time, setTime] = useState("7:00 PM");
-  const [pax, setPax] = useState(defaults.pax);
+  const [adults, setAdults] = useState(defaults.adults);
+  const [kids, setKids] = useState(defaults.kids);
   const [tier, setTier] = useState(defaults.tier);
+  const [notes, setNotes] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,10 +57,11 @@ export default function ReservationForm({
     setSending(true);
     setError(null);
     try {
-      await submit({ name: name.trim(), date, time, pax, tier });
+      await submit({ name: name.trim(), date, time, adults, kids, tier, notes: notes.trim() });
       setName("");
+      setNotes("");
     } catch {
-      setError("Couldn't send your reservation. Please try again.");
+      setError("Couldn't prepare your request. Please try again.");
     } finally {
       setSending(false);
     }
@@ -63,133 +69,146 @@ export default function ReservationForm({
 
   const id = (k: string) => `${variant}-${k}`;
 
-  const nameField = (
-    <div>
-      <label htmlFor={id("name")} className={label}>
-        {inline ? "Full Name *" : "Your Name *"}
-      </label>
-      <input
-        id={id("name")}
-        type="text"
-        required
-        data-autofocus={inline ? undefined : ""}
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder={inline ? "e.g., Juan Dela Cruz" : "Enter guest name"}
-        className={`${field} placeholder:text-charcoal-muted/60`}
-      />
-    </div>
-  );
-
-  const dateField = (
-    <div className="min-w-0">
-      <label htmlFor={id("date")} className={label}>
-        Date *
-      </label>
-      <input
-        id={id("date")}
-        type="date"
-        required
-        min={today || undefined}
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-        className={`${field} font-medium`}
-      />
-    </div>
-  );
-
-  const timeField = (
-    <div className="min-w-0">
-      <label htmlFor={id("time")} className={label}>
-        Time Slot *
-      </label>
-      <select id={id("time")} value={time} onChange={(e) => setTime(e.target.value)} className={`${field} font-medium`}>
-        {TIME_SLOTS.map((s) => (
-          <option key={s.value} value={s.value}>
-            {s.value}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-
-  const paxField = (
-    <div className="min-w-0">
-      <label htmlFor={id("pax")} className={label}>
-        {inline ? "Number of Guests *" : "Pax Count *"}
-      </label>
-      <select id={id("pax")} value={pax} onChange={(e) => setPax(e.target.value)} className={`${field} font-semibold`}>
-        {PAX_OPTIONS.map((p) => (
-          <option key={p.value} value={p.value}>
-            {p.value}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-
-  const tierField = (
-    <div className="min-w-0">
-      <label htmlFor={id("tier")} className={label}>
-        Preferred Menu
-      </label>
-      <select id={id("tier")} value={tier} onChange={(e) => setTier(e.target.value)} className={`${field} font-semibold`}>
-        {TIER_CHOICES.map((t) => (
-          <option key={t.value} value={t.value}>
-            {inline ? t.long : t.short}
-          </option>
-        ))}
-        {!inline && PROMO_ACTIVE && <option value={PROMO_VALUE}>First 50 Promo</option>}
-      </select>
-    </div>
-  );
+  const preview = buildMessage({
+    name: name.trim() || "(your name)",
+    date,
+    time,
+    adults,
+    kids,
+    tier,
+    notes,
+  });
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5">
-      {inline ? (
-        <>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {nameField}
-            {paxField}
-          </div>
-          <div className="grid grid-cols-2 gap-3.5">
-            {dateField}
-            {timeField}
-          </div>
-          {tierField}
-        </>
-      ) : (
-        <>
-          {nameField}
-          <div className="grid grid-cols-2 gap-3">
-            {dateField}
-            {timeField}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {paxField}
-            {tierField}
-          </div>
-        </>
-      )}
+      <div>
+        <label htmlFor={id("name")} className={label}>
+          Name *
+        </label>
+        <input
+          id={id("name")}
+          type="text"
+          required
+          data-autofocus={inline ? undefined : ""}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g., Juan Dela Cruz"
+          className={`${field} placeholder:text-charcoal-muted/60`}
+        />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="min-w-0">
+          <label htmlFor={id("date")} className={label}>
+            Date *
+          </label>
+          <input
+            id={id("date")}
+            type="date"
+            required
+            min={today || undefined}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className={`${field} font-medium`}
+          />
+        </div>
+        <div className="min-w-0">
+          <label htmlFor={id("time")} className={label}>
+            Time Slot *
+          </label>
+          <select id={id("time")} value={time} onChange={(e) => setTime(e.target.value)} className={`${field} font-medium`}>
+            {TIME_SLOTS.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.value}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        <label htmlFor={id("tier")} className={label}>
+          Preferred Menu
+        </label>
+        <select id={id("tier")} value={tier} onChange={(e) => setTier(e.target.value)} className={`${field} font-semibold`}>
+          {TIER_CHOICES.map((t) => (
+            <option key={t.value} value={t.value}>
+              {inline ? t.long : t.short}
+            </option>
+          ))}
+          {!inline && PROMO_ACTIVE && <option value={PROMO_VALUE}>First 50 Promo</option>}
+        </select>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="min-w-0">
+          <label htmlFor={id("adults")} className={label}>
+            Adults *
+          </label>
+          <select
+            id={id("adults")}
+            value={adults}
+            onChange={(e) => setAdults(Number(e.target.value))}
+            className={`${field} font-semibold`}
+          >
+            {ADULT_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="min-w-0">
+          <label htmlFor={id("kids")} className={label}>
+            Kids (4ft &amp; below)
+          </label>
+          <select
+            id={id("kids")}
+            value={kids}
+            onChange={(e) => setKids(Number(e.target.value))}
+            className={`${field} font-semibold`}
+          >
+            {KID_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor={id("notes")} className={label}>
+          Notes (optional)
+        </label>
+        <textarea
+          id={id("notes")}
+          rows={2}
+          maxLength={200}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Celebration, seating request, allergies"
+          className="hairline block w-full min-w-0 max-w-full bg-cream-light px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/60"
+        />
+      </div>
+
+      <div>
+        <p className={label}>Message preview</p>
+        <pre className="hairline whitespace-pre-wrap bg-cream p-3 font-sans text-xs text-charcoal">{preview}</pre>
+        <p className="mt-1 text-[11px] text-charcoal-muted">
+          This is the message we copy for you. Nothing is sent until you paste it into Messenger.
+        </p>
+      </div>
 
       {error && (
-        <p role="alert" className="rounded-xl bg-terracotta-soft px-3.5 py-2.5 text-xs font-semibold text-terracotta-ink">
+        <p role="alert" className="bg-crimson-tint px-3.5 py-2.5 text-xs font-semibold text-crimson-dark">
           {error}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={sending}
-        className={
-          inline
-            ? "mt-1 w-full rounded-2xl bg-terracotta py-3.5 font-display text-sm font-bold text-white shadow-md shadow-terracotta/20 transition-all hover:bg-terracotta-hover active:scale-[0.99] disabled:opacity-60 sm:text-base"
-            : "mt-2 w-full rounded-2xl bg-terracotta py-3.5 font-display text-base font-bold text-white shadow-lg shadow-terracotta/25 transition-all hover:bg-terracotta-hover disabled:opacity-60"
-        }
-      >
-        {sending ? "Preparing\u2026" : inline ? "Send Reservation Request" : "Send Reservation Request"}
+      <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">
+        {sending ? "Preparing\u2026" : "Continue to Messenger"}
       </button>
     </form>
   );
 }
-

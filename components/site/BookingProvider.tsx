@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { BookingContext, type OpenOptions } from "./booking-context";
@@ -6,7 +6,6 @@ import { BookingDialog, RequestDialog } from "./BookingDialogs";
 import {
   DEFAULT_FORM,
   buildRequest,
-  paxValue,
   tierValue,
   type FormDefaults,
   type ReservationInput,
@@ -22,7 +21,8 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
   const open = useCallback((o: OpenOptions = {}) => {
     setDefaults({
       tier: o.promo ?? tierValue(o.tier ?? 299),
-      pax: o.pax ? paxValue(o.pax) : DEFAULT_FORM.pax,
+      adults: o.adults ?? DEFAULT_FORM.adults,
+      kids: o.kids ?? DEFAULT_FORM.kids,
     });
     setFormKey((k) => k + 1); // remount the form so it picks up the new defaults
     setIsOpen(true);

@@ -5,14 +5,15 @@ export type ReservationInput = {
   name: string;
   date: string; // yyyy-mm-dd
   time: string;
-  pax: string;
+  adults: number;
+  kids: number;
   tier: string;
+  notes: string;
 };
 
 export type ReservationRequest = ReservationInput & { message: string };
 
-export type FormDefaults = { tier: string; pax: string };
-
+export type FormDefaults = { tier: string; adults: number; kids: number };
 
 export const PROMO_VALUE = "50% Off Promo (First 50)";
 
@@ -21,14 +22,6 @@ export const TIER_CHOICES = TIERS.map((t) => ({
   short: `${PESO}${t.price} ${t.name}`,
   long: `${t.name} (${PESO}${t.price} / head)`,
 }));
-
-export const PAX_OPTIONS = [
-  { value: "2 Pax", long: "2 Pax (Couple Grill)" },
-  { value: "4 Pax", long: "4 Pax (Standard Table)" },
-  { value: "6 Pax", long: "6 Pax (Barkada Table)" },
-  { value: "8 Pax", long: "8 Pax (Long Table)" },
-  { value: "10+ Pax", long: "10+ Pax (Family Feast)" },
-];
 
 export const TIME_SLOTS = [
   { value: "4:00 PM", long: "4:00 PM (Opening)" },
@@ -43,15 +36,7 @@ export function tierValue(price: TierPrice): string {
   return `${t.name} (${PESO}${t.price})`;
 }
 
-export function paxValue(n: number): string {
-  if (n <= 2) return "2 Pax";
-  if (n <= 4) return "4 Pax";
-  if (n <= 6) return "6 Pax";
-  if (n <= 8) return "8 Pax";
-  return "10+ Pax";
-}
-
-export const DEFAULT_FORM: FormDefaults = { tier: tierValue(299), pax: "4 Pax" };
+export const DEFAULT_FORM: FormDefaults = { tier: tierValue(299), adults: 4, kids: 0 };
 
 // Local calendar date (not UTC), so mornings in PH don't show yesterday.
 export function todayISO(): string {
@@ -71,17 +56,20 @@ export function formatDate(iso: string): string {
 }
 
 export function buildMessage(i: ReservationInput): string {
-  return [
+  const lines = [
     "Hi Samgyupbob! I'd like to reserve a table:",
     "",
     `Name: ${i.name}`,
     `Date: ${formatDate(i.date)}`,
     `Time: ${i.time}`,
-    `Party: ${i.pax}`,
-    `Tier: ${i.tier}`,
-    "",
-    "Please confirm availability. Thank you!",
-  ].join("\n");
+    `Menu: ${i.tier}`,
+    `Adults: ${i.adults}`,
+    `Kids (4ft & below): ${i.kids}`,
+    `Total guests: ${i.adults + i.kids}`,
+  ];
+  if (i.notes.trim()) lines.push(`Notes: ${i.notes.trim()}`);
+  lines.push("", "Please confirm availability. Thank you!");
+  return lines.join("\n");
 }
 
 export function buildRequest(input: ReservationInput): ReservationRequest {

@@ -1,10 +1,10 @@
-﻿import BookButton from "./BookButton";
+import BookButton from "./BookButton";
 
 const link = "flex flex-col items-center justify-center rounded-xl py-1.5 text-charcoal transition-colors hover:text-terracotta active:bg-cream";
 
 export default function MobileNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/40 bg-cream-light/95 px-2 py-1.5 shadow-nav backdrop-blur-md md:hidden" aria-label="Mobile Bottom Navigation">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/40 bg-cream-light/95 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-nav backdrop-blur-md md:hidden" aria-label="Mobile Bottom Navigation">
       <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
         <a href="#tiers" className={link}>
           <svg className="mb-0.5 h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">

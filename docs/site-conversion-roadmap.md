@@ -183,7 +183,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [x] `metadata` with OG tags and canonical (set NEXT_PUBLIC_SITE_URL before deploy)
 - [x] `app/robots.ts`: allow `/`, disallow `/r/` and `/api/`
 - [x] `LocalBusiness` JSON-LD (address, hours, price range)
-- [ ] `app/icon.png` + OG image
+- [x] icon.svg + generated OG image (text only; swap for a real photo later)
 - [ ] Photos (when available) via `next/image` in `public/`
 - [ ] Mobile pass: sticky bottom nav, `pb-24`, iOS safe-area inset on booking drawer
 - [ ] Commit

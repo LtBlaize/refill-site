@@ -1,4 +1,4 @@
-﻿import { PESO, TIERS } from "./site-data";
+import { PESO, TIERS } from "./site-data";
 import type { TierPrice } from "./tier-data";
 
 export type ReservationInput = {
@@ -13,13 +13,12 @@ export type ReservationRequest = ReservationInput & { message: string };
 
 export type FormDefaults = { tier: string; pax: string };
 
-const SHORT: Record<number, string> = { 199: "Value", 299: "Sulit", 399: "Ultimate" };
 
-export const PROMO_VALUE = "Barkada 4+1 Promo";
+export const PROMO_VALUE = "50% Off Promo (First 50)";
 
 export const TIER_CHOICES = TIERS.map((t) => ({
   value: `${t.name} (${PESO}${t.price})`,
-  short: `${PESO}${t.price} ${SHORT[t.price]}`,
+  short: `${PESO}${t.price} ${t.name}`,
   long: `${t.name} (${PESO}${t.price} / head)`,
 }));
 
@@ -32,11 +31,11 @@ export const PAX_OPTIONS = [
 ];
 
 export const TIME_SLOTS = [
-  { value: "11:30 AM", long: "11:30 AM (Lunch)" },
-  { value: "1:00 PM", long: "1:00 PM (Afternoon)" },
+  { value: "4:00 PM", long: "4:00 PM (Opening)" },
   { value: "5:30 PM", long: "5:30 PM (Early Dinner)" },
   { value: "7:00 PM", long: "7:00 PM (Prime Dinner)" },
   { value: "8:30 PM", long: "8:30 PM (Late Grill)" },
+  { value: "10:00 PM", long: "10:00 PM (Night Grill)" },
 ];
 
 export function tierValue(price: TierPrice): string {

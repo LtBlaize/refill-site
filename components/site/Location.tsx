@@ -1,6 +1,7 @@
 import { messageLink } from "@/lib/contact";
 import ReservationForm from "./ReservationForm";
 import { DEFAULT_FORM } from "@/lib/reservation";
+import { SITE } from "@/lib/site-data";
 
 const MAPS_URL = "https://maps.google.com/?q=364+National+Highway+1+Brgy+Dila+Santa+Rosa+Laguna";
 
@@ -65,9 +66,7 @@ export default function Location() {
                 <div>
                   <h4 className="font-display text-sm font-bold text-charcoal">Opening Hours</h4>
                   <p className="mt-0.5 text-xs text-charcoal-light">
-                    <strong>11:00 AM {"\u2013"} 10:00 PM</strong> Daily
-                    <br />
-                    <span className="text-[11px] text-charcoal-muted">Last call for grill refills at 9:30 PM</span>
+                    <strong>{SITE.hours}</strong> Daily
                   </p>
                 </div>
               </div>
@@ -107,9 +106,6 @@ export default function Location() {
               <h4 className="font-display text-lg font-extrabold text-charcoal">Reserve Your Grill Table</h4>
               <p className="text-xs text-charcoal-muted">Skip the queue{"\u2014"}pre-heat your grill before you arrive!</p>
             </div>
-            <span className="rounded-full bg-terracotta-soft px-2.5 py-1 font-kr text-xs font-bold text-terracotta-ink">
-              {"\uC608\uC57D"}
-            </span>
           </div>
 
           <ReservationForm variant="inline" defaults={DEFAULT_FORM} />

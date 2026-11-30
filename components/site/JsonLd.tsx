@@ -1,10 +1,12 @@
+import { SITE } from "@/lib/site-data";
+
 export default function JsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    name: "Samgyupbob Unlimited",
-    servesCuisine: "Korean BBQ",
-    priceRange: "\u20B1199-\u20B1399",
+    name: "Samgyupbob",
+    servesCuisine: "Grilled pork, chicken and beef",
+    priceRange: "\u20B1199-\u20B1499",
     address: {
       "@type": "PostalAddress",
       streetAddress: "364 National Highway 1, Brgy. Dila",
@@ -16,8 +18,8 @@ export default function JsonLd() {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "11:00",
-        closes: "22:00",
+        opens: SITE.opens,
+        closes: SITE.closes,
       },
     ],
   };

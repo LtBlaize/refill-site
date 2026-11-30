@@ -91,7 +91,7 @@ export default function BillEstimator({
       <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <label htmlFor="calc-tier" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal-muted">
-            Select Unli Tier
+            Select Menu
           </label>
           <select
             id="calc-tier"
@@ -119,7 +119,6 @@ export default function BillEstimator({
               {PESO}
               {total.toLocaleString("en-US")}
             </span>
-            <span className="text-xs text-charcoal-muted">{"\u2022"} No hidden service charge</span>
           </div>
         </div>
         <BookButton

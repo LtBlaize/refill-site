@@ -10,6 +10,7 @@ import {
   todayISO,
   type FormDefaults,
 } from "@/lib/reservation";
+import { PROMO_ACTIVE } from "@/lib/site-data";
 
 const field =
   "w-full rounded-xl border border-gold/50 bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-terracotta focus:outline-none";
@@ -130,7 +131,7 @@ export default function ReservationForm({
   const tierField = (
     <div>
       <label htmlFor={id("tier")} className={label}>
-        {inline ? "Preferred Unlimited Tier" : "Preferred Tier"}
+        Preferred Menu
       </label>
       <select id={id("tier")} value={tier} onChange={(e) => setTier(e.target.value)} className={`${field} font-semibold`}>
         {TIER_CHOICES.map((t) => (
@@ -138,7 +139,7 @@ export default function ReservationForm({
             {inline ? t.long : t.short}
           </option>
         ))}
-        {!inline && <option value={PROMO_VALUE}>Barkada 4+1</option>}
+        {!inline && PROMO_ACTIVE && <option value={PROMO_VALUE}>First 50 Promo</option>}
       </select>
     </div>
   );

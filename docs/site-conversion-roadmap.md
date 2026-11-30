@@ -218,5 +218,5 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Hero claims: "No Timer", "8+ Sides", "Starts PHP 199"
 - [ ] Reservation contact: Messenger page + phone number set in lib/contact.ts
 - [ ] Set NEXT_PUBLIC_SITE_URL in hosting env (canonical and OG URLs)
-- [ ] BLOCKER: lib/contact.ts still has placeholders (YOUR_FB_PAGE_USERNAME, +639XXXXXXXXX); Messenger/SMS links would be broken in production
+- [ ] BLOCKER (partial): Messenger set (61596572079097); smsNumber in lib/contact.ts still a placeholder (SMS button hidden until set)
 - [x] Lighthouse 100 / 100 / 100 / 100 (a11y fixed)

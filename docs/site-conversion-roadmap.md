@@ -185,7 +185,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [x] `LocalBusiness` JSON-LD (address, hours, price range)
 - [x] icon.svg + generated OG image (text only; swap for a real photo later)
 - [ ] Photos (when available) via `next/image` in `public/`
-- [ ] Mobile pass: sticky bottom nav, `pb-24`, iOS safe-area inset on booking drawer
+- [x] Mobile pass: sticky bottom nav, body padding, iOS safe-area inset on booking drawer
 - [ ] Commit
 
 ## Phase 7: Verify and deploy
@@ -193,7 +193,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Compare against the original HTML at 390px and 1280px
 - [ ] Refill regression: invalid token, closed table, real order, status polling
 - [ ] Lighthouse on `/`
-- [ ] `/r/<token>` still `noindex`; `/` is indexable
+- [x] `/r/<token>` still `noindex`; `/` is indexable (checked on prod build)
 - [ ] QR codes need reprinting only if the domain changes
 - [ ] Merge and deploy
 

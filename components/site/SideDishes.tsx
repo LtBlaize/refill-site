@@ -1,10 +1,18 @@
+import type { ReactNode } from "react";
 import { SIDE_DISHES } from "@/lib/site-data";
 
 type Dish = (typeof SIDE_DISHES)[number];
 
 // Descriptions are placeholder wording, not from the poster. Owner to confirm.
-const INFO: Record<Dish, { desc: string; icon: string; bg: string }> = {
-  Tofu: { desc: "Soft, mild tofu to balance the grill.", icon: "\u2B1C", bg: "bg-cream-dark" },
+const TOFU = (
+  <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" strokeWidth="1.5" strokeLinejoin="round">
+    <rect x="3" y="16" width="12" height="12" rx="2" fill="#FFFDF9" stroke="#B5935F" />
+    <rect x="17" y="16" width="12" height="12" rx="2" fill="#FFFDF9" stroke="#B5935F" />
+    <rect x="10" y="4" width="12" height="12" rx="2" fill="#FFFDF9" stroke="#B5935F" />
+  </svg>
+);
+const INFO: Record<Dish, { desc: string; icon: ReactNode; bg: string }> = {
+  Tofu: { desc: "Soft, mild tofu to balance the grill.", icon: TOFU, bg: "bg-cream-dark" },
   Pipino: { desc: "Cool, crisp cucumber to cut the richness.", icon: "\uD83E\uDD52", bg: "bg-gold/25" },
   Kimchi: { desc: "Tangy, spicy fermented cabbage.", icon: "\uD83C\uDF36\uFE0F", bg: "bg-terracotta-soft" },
   Fishcake: { desc: "Savory sliced fish cake, great with rice.", icon: "\uD83C\uDF65", bg: "bg-cream-dark" },

@@ -283,8 +283,8 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [ ] Look: parchment cream background; dark brown brush-stroke price banners with cream numerals; caramel label bands; illustrated grill pans; ornate corner brackets; brush-script tagline.
 - [x] Palette: sample exact colors from the poster file (eyedropper). Move the accent from terracotta red to brown and caramel; keep red only as a small beef accent. (sampled from the logo: #341410 brown, #B3602B caramel, #A6131D red stamp; token names still say terracotta/charcoal)
 - [ ] Fonts: chunky rounded display for prices plus a brush script for the tagline; drop Outfit and Noto KR if replaced.
-- [ ] Contrast: caramel text on cream usually fails 4.5:1. Use dark brown for text, caramel for backgrounds. Re-run Lighthouse after (a11y was 100).
-- [ ] Re-check at 390px and 1280px.
+- [x] Contrast: caramel text on cream usually fails 4.5:1. Use dark brown for text, caramel for backgrounds. Re-run Lighthouse after (a11y was 100). (checked; Lighthouse mobile 100/100/100/100 after the palette change)
+- [x] Re-check at 390px and 1280px. (emulated 390 and 768, no horizontal overflow; still worth a look on a real phone)
 
 ### Needed from owner / you
 - [x] Logo file (transparent PNG or SVG), unedited. The screenshot is too small (about 436px wide) for header and OG use, so get the original from the owner. (got a PDF, exported a transparent PNG)
@@ -298,15 +298,31 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 - [x] RESOLVED 2026-11-30: keep kids 50% off for now. Still not on the poster, so keep it on the owner confirmation list.
 - [x] RESOLVED 2026-11-30: hours 4:00 PM-12:00 AM daily; address kept as is for now. Last-call time is tracked separately above as UNVERIFIED.
 
-## Phase 8 progress (2026-11-30)
-Built on marketing-site: 4 tiers from the poster, 9 side dishes carousel, 12-stamp preview card, 50% first-50 promo behind PROMO_ACTIVE, hours 4:00 PM-12:00 AM, poster logo as an image, brown/caramel theme, Noto Sans KR removed. tsc clean, next build passes.
+## Phase 8 progress (as of 2026-11-30)
+Code is done on `marketing-site`. Built: 4 tiers from the poster, side dishes carousel, 12-stamp preview card, 50% first-50 promo behind PROMO_ACTIVE, hours 4:00 PM-12:00 AM with no last-call time, poster logo as an image, brown/caramel theme, Noto Sans KR removed.
+Verified on a production build: tsc clean, next build passes, Lighthouse mobile 100/100/100/100 (LCP 1.0 s, CLS 0), desktop 100/100/100/100, no horizontal overflow at 390 or 768 px, page has no Hangul, "Unli", "K-BBQ", "Korean", last call, or 399. Nothing is merged or deployed.
 
-Still open:
-- [ ] Theme: brush-script tagline font and chunky price font (fonts not changed yet)
-- [ ] Contrast re-check and Lighthouse re-run (a11y was 100 before the palette change)
-- [ ] icon.svg and opengraph-image.tsx still use the old drawn mark / text only; OG image has no logo yet
-- [ ] Visual check at 390px and 1280px (header logo is now landscape, tier rows are new)
-- [ ] Poster original (high-res) and food photos, permission to use artwork
-- [ ] Owner must confirm: side dish descriptions (placeholder wording), 10:00 PM booking slot, kids 50% off, hours and address, promo scope and dates, loyalty rewards and how stamps are earned
+Still open, code (optional polish):
+- [ ] Theme extras from the poster: brush-script tagline font, chunky price font, brush-stroke price banners, corner brackets, illustrated grill pans
+- [ ] opengraph-image.tsx is text only (no logo); icon.svg is the old drawn mark, recolored only
+- [ ] Real food photos via next/image, plus the poster original (high-res) and permission to use its artwork
+- [ ] Tofu icon is a plain white square emoji; swap for real art when available
+
+Still open, you:
+- [ ] Open https://m.me/61596572079097 on a phone
+- [ ] Booking form on a real phone (Messenger copies the message, opens the chat)
+- [ ] Refill regression on /r/<token>: invalid token, closed table, real order, status polling
+- [ ] Look at the site on a real phone at 390px (emulation passed)
+- [ ] Set SITE_URL in the hosting env to the marketing domain
+- [ ] Merge marketing-site and deploy (QR codes only change if the domain changes)
+
+Still open, owner must confirm (nothing here is verified):
 - [ ] Refill last-call time: UNVERIFIED, owner confirmation required. Publish none.
-- [ ] Phase 7 human checks still apply (Messenger link, booking on a phone, refill regression, SITE_URL), then merge and deploy
+- [ ] Hours 4:00 PM-12:00 AM daily and the address (kept as is)
+- [ ] Kids 4ft and below at 50% off (kept for now, not on the poster)
+- [ ] Promo: 50% off what (per head, all tiers, dine-in?), start and end date, who decides when the first 50 are used
+- [ ] Loyalty: rewards on stamps 6 and 12, how a stamp is earned, whether the site card is only an explainer
+- [ ] Side dish descriptions (placeholder wording), including what Potato Marble and Sweet Banana are
+- [ ] Booking time slots (4:00 to 10:00 PM, the 10:00 PM slot was a guess)
+- [ ] Keep "Eat All You Can" on tier cards instead of the poster's "UNLI"
+- [ ] Hero stat "6+ Sides" (the poster lists 9 dishes)

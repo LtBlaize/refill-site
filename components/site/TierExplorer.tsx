@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { Caveat_Brush } from "next/font/google";
 import BillEstimator from "./BillEstimator";
 import BookButton from "./BookButton";
 import { PESO } from "@/lib/site-data";
 import { TIER_CARDS, type TierPrice } from "@/lib/tier-data";
+
+const brush = Caveat_Brush({ subsets: ["latin"], weight: "400" });
 
 export default function TierExplorer() {
   const [tier, setTier] = useState<TierPrice>(299);
 
   return (
     <section id="tiers" className="scroll-mt-20 space-y-5">
-      <div className="flex items-end justify-between">
+      <div className="corner-brackets relative flex items-end justify-between px-4 py-3">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-terracotta-ink">Eat All You Can</span>
+          <span className={`${brush.className} block text-2xl leading-none text-terracotta-ink sm:text-3xl`}>Eat all you can!</span>
           <h3 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal sm:text-3xl">Choose Your Menu</h3>
         </div>
         <span className="rounded-full bg-cream-dark px-3 py-1 text-xs font-medium text-charcoal-muted">

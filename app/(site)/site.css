@@ -47,3 +47,18 @@
 @utility brush-edge {
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 18%, 100% 36%, calc(100% - 12px) 58%, 100% 78%, calc(100% - 7px) 100%, 0 100%);
 }
+
+@utility corner-brackets {
+  background-image:
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark));
+  background-size: 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}

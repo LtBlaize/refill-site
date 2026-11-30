@@ -218,3 +218,5 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Hero claims: "No Timer", "8+ Sides", "Starts PHP 199"
 - [ ] Reservation contact: Messenger page + phone number set in lib/contact.ts
 - [ ] Set NEXT_PUBLIC_SITE_URL in hosting env (canonical and OG URLs)
+- [ ] BLOCKER: lib/contact.ts still has placeholders (YOUR_FB_PAGE_USERNAME, +639XXXXXXXXX); Messenger/SMS links would be broken in production
+- [ ] Lighthouse a11y 97: fix color-contrast and label-content-name-mismatch (perf 100, BP 100, SEO 100)

@@ -1,4 +1,7 @@
-﻿const MAPS_URL = "https://maps.google.com/?q=364+National+Highway+1+Brgy+Dila+Santa+Rosa+Laguna";
+﻿import ReservationForm from "./ReservationForm";
+import { DEFAULT_FORM } from "@/lib/reservation";
+
+const MAPS_URL = "https://maps.google.com/?q=364+National+Highway+1+Brgy+Dila+Santa+Rosa+Laguna";
 
 export default function Location() {
   return (
@@ -105,12 +108,10 @@ export default function Location() {
             </span>
           </div>
 
-          {/* Phase 4: replace this placeholder with <ReservationForm /> */}
-          <div className="rounded-2xl border-2 border-dashed border-gold/50 p-8 text-center text-sm text-charcoal-muted">
-            Reservation form goes here (Phase 4).
-          </div>
+          <ReservationForm variant="inline" defaults={DEFAULT_FORM} />
         </div>
       </div>
     </section>
   );
 }
+

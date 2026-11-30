@@ -1,4 +1,5 @@
 ﻿import Banchan from "@/components/site/Banchan";
+import BookingProvider from "@/components/site/BookingProvider";
 import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
@@ -9,7 +10,7 @@ import TierExplorer from "@/components/site/TierExplorer";
 
 export default function SiteHome() {
   return (
-    <>
+    <BookingProvider>
       <Header />
       <main className="mx-auto max-w-3xl space-y-10 px-4 pt-5">
         <Hero />
@@ -20,6 +21,6 @@ export default function SiteHome() {
         <Footer />
       </main>
       <MobileNav />
-    </>
+    </BookingProvider>
   );
 }

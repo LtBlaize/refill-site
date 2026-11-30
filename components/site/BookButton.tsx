@@ -1,8 +1,9 @@
 ﻿"use client";
 
 import type { ReactNode } from "react";
+import { useBooking } from "./booking-context";
+import type { TierPrice } from "@/lib/tier-data";
 
-// Phase 4: call useBooking().open({ tier, pax, promo }) from here.
 export default function BookButton({
   className,
   children,
@@ -12,12 +13,13 @@ export default function BookButton({
 }: {
   className?: string;
   children: ReactNode;
-  tier?: number;
+  tier?: TierPrice;
   pax?: number;
   promo?: string;
 }) {
+  const { open } = useBooking();
   return (
-    <button type="button" className={className}>
+    <button type="button" className={className} onClick={() => open({ tier, pax, promo })}>
       {children}
     </button>
   );

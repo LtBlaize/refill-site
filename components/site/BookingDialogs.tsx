@@ -93,7 +93,7 @@ export function RequestDialog({
     >
       {request && (
         <>
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-terracotta-soft text-terracotta">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-terracotta-soft text-terracotta-ink">
             <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 strokeLinecap="round"
@@ -102,7 +102,7 @@ export function RequestDialog({
               />
             </svg>
           </div>
-          <span className="text-xs font-bold uppercase tracking-widest text-terracotta">Almost done</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-terracotta-ink">Almost done</span>
           <h3 id="request-title" className="mt-1 font-display text-2xl font-black text-charcoal">
             Send Your Request
           </h3>
@@ -136,7 +136,7 @@ export function RequestDialog({
             </p>
           )}
           {!messenger && !sms && process.env.NODE_ENV !== "production" && (
-            <p role="alert" className="mt-2 rounded-xl bg-terracotta-soft px-3 py-2 text-[11px] font-semibold text-terracotta">
+            <p role="alert" className="mt-2 rounded-xl bg-terracotta-soft px-3 py-2 text-[11px] font-semibold text-terracotta-ink">
               Dev note: set your Messenger page and phone number in lib/contact.ts.
             </p>
           )}

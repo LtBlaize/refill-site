@@ -13,7 +13,7 @@ export default function StampCard() {
       <div className="rounded-2xl border border-gold/30 bg-cream-light/95 p-4 backdrop-blur-xs sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta">Coming soon &middot; Preview</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta-ink">Coming soon &middot; Preview</span>
             <h3 className="font-display text-xl font-extrabold text-charcoal">Samgyupbob Stamp Card</h3>
             <p className="text-xs text-charcoal-muted">
               Sample card only. Rewards are not live yet. Tap the stamps to see how it could work.
@@ -38,7 +38,7 @@ export default function StampCard() {
                 key={i}
                 type="button"
                 onClick={() => setStamps(i)}
-                aria-label={`Set sample stamps to ${i}`}
+                aria-pressed={stamped}
                 className={`flex aspect-square flex-col items-center justify-center rounded-2xl border-2 transition-all active:scale-90 ${look}`}
               >
                 {stamped ? (
@@ -49,12 +49,12 @@ export default function StampCard() {
                 ) : last ? (
                   <>
                     <span className="text-base sm:text-lg">{"\uD83C\uDF81"}</span>
-                    <span className="mt-0.5 text-[9px] font-extrabold uppercase text-terracotta">Reward</span>
+                    <span className="mt-0.5 text-[9px] font-extrabold uppercase text-terracotta-ink">Reward</span>
                   </>
                 ) : (
                   <>
                     <span className="font-display text-sm font-bold">{i}</span>
-                    <span className="text-[9px] opacity-70">Tap</span>
+                    <span className="text-[9px]">Tap</span>
                   </>
                 )}
               </button>
@@ -71,7 +71,7 @@ export default function StampCard() {
           <button
             type="button"
             onClick={() => setStamps(0)}
-            className="self-start text-xs font-bold text-terracotta hover:underline sm:self-auto"
+            className="self-start text-xs font-bold text-terracotta-ink hover:underline sm:self-auto"
           >
             Reset preview
           </button>

@@ -1,4 +1,4 @@
-﻿import { messageLink } from "@/lib/contact";
+import { messageLink } from "@/lib/contact";
 import ReservationForm from "./ReservationForm";
 import { DEFAULT_FORM } from "@/lib/reservation";
 
@@ -9,7 +9,7 @@ export default function Location() {
   return (
     <section id="location" className="scroll-mt-20 space-y-5">
       <div>
-        <span className="text-xs font-bold uppercase tracking-widest text-terracotta">Visit Us in Laguna</span>
+        <span className="text-xs font-bold uppercase tracking-widest text-terracotta-ink">Visit Us in Laguna</span>
         <h3 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal">Location, Hours &amp; Booking</h3>
       </div>
 
@@ -39,7 +39,7 @@ export default function Location() {
 
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terracotta-soft text-terracotta">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terracotta-soft text-terracotta-ink">
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -93,7 +93,7 @@ export default function Location() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 rounded-xl border border-gold/50 bg-cream px-3 py-3 font-display text-xs font-bold text-charcoal transition-all hover:bg-gold/30 active:scale-95"
               >
-                <svg className="h-4 w-4 text-terracotta" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="h-4 w-4 text-terracotta-ink" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
                 Message Us
@@ -107,7 +107,7 @@ export default function Location() {
               <h4 className="font-display text-lg font-extrabold text-charcoal">Reserve Your Grill Table</h4>
               <p className="text-xs text-charcoal-muted">Skip the queue{"\u2014"}pre-heat your grill before you arrive!</p>
             </div>
-            <span className="rounded-full bg-terracotta-soft px-2.5 py-1 font-kr text-xs font-bold text-terracotta">
+            <span className="rounded-full bg-terracotta-soft px-2.5 py-1 font-kr text-xs font-bold text-terracotta-ink">
               {"\uC608\uC57D"}
             </span>
           </div>

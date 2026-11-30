@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   --color-cream: #F7F2E8;
@@ -10,7 +10,7 @@
   --color-charcoal-muted: #6B564B;
 
   --color-terracotta: #C84B31;
-  --color-terracotta-hover: #B03D25;
+  --color-terracotta-hover: #B03D25; --color-terracotta-ink: #B03D25;
   --color-terracotta-soft: #F9EAE6;
 
   --color-gold: #D4B483;

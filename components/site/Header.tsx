@@ -1,4 +1,4 @@
-﻿import BookButton from "./BookButton";
+import BookButton from "./BookButton";
 import Logo from "./Logo";
 import { KO, NAV, SITE } from "@/lib/site-data";
 
@@ -12,12 +12,12 @@ export default function Header() {
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-kr text-xs font-black tracking-wider text-terracotta">{KO.samgyupsal}</span>
+              <span className="font-kr text-xs font-black tracking-wider text-terracotta-ink">{KO.samgyupsal}</span>
               <span className="h-1 w-1 rounded-full bg-gold" />
               <span className="text-[11px] font-semibold uppercase tracking-widest text-charcoal-muted">Santa Rosa</span>
             </div>
             <h1 className="whitespace-nowrap font-display text-lg font-extrabold leading-tight tracking-tight text-charcoal">
-              SAMGYUPBOB <span className="text-terracotta">UNLI</span>
+              SAMGYUPBOB <span className="text-terracotta-ink">UNLI</span>
             </h1>
           </div>
         </a>
@@ -25,7 +25,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <nav className="mr-2 hidden items-center gap-5 whitespace-nowrap text-sm font-semibold text-charcoal-light md:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="transition-colors hover:text-terracotta">
+              <a key={n.href} href={n.href} className="transition-colors hover:text-terracotta-ink">
                 {n.label}
               </a>
             ))}

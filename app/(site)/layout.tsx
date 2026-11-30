@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"),
+  metadataBase: new URL(process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "SAMGYUPBOB UNLIMITED (\uC0BC\uACB9\uC0B4) | Santa Rosa, Laguna",
   description: "Unlimited K-BBQ in Brgy. Dila, Santa Rosa, Laguna.",
   alternates: { canonical: "/" },

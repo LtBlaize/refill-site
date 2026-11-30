@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import BookButton from "./BookButton";
@@ -67,7 +67,7 @@ export default function BillEstimator({
     <div className="rounded-3xl border border-gold/50 bg-cream-light p-5 shadow-card sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-terracotta-soft text-terracotta">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-terracotta-soft text-terracotta-ink">
             <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="4" y="2" width="16" height="20" rx="2" />
               <line x1="8" y1="6" x2="16" y2="6" />
@@ -115,7 +115,7 @@ export default function BillEstimator({
         <div>
           <span className="block text-xs font-semibold text-charcoal-muted">Estimated Group Total ({pax} Pax)</span>
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-2xl font-black text-terracotta sm:text-3xl">
+            <span className="font-display text-2xl font-black text-terracotta-ink sm:text-3xl">
               {PESO}
               {total.toLocaleString("en-US")}
             </span>

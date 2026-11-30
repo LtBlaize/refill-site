@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import BillEstimator from "./BillEstimator";
@@ -27,12 +27,12 @@ const STYLES: Record<TierPrice, Style> = {
     card: "border-gold/40 bg-cream-light",
     title: "text-charcoal",
     pill: "bg-cream text-charcoal-muted",
-    price: "text-terracotta",
+    price: "text-terracotta-ink",
     per: "text-charcoal-muted",
     visual: "border border-gold/25 bg-cream",
     blurb: "text-charcoal-light",
     list: "text-charcoal-light",
-    check: "bg-terracotta/10 text-terracotta",
+    check: "bg-terracotta/10 text-terracotta-ink",
     plus: "bg-gold/30 text-charcoal",
     plusText: "font-semibold text-charcoal",
     button: "bg-cream text-charcoal hover:bg-gold/30",
@@ -40,13 +40,13 @@ const STYLES: Record<TierPrice, Style> = {
   299: {
     card: "border-gold/40 bg-cream-light",
     title: "text-charcoal",
-    pill: "bg-terracotta-soft text-terracotta",
-    price: "text-terracotta",
+    pill: "bg-terracotta-soft text-terracotta-ink",
+    price: "text-terracotta-ink",
     per: "text-charcoal-muted",
     visual: "border border-gold/25 bg-cream",
     blurb: "text-charcoal-light",
     list: "text-charcoal-light",
-    check: "bg-terracotta/10 text-terracotta",
+    check: "bg-terracotta/10 text-terracotta-ink",
     plus: "bg-gold/30 text-charcoal",
     plusText: "font-semibold text-charcoal",
     button: "bg-terracotta text-white shadow-sm hover:bg-terracotta-hover",
@@ -74,7 +74,7 @@ export default function TierExplorer() {
     <section id="tiers" className="scroll-mt-20 space-y-5">
       <div className="flex items-end justify-between">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-terracotta">Unlimited K-BBQ Sets</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-terracotta-ink">Unlimited K-BBQ Sets</span>
           <h3 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal sm:text-3xl">Choose Your Feast</h3>
         </div>
         <span className="rounded-full bg-cream-dark px-3 py-1 text-xs font-medium text-charcoal-muted">
@@ -96,7 +96,7 @@ export default function TierExplorer() {
                 on ? "bg-cream-light text-charcoal shadow-sm" : "text-charcoal-muted hover:text-charcoal"
               }`}
             >
-              <span className="block text-sm font-extrabold text-terracotta sm:text-base">
+              <span className="block text-sm font-extrabold text-terracotta-ink sm:text-base">
                 {PESO}
                 {c.price}
               </span>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useBooking } from "./booking-context";
@@ -172,7 +172,7 @@ export default function ReservationForm({
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl bg-terracotta-soft px-3.5 py-2.5 text-xs font-semibold text-terracotta">
+        <p role="alert" className="rounded-xl bg-terracotta-soft px-3.5 py-2.5 text-xs font-semibold text-terracotta-ink">
           {error}
         </p>
       )}

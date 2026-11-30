@@ -1,6 +1,6 @@
 import BookButton from "./BookButton";
 
-const link = "flex flex-col items-center justify-center rounded-xl py-1.5 text-charcoal transition-colors hover:text-terracotta active:bg-cream";
+const link = "flex flex-col items-center justify-center rounded-xl py-1.5 text-charcoal transition-colors hover:text-terracotta-ink active:bg-cream";
 
 export default function MobileNav() {
   return (
@@ -20,7 +20,7 @@ export default function MobileNav() {
           <span className="text-[11px] font-bold">Promos</span>
         </a>
 
-        <BookButton className="flex flex-col items-center justify-center rounded-xl py-1.5 text-terracotta transition-colors active:bg-terracotta-soft">
+        <BookButton className="flex flex-col items-center justify-center rounded-xl py-1.5 text-terracotta-ink transition-colors active:bg-terracotta-soft">
           <svg className="mb-0.5 h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="3" />
             <line x1="16" y1="2" x2="16" y2="6" />

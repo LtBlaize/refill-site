@@ -1,4 +1,4 @@
-﻿import type { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { PESO } from "@/lib/site-data";
 
 const ic = "h-8 w-8";
@@ -104,7 +104,7 @@ export default function Banchan() {
     <section id="banchan" className="scroll-mt-20 space-y-4">
       <div className="flex items-end justify-between">
         <div>
-          <span className="font-kr text-xs font-bold text-terracotta">
+          <span className="font-kr text-xs font-bold text-terracotta-ink">
             {"\uBB34\uD55C \uBC18\uCC2C"} {"\u2022"} Bottomless Sides
           </span>
           <h3 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal">Banchan &amp; Signature Dips</h3>
@@ -120,7 +120,7 @@ export default function Banchan() {
           >
             <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-2xl ${it.bg}`}>{it.icon}</div>
             <div>
-              <span className="font-kr text-[11px] font-bold text-terracotta">{it.ko}</span>
+              <span className="font-kr text-[11px] font-bold text-terracotta-ink">{it.ko}</span>
               <h4 className="font-display text-sm font-extrabold text-charcoal">{it.name}</h4>
               <p className="mt-0.5 text-[11px] leading-snug text-charcoal-muted">{it.desc}</p>
             </div>

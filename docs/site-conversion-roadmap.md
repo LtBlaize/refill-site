@@ -20,7 +20,7 @@ app/
   (refill)/
     layout.tsx          current layout.tsx, unchanged (noindex)
     globals.css         current file, unchanged
-    r/[token]/...       moved here, no code edits
+    r/[token]/...       moved here; one edit (2026-12-01): closed table redirects to /
   api/                  stays put
 components/site/
   Header.tsx  MobileNav.tsx  Hero.tsx  Logo.tsx  Footer.tsx
@@ -31,7 +31,7 @@ lib/site-data.ts        tiers, prices, banchan, hours, address
 ```
 
 Route groups give each side its own root layout, so refill CSS and site CSS never mix.
-QR URLs (`/r/<token>`) do not change.
+The `/r/<token>` URL shape does not change, but the real business needs its own tokens (see Go-live plan).
 
 ## Phase 0: Prep
 - [x] `git checkout -b marketing-site`
@@ -191,10 +191,10 @@ Reservations: -> CHOSE B (Messenger/SMS)
 ## Phase 7: Verify and deploy
 - [x] `npm run build` passes (strict TS)
 - [ ] Compare against the original HTML at 390px and 1280px
-- [ ] Refill regression: invalid token, closed table, real order, status polling
+- [x] Refill regression on the LuxeSamG test account (2026-12-01): invalid token, closed table, real order, status polling all pass. Not explicitly confirmed: rapid double-tap on Submit, kitchen printer/display output.
 - [x] Lighthouse on `/`
 - [x] `/r/<token>` still `noindex`; `/` is indexable (checked on prod build)
-- [ ] QR codes need reprinting only if the domain changes
+- [ ] QR codes: the old rule "reprint only if the domain changes" no longer holds. The real Samgyupbob business gets its own tables and tokens, so new QR codes must be printed. LuxeSamG tokens are test-only.
 - [ ] Merge and deploy
 
 ## Progress log (as built)
@@ -218,7 +218,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Inclusions: unlimited House Iced Tea (299), USDA Beef Belly, bulgogi, cheesy corn, steamed egg (399)
 - [ ] Hero claims: "No Timer", "8+ Sides", "Starts PHP 199"
 - [x] Reservation contact: Messenger set, SMS off. Test https://m.me/61596572079097 on a phone.
-- [ ] Set SITE_URL in hosting env to the marketing domain (canonical and OG URLs read it)
+- [ ] Set SITE_URL in hosting env to the marketing domain (canonical and OG URLs read it). Domain is a new Samgyupbob subdomain, not created yet; refill.fluxpoint-os.com is the test host only.
 - [x] Contact: Messenger only (61596572079097); SMS intentionally off (smsNumber is empty)
 - [x] Lighthouse 100 / 100 / 100 / 100 (a11y fixed)
 
@@ -237,12 +237,12 @@ Verified: `tsc` clean, `next build` passes, `/` indexable with canonical + OG + 
 Still open:
 - You: open https://m.me/61596572079097 on a phone (must be a Facebook Page that accepts messages)
 - You: visual compare vs original HTML at 390px and 1280px (tier cards known tight)
-- You: refill regression on /r/<token> (real order, invalid token, closed table, status polling)
+- DONE 2026-12-01: refill regression on /r/<token> (real order, invalid token, closed table, status polling), on LuxeSamG
 - You: booking form on a real phone (Messenger copies the message, opens chat)
 - Owner: confirm every item in the owner list above; copy gets edited to match their answers
-- Owner/you: marketing domain, then set SITE_URL in hosting env (currently refill.fluxpoint-os.com in .env.local)
+- Owner/you: marketing domain, then set SITE_URL in hosting env (currently refill.fluxpoint-os.com in .env.local, which is the test host; a new Samgyupbob subdomain is planned)
 - Deferred: real photos via next/image (OG image and icon are text/vector placeholders)
-- Last: merge `marketing-site` and deploy. QR codes only need reprinting if the domain changes.
+- Last: merge `marketing-site` and deploy. Real-business QR codes must be created and printed first (see Go-live plan).
 
 ## Phase 8: Owner menu + brand update (planned, nothing built yet)
 Source of truth: the owner's printed menu poster (2026-11-30). It replaces the HTML mockup for prices, tiers, inclusions, promo and branding. The old "Owner confirmation list" items on tiers, inclusions, Hero claims and the 4+1 promo are superseded by this phase.
@@ -311,10 +311,10 @@ Still open, code (optional polish):
 Still open, you:
 - [ ] Open https://m.me/61596572079097 on a phone
 - [ ] Booking form on a real phone (Messenger copies the message, opens the chat)
-- [ ] Refill regression on /r/<token>: invalid token, closed table, real order, status polling
+- [x] Refill regression on /r/<token>: invalid token, closed table, real order, status polling (done 2026-12-01 on LuxeSamG)
 - [ ] Look at the site on a real phone at 390px (emulation passed)
-- [ ] Set SITE_URL in the hosting env to the marketing domain
-- [ ] Merge marketing-site and deploy (QR codes only change if the domain changes)
+- [ ] Set SITE_URL in the hosting env to the new Samgyupbob subdomain (not created yet)
+- [ ] Merge marketing-site and deploy (after the Go-live plan steps below)
 
 Still open, owner must confirm (nothing here is verified):
 - [ ] Refill last-call time: UNVERIFIED, owner confirmation required. Publish none.
@@ -326,3 +326,37 @@ Still open, owner must confirm (nothing here is verified):
 - [ ] Booking time slots (4:00 to 10:00 PM, the 10:00 PM slot was a guess)
 - [ ] Keep "Eat All You Can" on tier cards instead of the poster's "UNLI"
 - [ ] Hero stat "6+ Sides" (the poster lists 9 dishes)
+
+## Refill app: test results and go-live plan (as of 2026-12-01)
+
+### Decision
+Keep testing and polishing on the test setup. The real Samgyupbob account is NOT created in FluxPoint yet. `refill.fluxpoint-os.com` is only a test host. A new subdomain for Samgyupbob will be made later.
+
+### Refill test on LuxeSamG (test business, tables Table 1 and Tabble 2)
+- [x] Real order: 1 new `refill_requests` row, went pending to sent in about 2 seconds, `claimed_by` filled, result 3 sent / 0 rejected.
+- [x] Status polling: the page went pending to sent without a reload.
+- [x] Closed table: submit from a stale open page is rejected by the server; no new row created.
+- [x] Stale requests: the two pending Nov 28 requests were swept to `rejected` / `session_closed` when the POS came online, so old requests cannot replay into a new session.
+- [x] Invalid token still shows "QR code not valid".
+- [x] No test data left behind: both tables unoccupied, all sessions closed or cancelled.
+- [ ] Not proven: rapid double-tap on Submit (one row is consistent with the guard working, but only one tap may have been made). Optional retest.
+- [ ] Not confirmed: kitchen printer or display showed the refill.
+- Note: refills were claimed by `3a3a164a...` on Nov 22 and by `28e1a4c9...` on Nov 30. Probably a different POS device or login; works either way. Confirm which device is the real one.
+
+### Change made: closed table redirects to the website
+- [x] `app/(refill)/r/[token]/page.tsx`: when the token is valid but the table has no open session, `redirect("/")` instead of the "table isn't open" notice. Tested locally, works.
+- Invalid token keeps its "ask your server" message (decision: redirect closed tables only).
+- Only affects page load. A page already open when the session closes still gets the server's rejection on submit (tested, intended).
+- `redirect("/")` is correct because the marketing site and refill pages are the same app on one domain.
+- [ ] Commit this change on `marketing-site`. Delete `page.tsx.bak` first if it still exists (it must not be committed).
+
+### Go-live plan (do these when ready to launch; none done yet)
+1. [ ] Create the new subdomain for Samgyupbob (DNS and hosting).
+2. [ ] In the POS, create the real business named "Samgyupbob" (the name prints on receipts). Set up menu, packages, tables, staff and device login. How the POS creates accounts is not known here.
+3. [ ] Generate tokens for the real tables (probably `scripts/make-qr.mjs`).
+4. [ ] Hosting env: `BUSINESS_ID` = the real business ID (not LuxeSamG's `41b8f2b5-...`), `SITE_URL` = the new subdomain.
+5. [ ] Smoke test with a real-business token: page loads, closed table redirects to the website, one refill goes through. Cancel the test session in the POS afterwards.
+6. [ ] Print and place the new QR codes. Do not reuse LuxeSamG QR codes.
+7. [ ] Merge `marketing-site` and deploy.
+
+Security: a `/r/<token>` link is a live credential for that table. Fine to paste for LuxeSamG, but do not share real-business links.

@@ -60,7 +60,7 @@ export default function TierExplorer() {
                 <span className="font-display text-[10px] font-bold uppercase tracking-widest text-gold">
                   Eat All You Can
                 </span>
-                <span className="font-display text-4xl font-black text-cream-light sm:text-5xl">
+                <span className="font-display text-3xl font-black text-cream-light sm:text-5xl">
                   {PESO}
                   {c.price}
                 </span>

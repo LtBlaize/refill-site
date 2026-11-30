@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-terracotta/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-16 -left-10 h-56 w-56 rounded-full bg-gold/20 blur-2xl" />
 
-      <svg className="pointer-events-none absolute bottom-0 right-0 h-48 w-48 opacity-20 sm:h-64 sm:w-64" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <svg className="pointer-events-none absolute -bottom-8 -right-8 h-48 w-48 opacity-15 sm:h-56 sm:w-56" viewBox="0 0 200 200" fill="none" aria-hidden="true">
         <circle cx="135" cy="135" r="75" stroke="#D4B483" strokeWidth="3" />
         <circle cx="135" cy="135" r="62" stroke="#D4B483" strokeWidth="1.5" strokeDasharray="6 6" />
         <path d="M85 110 C105 95, 130 105, 150 90" stroke="#B3602B" strokeWidth="6" strokeLinecap="round" />

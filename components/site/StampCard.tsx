@@ -41,21 +41,26 @@ export default function StampCard() {
                 type="button"
                 onClick={() => setStamps(i)}
                 aria-pressed={stamped}
-                aria-label={`Stamp ${i}${reward ? " (reward)" : ""}`}
                 className={`flex aspect-square flex-col items-center justify-center rounded-xl border-2 transition-all active:scale-90 sm:rounded-2xl ${look}`}
               >
+                <span className="sr-only">
+                  Stamp {i}
+                  {reward ? ", reward" : ""}
+                </span>
                 {stamped ? (
                   <>
-                    <span className="text-sm font-black sm:text-base">{"\u2713"}</span>
-                    {reward && <span className="text-[8px] font-bold uppercase">Reward</span>}
+                    <span aria-hidden="true" className="text-sm font-black sm:text-base">{"\u2713"}</span>
+                    {reward && (
+                      <span aria-hidden="true" className="hidden text-[8px] font-bold uppercase sm:block">Reward</span>
+                    )}
                   </>
                 ) : reward ? (
                   <>
-                    <span className="text-sm sm:text-base">{"\uD83C\uDF81"}</span>
-                    <span className="text-[8px] font-extrabold uppercase text-terracotta-ink">Reward</span>
+                    <span aria-hidden="true" className="text-sm sm:text-base">{"\uD83C\uDF81"}</span>
+                    <span aria-hidden="true" className="hidden text-[8px] font-extrabold uppercase text-terracotta-ink sm:block">Reward</span>
                   </>
                 ) : (
-                  <span className="font-display text-sm font-bold">{i}</span>
+                  <span aria-hidden="true" className="font-display text-sm font-bold">{i}</span>
                 )}
               </button>
             );

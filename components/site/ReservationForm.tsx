@@ -106,7 +106,7 @@ export default function ReservationForm({
       <select id={id("time")} value={time} onChange={(e) => setTime(e.target.value)} className={`${field} font-medium`}>
         {TIME_SLOTS.map((s) => (
           <option key={s.value} value={s.value}>
-            {inline ? s.long : s.value}
+            {s.value}
           </option>
         ))}
       </select>
@@ -121,7 +121,7 @@ export default function ReservationForm({
       <select id={id("pax")} value={pax} onChange={(e) => setPax(e.target.value)} className={`${field} font-semibold`}>
         {PAX_OPTIONS.map((p) => (
           <option key={p.value} value={p.value}>
-            {inline ? p.long : p.value}
+            {p.value}
           </option>
         ))}
       </select>

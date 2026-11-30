@@ -1,104 +1,181 @@
 "use client";
 
-import { useState } from "react";
-import { Caveat_Brush, Lilita_One } from "next/font/google";
+import { useRef, useState, type KeyboardEvent } from "react";
 import BillEstimator from "./BillEstimator";
 import BookButton from "./BookButton";
+import Photo from "./Photo";
+import type { PhotoKey } from "@/lib/photos";
 import { PESO } from "@/lib/site-data";
 import { TIER_CARDS, type TierPrice } from "@/lib/tier-data";
 
-const brush = Caveat_Brush({ subsets: ["latin"], weight: "400" });
-const chunky = Lilita_One({ subsets: ["latin"], weight: "400" });
+const slot = (p: TierPrice) => `menu-${p}` as PhotoKey;
+const tagFor = (p: TierPrice) => (p >= 379 ? "Upgrades:" : "Restrictions:");
+
+function PriceBadge({ price, className = "" }: { price: number; className?: string }) {
+  return (
+    <div className={`brush-edge flex flex-col items-center justify-center bg-charcoal py-3 pl-3 pr-6 text-cream-light ${className}`}>
+      <span className="whitespace-nowrap leading-none">
+        <span className="font-display text-2xl font-extrabold">{PESO}</span>
+        <span className="font-chunky text-4xl sm:text-5xl">{price}</span>
+      </span>
+      <span className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-caramel-tint">per person</span>
+    </div>
+  );
+}
+
+function Features({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-2 space-y-1 text-sm text-charcoal-light">
+      {items.map((f) => (
+        <li key={f} className="flex gap-2">
+          <span aria-hidden="true" className="font-bold text-caramel-dark">
+            {"\u2713"}
+          </span>
+          <span>{f}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function TierExplorer() {
   const [tier, setTier] = useState<TierPrice>(299);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const order = TIER_CARDS.map((c) => c.price);
+  const active = TIER_CARDS.find((c) => c.price === tier) ?? TIER_CARDS[0];
+
+  function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
+    const i = order.indexOf(tier);
+    let n = i;
+    if (e.key === "ArrowRight") n = (i + 1) % order.length;
+    else if (e.key === "ArrowLeft") n = (i - 1 + order.length) % order.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = order.length - 1;
+    else return;
+    e.preventDefault();
+    setTier(order[n]);
+    tabRefs.current[n]?.focus();
+  }
 
   return (
-    <section id="tiers" className="scroll-mt-20 space-y-5">
-      <div className="corner-brackets relative flex items-end justify-between px-4 py-3">
+    <section id="tiers" className="scroll-mt-20">
+      <div className="corner-brackets relative mb-6 flex items-end justify-between px-4 py-3">
         <div>
-          <span className={`${brush.className} block text-2xl leading-none text-terracotta-ink sm:text-3xl`}>Eat all you can!</span>
-          <h3 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal sm:text-3xl">Choose Your Menu</h3>
+          <span className="block font-brush text-2xl leading-none text-crimson sm:text-3xl">Eat all you can!</span>
+          <h2 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal sm:text-3xl">Choose Your Menu</h2>
         </div>
-        <span className="rounded-full bg-cream-dark px-3 py-1 text-xs font-medium text-charcoal-muted">
-          Per Head {"\u2022"} Net
-        </span>
+        <span className="text-xs font-semibold text-charcoal-muted">Per head</span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-cream-dark p-1.5 sm:grid-cols-4" role="tablist" aria-label="Menu tiers">
-        {TIER_CARDS.map((c) => {
-          const on = c.price === tier;
-          return (
-            <button
-              key={c.price}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => setTier(c.price)}
-              className={`rounded-xl px-2 py-2.5 font-display text-xs font-bold transition-all sm:text-sm ${
-                on ? "bg-cream-light text-charcoal shadow-sm" : "text-charcoal-muted hover:text-charcoal"
-              }`}
-            >
-              <span className="block text-sm font-extrabold text-terracotta-ink sm:text-base">
-                {PESO}
-                {c.price}
-              </span>
-              {c.tab}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="space-y-3">
-        {TIER_CARDS.map((c) => {
-          const on = c.price === tier;
-          return (
-            <article
-              key={c.price}
-              onClick={() => setTier(c.price)}
-              className={`flex cursor-pointer items-stretch overflow-hidden rounded-3xl border bg-cream-light shadow-card transition-all ${
-                on ? "border-terracotta ring-2 ring-terracotta" : "border-gold/40"
-              }`}
-            >
-              <div className="brush-edge flex w-32 shrink-0 flex-col items-center justify-center bg-charcoal py-5 pl-2 pr-5 text-center sm:w-40">
-                <span className="font-display text-[10px] font-bold uppercase tracking-widest text-gold">
-                  Eat All You Can
+      {/* Mobile and tablet: compact tabs + one focused panel */}
+      <div className="lg:hidden">
+        <div
+          role="tablist"
+          aria-label="Menus"
+          onKeyDown={onTabKey}
+          className="hairline grid grid-cols-4 bg-cream-dark"
+        >
+          {TIER_CARDS.map((c, i) => {
+            const on = c.price === tier;
+            return (
+              <button
+                key={c.price}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`tab-${c.price}`}
+                aria-selected={on}
+                aria-controls="tier-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => setTier(c.price)}
+                className={`px-1 py-2.5 text-center transition-colors ${
+                  on ? "bg-charcoal text-cream-light" : "text-charcoal-muted hover:text-charcoal"
+                }`}
+              >
+                <span className="block font-chunky text-xl leading-none">
+                  <span className="font-display text-sm font-extrabold">{PESO}</span>
+                  {c.price}
                 </span>
-                <span aria-hidden="true" className="my-1.5 h-1 w-10 rounded-full bg-gold-dark" />
-                <span className="whitespace-nowrap font-display text-[2rem] font-extrabold leading-none tracking-tight text-cream-light sm:text-5xl"><span className="font-display font-extrabold">{PESO}</span><span className={`${chunky.className} font-normal`}>{c.price}</span></span>
-                <span className="mt-1.5 text-[10px] font-semibold text-cream/60">/ person</span>
-              </div>
+              </button>
+            );
+          })}
+        </div>
 
-              <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:pl-5">
-                <div>
-                  <h4 className="inline-block rounded-md bg-gold px-2.5 py-1 font-display text-base font-extrabold uppercase leading-tight text-charcoal">
-                    {c.title}
-                  </h4>
-                  <ul className="mt-3 space-y-1.5 text-sm text-charcoal-light">
-                    {c.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2.5">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-terracotta/10 text-xs font-bold text-terracotta-ink">
-                          {"\u2713"}
-                        </span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <BookButton
-                  tier={c.price}
-                  className="w-full rounded-xl bg-charcoal py-2.5 font-display text-sm font-bold text-cream-light transition-colors hover:bg-charcoal-light"
-                >
-                  Reserve this menu
-                </BookButton>
-              </div>
-            </article>
-          );
-        })}
+        <div id="tier-panel" role="tabpanel" aria-labelledby={`tab-${active.price}`} className="mt-4 space-y-4">
+          <Photo slot={slot(active.price)} sizes="100vw" className="w-full" ratio="4 / 3" />
+          <div className="flex items-center gap-4">
+            <PriceBadge price={active.price} className="shrink-0" />
+            <div>
+              <h3 className="font-display text-lg font-extrabold uppercase leading-tight text-charcoal">{active.title}</h3>
+              <p className="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-crimson">{tagFor(active.price)}</p>
+            </div>
+          </div>
+          <Features items={active.features} />
+          <BookButton tier={active.price} className="btn-primary w-full">
+            Reserve this menu
+          </BookButton>
+        </div>
       </div>
 
-      <BillEstimator tier={tier} onTierChange={setTier} />
+      {/* Desktop: ledger + sticky spotlight */}
+      <div className="hidden gap-10 lg:grid lg:grid-cols-12">
+        <div className="col-span-7 border-t border-charcoal/15">
+          {TIER_CARDS.map((c) => {
+            const on = c.price === tier;
+            return (
+              <div
+                key={c.price}
+                onClick={() => setTier(c.price)}
+                className={`grid cursor-pointer grid-cols-[7rem_10rem_1fr] items-center gap-5 border-b border-l-4 border-b-charcoal/15 py-5 pl-4 transition-colors ${
+                  on ? "border-l-crimson bg-cream-light" : "border-l-transparent hover:bg-cream-light/60"
+                }`}
+              >
+                <Photo slot={slot(c.price)} ratio="css" sizes="112px" className="skillet-frame aspect-square w-28" />
+                <PriceBadge price={c.price} />
+                <div>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setTier(c.price);
+                    }}
+                    className="text-left"
+                  >
+                    <span className="block font-display text-lg font-extrabold uppercase leading-tight text-charcoal">
+                      {c.title}
+                    </span>
+                  </button>
+                  <p className="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-crimson">{tagFor(c.price)}</p>
+                  <Features items={c.features} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <aside className="col-span-5">
+          <div className="sticky top-24 space-y-4">
+            <Photo slot={slot(active.price)} sizes="40vw" className="w-full" ratio="4 / 3" />
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-crimson">{tagFor(active.price)}</p>
+                <h3 className="font-display text-xl font-extrabold uppercase leading-tight text-charcoal">{active.title}</h3>
+              </div>
+              <PriceBadge price={active.price} className="shrink-0" />
+            </div>
+            <BookButton tier={active.price} className="btn-primary w-full">
+              Reserve this menu
+            </BookButton>
+          </div>
+        </aside>
+      </div>
+
+      <div id="estimator" className="mx-auto mt-10 max-w-3xl scroll-mt-20">
+        <BillEstimator tier={tier} onTierChange={setTier} />
+      </div>
     </section>
   );
 }

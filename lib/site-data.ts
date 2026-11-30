@@ -15,6 +15,7 @@ export const PROMO_ACTIVE = true;
 
 export const NAV = [
   { href: "#tiers", label: "Menu" },
+  { href: "#estimator", label: "Estimator" },
   { href: "#side-dishes", label: "Side Dishes" },
   { href: "#loyalty", label: "Rewards" },
   { href: "#location", label: "Location" },

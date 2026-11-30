@@ -43,3 +43,7 @@
   background-image: radial-gradient(#D4B483 1px, transparent 1px);
   background-size: 16px 16px;
 }
+
+@utility brush-edge {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 18%, 100% 36%, calc(100% - 12px) 58%, 100% 78%, calc(100% - 7px) 100%, 0 100%);
+}

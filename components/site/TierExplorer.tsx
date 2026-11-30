@@ -56,21 +56,24 @@ export default function TierExplorer() {
                 on ? "border-terracotta ring-2 ring-terracotta" : "border-gold/40"
               }`}
             >
-              <div className="flex w-28 shrink-0 flex-col items-center justify-center bg-charcoal px-2 py-4 text-center sm:w-36">
+              <div className="brush-edge flex w-32 shrink-0 flex-col items-center justify-center bg-charcoal py-5 pl-2 pr-5 text-center sm:w-40">
                 <span className="font-display text-[10px] font-bold uppercase tracking-widest text-gold">
                   Eat All You Can
                 </span>
-                <span className="font-display text-3xl font-black text-cream-light sm:text-5xl">
+                <span aria-hidden="true" className="my-1.5 h-1 w-10 rounded-full bg-gold-dark" />
+                <span className="whitespace-nowrap font-display text-[2rem] font-extrabold leading-none tracking-tight text-cream-light sm:text-5xl">
                   {PESO}
                   {c.price}
                 </span>
-                <span className="text-[10px] font-semibold text-cream/60">/ person</span>
+                <span className="mt-1.5 text-[10px] font-semibold text-cream/60">/ person</span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+              <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:pl-5">
                 <div>
-                  <h4 className="font-display text-lg font-extrabold uppercase leading-tight text-charcoal">{c.title}</h4>
-                  <ul className="mt-2 space-y-1.5 text-sm text-charcoal-light">
+                  <h4 className="inline-block rounded-md bg-gold px-2.5 py-1 font-display text-base font-extrabold uppercase leading-tight text-charcoal">
+                    {c.title}
+                  </h4>
+                  <ul className="mt-3 space-y-1.5 text-sm text-charcoal-light">
                     {c.features.map((f) => (
                       <li key={f} className="flex items-center gap-2.5">
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-terracotta/10 text-xs font-bold text-terracotta-ink">

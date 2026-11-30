@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans, Noto_Sans_KR } from "next/font/google";
 import "./site.css";
 
@@ -14,9 +14,23 @@ const noto = Noto_Sans_KR({
   variable: "--font-noto-kr",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"),
   title: "SAMGYUPBOB UNLIMITED (\uC0BC\uACB9\uC0B4) | Santa Rosa, Laguna",
   description: "Unlimited K-BBQ in Brgy. Dila, Santa Rosa, Laguna.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "SAMGYUPBOB UNLIMITED | Santa Rosa, Laguna",
+    description: "Unlimited K-BBQ in Brgy. Dila, Santa Rosa, Laguna.",
+    type: "website",
+    locale: "en_PH",
+  },
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {

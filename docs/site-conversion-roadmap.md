@@ -6,8 +6,8 @@ Target: this project (Next.js 15 App Router, Supabase refill app).
 Work through the phases in order. Tick boxes as you go. Commit after each phase.
 
 ## Decisions to make before Phase 5
-- [ ] Reservations: **A** save to Supabase / **B** open prefilled SMS or Messenger link / **C** placeholder wording only
-- [ ] Stamp card: keep as static explainer / build real loyalty later (separate project)
+- [x] Reservations: **A** save to Supabase / **B** open prefilled SMS or Messenger link / **C** placeholder wording only -> CHOSE B (Messenger/SMS)
+- [x] Stamp card: kept as labeled preview (real loyalty = separate project)
 
 ## Target structure
 
@@ -34,16 +34,16 @@ Route groups give each side its own root layout, so refill CSS and site CSS neve
 QR URLs (`/r/<token>`) do not change.
 
 ## Phase 0: Prep
-- [ ] `git checkout -b marketing-site`
-- [ ] Note: `lib/supabase.ts` and `scripts/make-qr.mjs` were not in the source dump; they need no changes
+- [x] `git checkout -b marketing-site`
+- [x] Note: `lib/supabase.ts` and `scripts/make-qr.mjs` were not in the source dump; they need no changes
 
 ## Phase 1: Restructure routes
-- [ ] Create `app/(refill)/`
-- [ ] Move `app/layout.tsx`, `app/globals.css`, `app/r/` into `app/(refill)/`
-- [ ] Create `app/(site)/layout.tsx` and `app/(site)/page.tsx` (placeholders)
-- [ ] Delete old `app/page.tsx` and top-level `app/layout.tsx`
-- [ ] `npm run dev`, confirm `/r/<token>` works exactly as before
-- [ ] Commit
+- [x] Create `app/(refill)/`
+- [x] Move `app/layout.tsx`, `app/globals.css`, `app/r/` into `app/(refill)/`
+- [x] Create `app/(site)/layout.tsx` and `app/(site)/page.tsx` (placeholders)
+- [x] Delete old `app/page.tsx` and top-level `app/layout.tsx`
+- [x] `npm run dev`, confirm `/r/<token>` works exactly as before
+- [x] Commit
 
 ## Phase 2: Tailwind v4, theme, fonts
 
@@ -51,13 +51,13 @@ QR URLs (`/r/<token>`) do not change.
 npm i tailwindcss @tailwindcss/postcss postcss
 ```
 
-- [ ] Create `postcss.config.mjs`:
+- [x] Create `postcss.config.mjs`:
 
 ```js
 export default { plugins: { "@tailwindcss/postcss": {} } };
 ```
 
-- [ ] Create `app/(site)/site.css`:
+- [x] Create `app/(site)/site.css`:
 
 ```css
 @import "tailwindcss";
@@ -88,7 +88,7 @@ export default { plugins: { "@tailwindcss/postcss": {} } };
 @utility grill-pattern { background-image: radial-gradient(#D4B483 1px, transparent 1px); background-size: 16px 16px; }
 ```
 
-- [ ] Create `app/(site)/layout.tsx`:
+- [x] Create `app/(site)/layout.tsx`:
 
 ```tsx
 import type { Metadata } from "next";
@@ -100,7 +100,7 @@ const outfit  = Outfit({ subsets: ["latin"], weight: ["600","700","800","900"], 
 const noto    = Noto_Sans_KR({ weight: ["500","700","900"], preload: false, variable: "--font-noto-kr" });
 
 export const metadata: Metadata = {
-  title: "SAMGYUPBOB UNLIMITED (삼겹살) | Santa Rosa, Laguna",
+  title: "SAMGYUPBOB UNLIMITED (ì‚¼ê²¹ì‚´) | Santa Rosa, Laguna",
   description: "Unlimited K-BBQ in Brgy. Dila, Santa Rosa, Laguna.",
 };
 
@@ -115,8 +115,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-- [ ] Render a test `<h1 className="bg-terracotta text-white font-display">Test</h1>` on `/` to confirm theme + fonts
-- [ ] Commit
+- [x] Render a test `<h1 className="bg-terracotta text-white font-display">Test</h1>` on `/` to confirm theme + fonts
+- [x] Commit
 
 ## Phase 3: Port static markup
 Order (same as the HTML): Header, Hero, Tiers, Banchan, Loyalty, Location, Footer, MobileNav.
@@ -134,17 +134,17 @@ Mechanical conversions:
 | `&` in text | `&amp;` |
 | `<br>`, `<input>` | `<br />`, `<input />` |
 
-- [ ] `lib/site-data.ts` (tiers 199/299/399, banchan, hours 11AM-10PM, address)
-- [ ] `Logo.tsx` (the big SVG)
-- [ ] Header
-- [ ] Hero
-- [ ] Tiers (static cards first)
-- [ ] Banchan
-- [ ] Loyalty (static first)
-- [ ] Location (keep the Google Maps link)
-- [ ] Footer
-- [ ] MobileNav
-- [ ] Commit
+- [x] `lib/site-data.ts` (tiers 199/299/399, banchan, hours 11AM-10PM, address)
+- [x] `Logo.tsx` (the big SVG)
+- [x] Header
+- [x] Hero
+- [x] Tiers (static cards first)
+- [x] Banchan
+- [x] Loyalty (static first)
+- [x] Location (keep the Google Maps link)
+- [x] Footer
+- [x] MobileNav
+- [x] Commit
 
 ## Phase 4: Port the interactivity
 
@@ -157,32 +157,32 @@ Mechanical conversions:
 | `handleReservationSubmit` (2 duplicate forms) | one `ReservationForm.tsx` used inline and in the modal |
 | `closeConfirmationModal()`, `showToast()` | `Modal.tsx`, `Toast.tsx` driven by context |
 
-- [ ] BookingProvider + Modal
-- [ ] ReservationForm (single component)
-- [ ] Tiers interactive
-- [ ] BillEstimator
-- [ ] StampCard
-- [ ] Toast
-- [ ] Default date = today via effect or lazy init (avoid hydration mismatch)
-- [ ] Modals: ESC to close, focus trap, `aria-modal`; conditional rendering instead of `hidden`/`flex` toggling
-- [ ] Commit
+- [x] BookingProvider + Modal
+- [x] ReservationForm (single component)
+- [x] Tiers interactive
+- [x] BillEstimator
+- [x] StampCard
+- [x] Toast (skipped: Message Us became a real link in Phase 5)
+- [x] Default date = today via effect or lazy init (avoid hydration mismatch)
+- [x] Modals: ESC to close, focus trap, `aria-modal`; conditional rendering instead of `hidden`/`flex` toggling
+- [x] Commit
 
 ## Phase 5: Make demo parts real (per your decisions)
 
-Reservations:
+Reservations: -> CHOSE B (Messenger/SMS)
 - **A, Supabase:** `reservations` table + `app/api/reservations/route.ts`, copying the pattern from `app/api/refill/route.ts` (client idempotency id, caps, 429). Ref code comes from the real row. Needs a way for staff to see them.
 - **B, no backend:** form opens a prefilled `sms:` / `m.me/<page>` link; confirmation text becomes "Request sent, we'll confirm shortly."
 - **C, placeholder:** remove "instant confirmation" wording and the fake `#SGB-1234` code.
 
-- [ ] Reservation behavior implemented
-- [ ] Stamp card: label as demo/explainer or remove tap-to-toggle
-- [ ] Messenger button: replace toast with a real `m.me/...` link
-- [ ] Commit
+- [x] Reservation behavior implemented
+- [x] Stamp card: labeled as demo/explainer
+- [x] Messenger button: replace toast with a real `m.me/...` link
+- [x] Commit
 
 ## Phase 6: SEO, polish, assets
-- [ ] `metadata` with OG tags and canonical
-- [ ] `app/robots.ts`: allow `/`, disallow `/r/` and `/api/`
-- [ ] `LocalBusiness` JSON-LD (address, hours, price range)
+- [x] `metadata` with OG tags and canonical (set NEXT_PUBLIC_SITE_URL before deploy)
+- [x] `app/robots.ts`: allow `/`, disallow `/r/` and `/api/`
+- [x] `LocalBusiness` JSON-LD (address, hours, price range)
 - [ ] `app/icon.png` + OG image
 - [ ] Photos (when available) via `next/image` in `public/`
 - [ ] Mobile pass: sticky bottom nav, `pb-24`, iOS safe-area inset on booking drawer
@@ -196,3 +196,15 @@ Reservations:
 - [ ] `/r/<token>` still `noindex`; `/` is indexable
 - [ ] QR codes need reprinting only if the domain changes
 - [ ] Merge and deploy
+
+## Progress log (as built)
+- Phase 3: tiers + estimator were made interactive right away (shared tier state) instead of static first.
+- Added a client BookButton so Header/Hero/MobileNav never needed rewriting in Phase 4.
+- Phase 4 changes vs the original HTML: "today" uses the local date (original used UTC, wrong before 8am in PH), past dates blocked, one shared ReservationForm, reusable Modal (ESC, focus trap, scroll lock).
+- Phase 5 (option B): the form builds a message. Messenger copies it to the clipboard and opens the m.me chat (Messenger cannot prefill text); the SMS link is prefilled. Config lives in lib/contact.ts. The fake #SGB reference is gone; wording says "not reserved yet".
+- Known polish items: tier cards are tight in the 768px column (pills wrap); stamp card is still an anyone-can-tap demo.
+
+## Remaining
+- [x] Phase 5: stamp card decision (kept as labeled preview)
+- [ ] Phase 6 and Phase 7 (above)
+- [ ] Before launch: confirm prices, promos, hours, "last call 9:30 PM" and the kids discount are real (the HTML may have been a mockup)

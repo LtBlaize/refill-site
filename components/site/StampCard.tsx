@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -13,14 +13,14 @@ export default function StampCard() {
       <div className="rounded-2xl border border-gold/30 bg-cream-light/95 p-4 backdrop-blur-xs sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta">VIP Suki Rewards</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta">Coming soon &middot; Preview</span>
             <h3 className="font-display text-xl font-extrabold text-charcoal">Samgyupbob Stamp Card</h3>
             <p className="text-xs text-charcoal-muted">
-              Tap stamps to preview! Collect <strong>5 visits</strong> for <strong>1 FREE Unli Meal</strong>.
+              Sample card only. Rewards are not live yet. Tap the stamps to see how it could work.
             </p>
           </div>
           <span className="rounded-full border border-gold/40 bg-cream px-3 py-1.5 font-display text-xs font-bold text-charcoal">
-            {stamps} / {TOTAL} Stamps
+            Preview &middot; {stamps} / {TOTAL}
           </span>
         </div>
 
@@ -38,7 +38,7 @@ export default function StampCard() {
                 key={i}
                 type="button"
                 onClick={() => setStamps(i)}
-                aria-label={`Set stamps to ${i}`}
+                aria-label={`Set sample stamps to ${i}`}
                 className={`flex aspect-square flex-col items-center justify-center rounded-2xl border-2 transition-all active:scale-90 ${look}`}
               >
                 {stamped ? (
@@ -49,7 +49,7 @@ export default function StampCard() {
                 ) : last ? (
                   <>
                     <span className="text-base sm:text-lg">{"\uD83C\uDF81"}</span>
-                    <span className="mt-0.5 text-[9px] font-extrabold uppercase text-terracotta">FREE!</span>
+                    <span className="mt-0.5 text-[9px] font-extrabold uppercase text-terracotta">Reward</span>
                   </>
                 ) : (
                   <>
@@ -64,21 +64,16 @@ export default function StampCard() {
 
         <div className="flex flex-col justify-between gap-3 border-t border-gold/25 pt-3 sm:flex-row sm:items-center">
           <p className="text-xs font-medium text-charcoal-light" aria-live="polite">
-            {stamps === TOTAL ? (
-              <>
-                <strong className="text-terracotta">{"\uD83C\uDF89"} Congratulations!</strong> You unlocked 1 FREE
-                Unlimited Meal or Drink Pitcher!
-              </>
-            ) : (
-              `${remaining} more K-BBQ session${remaining > 1 ? "s" : ""} until your free unlimited feast!`
-            )}
+            {stamps === TOTAL
+              ? "That is how a reward would unlock. Ask our staff about rewards when we launch them."
+              : `${remaining} more visit${remaining > 1 ? "s" : ""} to reach the sample reward.`}
           </p>
           <button
             type="button"
             onClick={() => setStamps(0)}
             className="self-start text-xs font-bold text-terracotta hover:underline sm:self-auto"
           >
-            Reset Demo Card
+            Reset preview
           </button>
         </div>
       </div>

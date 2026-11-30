@@ -10,9 +10,9 @@ export default function Hero() {
       <svg className="pointer-events-none absolute bottom-0 right-0 h-48 w-48 opacity-20 sm:h-64 sm:w-64" viewBox="0 0 200 200" fill="none" aria-hidden="true">
         <circle cx="135" cy="135" r="75" stroke="#D4B483" strokeWidth="3" />
         <circle cx="135" cy="135" r="62" stroke="#D4B483" strokeWidth="1.5" strokeDasharray="6 6" />
-        <path d="M85 110 C105 95, 130 105, 150 90" stroke="#C84B31" strokeWidth="6" strokeLinecap="round" />
+        <path d="M85 110 C105 95, 130 105, 150 90" stroke="#B3602B" strokeWidth="6" strokeLinecap="round" />
         <path d="M80 130 C105 115, 135 125, 160 110" stroke="#D4B483" strokeWidth="6" strokeLinecap="round" />
-        <path d="M90 150 C115 135, 140 145, 165 130" stroke="#C84B31" strokeWidth="6" strokeLinecap="round" />
+        <path d="M90 150 C115 135, 140 145, 165 130" stroke="#B3602B" strokeWidth="6" strokeLinecap="round" />
         <path d="M110 70 Q105 55 115 40" stroke="#FFFDF9" strokeWidth="2" strokeLinecap="round" />
         <path d="M135 62 Q130 47 140 32" stroke="#FFFDF9" strokeWidth="2" strokeLinecap="round" />
         <path d="M160 72 Q155 57 165 42" stroke="#FFFDF9" strokeWidth="2" strokeLinecap="round" />

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans, Noto_Sans_KR } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./site.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
@@ -7,11 +7,6 @@ const outfit = Outfit({
   subsets: ["latin"],
   weight: ["600", "700", "800", "900"],
   variable: "--font-outfit",
-});
-const noto = Noto_Sans_KR({
-  weight: ["500", "700", "900"],
-  preload: false,
-  variable: "--font-noto-kr",
 });
 
 export const viewport: Viewport = {
@@ -37,7 +32,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${jakarta.variable} ${outfit.variable} ${noto.variable}`}
+      className={`scroll-smooth ${jakarta.variable} ${outfit.variable}`}
     >
       <body className="bg-cream font-sans text-charcoal antialiased pb-[calc(6rem+env(safe-area-inset-bottom))] selection:bg-terracotta selection:text-white md:pb-12">
         {children}

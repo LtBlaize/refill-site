@@ -15,7 +15,7 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#2A1D17",
+          background: "#341410",
           color: "#FFFDF9",
         }}
       >

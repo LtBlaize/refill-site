@@ -7,7 +7,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-gold/30 bg-cream-light/95 backdrop-blur-md transition-all">
       <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
         <a href="#" className="group flex shrink-0 items-center gap-3 focus:outline-none">
-          <div className="relative h-12 w-12 shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative h-12 shrink-0 transition-transform duration-300 group-hover:scale-105">
             <Logo />
           </div>
           <div>

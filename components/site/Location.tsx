@@ -19,7 +19,7 @@ export default function Location() {
           <div>
             <div className="relative mb-4 flex h-40 items-center justify-center overflow-hidden rounded-2xl border border-gold/30 bg-cream">
               <svg className="h-full w-full" viewBox="0 0 300 160" fill="none" aria-hidden="true">
-                <rect width="300" height="160" fill="#F7F2E8" />
+                <rect width="300" height="160" fill="#F4F1DA" />
                 <path d="M-10 120 L310 45" stroke="#FFFDF9" strokeWidth="18" />
                 <path d="M-10 120 L310 45" stroke="#D4B483" strokeWidth="2" strokeDasharray="6 4" />
                 <path d="M110 -10 L165 170" stroke="#FFFDF9" strokeWidth="12" />
@@ -28,8 +28,8 @@ export default function Location() {
                   NATIONAL HIGHWAY 1
                 </text>
                 <g transform="translate(142, 48)">
-                  <circle cx="18" cy="34" r="10" fill="#C84B31" fillOpacity="0.25" />
-                  <path d="M18 4C11.37 4 6 9.37 6 16C6 24.5 18 35 18 35C18 35 30 24.5 30 16C30 9.37 24.63 4 18 4Z" fill="#C84B31" />
+                  <circle cx="18" cy="34" r="10" fill="#B3602B" fillOpacity="0.25" />
+                  <path d="M18 4C11.37 4 6 9.37 6 16C6 24.5 18 35 18 35C18 35 30 24.5 30 16C30 9.37 24.63 4 18 4Z" fill="#B3602B" />
                   <circle cx="18" cy="16" r="5" fill="#FFFDF9" />
                 </g>
               </svg>

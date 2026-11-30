@@ -7,7 +7,7 @@ export default function Loyalty() {
   return (
     <section id="loyalty" className="scroll-mt-20 space-y-4">
       {PROMO_ACTIVE && (
-        <div className="flex items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-terracotta to-[#A83820] p-4 text-white shadow-sm sm:p-5">
+        <div className="flex items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-terracotta to-[#7A3E1C] p-4 text-white shadow-sm sm:p-5">
           <div className="flex items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl backdrop-blur-sm">
               {"\uD83D\uDD25"}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Modal from "./Modal";
@@ -23,7 +23,7 @@ export function BookingDialog({
       onClose={onClose}
       labelledBy="booking-title"
       variant="sheet"
-      panelClassName="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-gold/40 bg-cream-light p-6 shadow-2xl sm:rounded-3xl"
+      panelClassName="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-gold/40 bg-cream-light p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl"
     >
       <div className="mb-4 flex items-center justify-between border-b border-gold/30 pb-3">
         <div className="flex items-center gap-2.5">

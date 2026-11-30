@@ -189,7 +189,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Commit
 
 ## Phase 7: Verify and deploy
-- [ ] `npm run build` passes (strict TS)
+- [x] `npm run build` passes (strict TS)
 - [ ] Compare against the original HTML at 390px and 1280px
 - [ ] Refill regression: invalid token, closed table, real order, status polling
 - [ ] Lighthouse on `/`
@@ -208,3 +208,13 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [x] Phase 5: stamp card decision (kept as labeled preview)
 - [ ] Phase 6 and Phase 7 (above)
 - [ ] Before launch: confirm prices, promos, hours, "last call 9:30 PM" and the kids discount are real (the HTML may have been a mockup)
+
+## Owner confirmation list (nothing below is verified; the HTML may have been a mockup)
+- [ ] Prices: PHP 199 / 299 / 399 per head; kids 4ft and below at 50% off
+- [ ] "No hidden service charge" (BillEstimator)
+- [ ] Hours 11AM-10PM daily; "Last call for grill refills at 9:30 PM" (Location). Also in JSON-LD.
+- [ ] Barkada 4+1 promo: group of 5 on 299/399, 1 head 50% off; "Opening Treat" wording (Loyalty, ReservationForm, reservation.ts)
+- [ ] Inclusions: unlimited House Iced Tea (299), USDA Beef Belly, bulgogi, cheesy corn, steamed egg (399)
+- [ ] Hero claims: "No Timer", "8+ Sides", "Starts PHP 199"
+- [ ] Reservation contact: Messenger page + phone number set in lib/contact.ts
+- [ ] Set NEXT_PUBLIC_SITE_URL in hosting env (canonical and OG URLs)

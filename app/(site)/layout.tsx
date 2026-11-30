@@ -39,7 +39,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`scroll-smooth ${jakarta.variable} ${outfit.variable} ${noto.variable}`}
     >
-      <body className="bg-cream font-sans text-charcoal antialiased pb-24 selection:bg-terracotta selection:text-white md:pb-12">
+      <body className="bg-cream font-sans text-charcoal antialiased pb-[calc(6rem+env(safe-area-inset-bottom))] selection:bg-terracotta selection:text-white md:pb-12">
         {children}
       </body>
     </html>

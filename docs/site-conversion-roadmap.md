@@ -192,7 +192,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [x] `npm run build` passes (strict TS)
 - [ ] Compare against the original HTML at 390px and 1280px
 - [ ] Refill regression: invalid token, closed table, real order, status polling
-- [ ] Lighthouse on `/`
+- [x] Lighthouse on `/`
 - [x] `/r/<token>` still `noindex`; `/` is indexable (checked on prod build)
 - [ ] QR codes need reprinting only if the domain changes
 - [ ] Merge and deploy
@@ -219,4 +219,4 @@ Reservations: -> CHOSE B (Messenger/SMS)
 - [ ] Reservation contact: Messenger page + phone number set in lib/contact.ts
 - [ ] Set NEXT_PUBLIC_SITE_URL in hosting env (canonical and OG URLs)
 - [ ] BLOCKER: lib/contact.ts still has placeholders (YOUR_FB_PAGE_USERNAME, +639XXXXXXXXX); Messenger/SMS links would be broken in production
-- [ ] Lighthouse a11y 97: fix color-contrast and label-content-name-mismatch (perf 100, BP 100, SEO 100)
+- [x] Lighthouse 100 / 100 / 100 / 100 (a11y fixed)

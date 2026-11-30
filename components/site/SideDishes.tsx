@@ -1,62 +1,81 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useRef } from "react";
+import Photo from "./Photo";
+import type { PhotoKey } from "@/lib/photos";
 import { SIDE_DISHES } from "@/lib/site-data";
 
 type Dish = (typeof SIDE_DISHES)[number];
 
-// Descriptions are placeholder wording, not from the poster. Owner to confirm.
-const TOFU = (
-  <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" strokeWidth="1.5" strokeLinejoin="round">
-    <rect x="3" y="16" width="12" height="12" rx="2" fill="#FFFDF9" stroke="#B5935F" />
-    <rect x="17" y="16" width="12" height="12" rx="2" fill="#FFFDF9" stroke="#B5935F" />
-    <rect x="10" y="4" width="12" height="12" rx="2" fill="#FFFDF9" stroke="#B5935F" />
-  </svg>
-);
-const INFO: Record<Dish, { desc: string; icon: ReactNode; bg: string }> = {
-  Tofu: { desc: "Soft, mild tofu to balance the grill.", icon: TOFU, bg: "bg-cream-dark" },
-  Pipino: { desc: "Cool, crisp cucumber to cut the richness.", icon: "\uD83E\uDD52", bg: "bg-gold/25" },
-  Kimchi: { desc: "Tangy, spicy fermented cabbage.", icon: "\uD83C\uDF36\uFE0F", bg: "bg-terracotta-soft" },
-  Fishcake: { desc: "Savory sliced fish cake, great with rice.", icon: "\uD83C\uDF65", bg: "bg-cream-dark" },
-  "Potato Marble": { desc: "Bite-sized potatoes, soft and savory.", icon: "\uD83E\uDD54", bg: "bg-gold/25" },
-  Corn: { desc: "Sweet corn kernels, a kid-friendly favorite.", icon: "\uD83C\uDF3D", bg: "bg-gold/25" },
-  "Sweet Banana": { desc: "Sweet banana for a dessert-style bite.", icon: "\uD83C\uDF4C", bg: "bg-gold/25" },
-  Atchara: { desc: "Sweet-sour pickled papaya, a Filipino staple.", icon: "\uD83E\uDD57", bg: "bg-terracotta-soft" },
-  Japchae: { desc: "Stir-fried glass noodles with vegetables.", icon: "\uD83C\uDF5C", bg: "bg-cream-dark" },
+const SLOT: Record<Dish, PhotoKey> = {
+  Tofu: "side-tofu",
+  Pipino: "side-pipino",
+  Kimchi: "side-kimchi",
+  Fishcake: "side-fishcake",
+  "Potato Marble": "side-potato-marble",
+  Corn: "side-corn",
+  "Sweet Banana": "side-sweet-banana",
+  Atchara: "side-atchara",
+  Japchae: "side-japchae",
 };
 
+// No descriptions are approved yet. Add a line here only once the owner confirms it.
+const DESCRIPTIONS: Partial<Record<Dish, string>> = {};
+
+const arrow =
+  "hairline flex h-11 w-11 items-center justify-center font-display text-lg font-bold text-charcoal transition hover:bg-cream-dark active:scale-95";
+
 export default function SideDishes() {
+  const listRef = useRef<HTMLUListElement>(null);
+
+  function scrollByPage(dir: 1 | -1) {
+    const el = listRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+  }
+
   return (
-    <section id="side-dishes" className="scroll-mt-20 space-y-4">
-      <div className="flex items-end justify-between">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-terracotta-ink">
-            Refillable with every menu
+    <section id="side-dishes" className="scroll-mt-20">
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <h2>
+          <span className="brush-banner font-display text-sm font-extrabold sm:text-base">
+            Side Dishes {"\u2022"} Refillable with every menu
           </span>
-          <h3 className="mt-0.5 font-display text-2xl font-extrabold text-charcoal">Side Dishes</h3>
+        </h2>
+        <div className="flex gap-2 lg:hidden">
+          <button type="button" onClick={() => scrollByPage(-1)} aria-label="Previous side dishes" className={arrow}>
+            {"\u2190"}
+          </button>
+          <button type="button" onClick={() => scrollByPage(1)} aria-label="Next side dishes" className={arrow}>
+            {"\u2192"}
+          </button>
         </div>
-        <span className="hidden text-xs text-charcoal-muted sm:inline">Swipe to explore {"\u2192"}</span>
       </div>
 
-      <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-        {SIDE_DISHES.map((name) => {
-          const d = INFO[name];
-          return (
-            <li
-              key={name}
-              className="flex min-w-[155px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-gold/35 bg-cream-light p-4 shadow-sm sm:min-w-[170px]"
-            >
-              <div
-                aria-hidden="true"
-                className={`mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl ${d.bg}`}
-              >
-                {d.icon}
-              </div>
+      <ul
+        ref={listRef}
+        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-8 lg:overflow-visible lg:px-0 lg:pb-0"
+      >
+        {SIDE_DISHES.map((name, i) => (
+          <li key={name} className="w-[68%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
+            <Photo
+              slot={SLOT[name]}
+              ratio="css"
+              sizes="(min-width: 1024px) 30vw, 70vw"
+              className="aspect-[4/3] w-full"
+            />
+            <div className="hairline-b mt-3 flex items-baseline gap-3 pb-3">
+              <span aria-hidden="true" className="font-chunky text-lg text-crimson">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <div>
-                <h4 className="font-display text-sm font-extrabold text-charcoal">{name}</h4>
-                <p className="mt-0.5 text-[11px] leading-snug text-charcoal-muted">{d.desc}</p>
+                <h3 className="font-display text-base font-extrabold text-charcoal">{name}</h3>
+                {DESCRIPTIONS[name] && <p className="mt-0.5 text-xs text-charcoal-muted">{DESCRIPTIONS[name]}</p>}
               </div>
-            </li>
-          );
-        })}
+            </div>
+          </li>
+        ))}
       </ul>
     </section>
   );

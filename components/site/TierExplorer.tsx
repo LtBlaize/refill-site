@@ -173,7 +173,7 @@ export default function TierExplorer() {
         </aside>
       </div>
 
-      <div id="estimator" className="mx-auto mt-10 max-w-3xl scroll-mt-20">
+      <div id="estimator" className="mx-auto mt-10 max-w-4xl scroll-mt-20">
         <BillEstimator tier={tier} onTierChange={setTier} />
       </div>
     </section>

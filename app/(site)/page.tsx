@@ -19,9 +19,11 @@ export default function SiteHome() {
         <div className="mt-10">
           <TierExplorer />
         </div>
-        {/* Narrow column until each section is redesigned (phases 7-9) */}
-        <div className="mx-auto mt-10 max-w-3xl space-y-10">
+        <div className="mt-14">
           <SideDishes />
+        </div>
+        {/* Narrow column until each section is redesigned (phases 8-9) */}
+        <div className="mx-auto mt-14 max-w-3xl space-y-10">
           <Loyalty />
           <Location />
           <Footer />

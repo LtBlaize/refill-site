@@ -13,7 +13,7 @@ import {
 import { PROMO_ACTIVE } from "@/lib/site-data";
 
 const field =
-  "w-full rounded-xl border border-gold/50 bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-terracotta focus:outline-none";
+  "block h-11 w-full min-w-0 max-w-full rounded-xl border border-gold/50 bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-terracotta focus:outline-none";
 const label = "mb-1 block text-xs font-bold text-charcoal";
 
 export default function ReservationForm({
@@ -82,7 +82,7 @@ export default function ReservationForm({
   );
 
   const dateField = (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id("date")} className={label}>
         Date *
       </label>
@@ -99,7 +99,7 @@ export default function ReservationForm({
   );
 
   const timeField = (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id("time")} className={label}>
         Time Slot *
       </label>
@@ -114,7 +114,7 @@ export default function ReservationForm({
   );
 
   const paxField = (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id("pax")} className={label}>
         {inline ? "Number of Guests *" : "Pax Count *"}
       </label>
@@ -129,7 +129,7 @@ export default function ReservationForm({
   );
 
   const tierField = (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id("tier")} className={label}>
         Preferred Menu
       </label>

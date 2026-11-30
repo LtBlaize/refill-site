@@ -302,17 +302,20 @@ Iced tea; USDA Beef Belly, bulgogi, enoki rolls; cheesy corn dip; steamed egg; h
 Code is done on `marketing-site`. Built: 4 tiers from the poster, side dishes carousel, 12-stamp preview card, 50% first-50 promo behind PROMO_ACTIVE, hours 4:00 PM-12:00 AM with no last-call time, poster logo as an image, brown/caramel theme, Noto Sans KR removed.
 Verified on a production build: tsc clean, next build passes, Lighthouse mobile 100/100/100/100 (LCP 1.0 s, CLS 0), desktop 100/100/100/100, no horizontal overflow at 390 or 768 px, page has no Hangul, "Unli", "K-BBQ", "Korean", last call, or 399. Nothing is merged or deployed.
 
+Lighthouse after theme extras (2026-12-01, prod build, mobile): 99/100/100/100, LCP 1.1 s, FCP 1.1 s, TBT 110 ms, CLS 0. The 99 is performance (TBT, client hydration). Commits: 129a1c7, 7e22faa, 8b18736, 3b409c2.
+
 Still open, code (optional polish):
-- [ ] Theme extras from the poster: brush-script tagline font, chunky price font, brush-stroke price banners, corner brackets, illustrated grill pans
+- [x] Theme extras (2026-12-01): brush-script tagline (Caveat Brush), chunky price numerals (Lilita One), brush-edge price banners, corner brackets on the Menu heading. Phone check at 390px passed for 199, 299, 379 and 499.
+- [ ] Illustrated grill pans: needs art from the owner (not started)
 - [x] opengraph-image.tsx now has the logo; icon.svg is a plain S mark (done 2026-12-01)
 - [ ] Real food photos via next/image, plus the poster original (high-res) and permission to use its artwork
-- [ ] Tofu icon is a plain white square emoji; swap for real art when available
+- [x] Tofu icon: inline SVG (three cubes) replaces the white square (2026-12-01). Placeholder art; swap for real art when available.
 
 Still open, you:
-- [ ] Open https://m.me/61596572079097 on a phone
+- [x] Messenger link opens on a phone (verified 2026-12-01)
 - [ ] Booking form on a real phone (Messenger copies the message, opens the chat)
 - [x] Refill regression on /r/<token>: invalid token, closed table, real order, status polling (done 2026-12-01 on LuxeSamG)
-- [ ] Look at the site on a real phone at 390px (emulation passed)
+- [x] Looked at the tiers on a real phone (2026-12-01): ragged edge, gold bands, 379 and 499 numerals all fit. Rest of the page not re-checked after the theme work.
 - [ ] Set SITE_URL in the hosting env to the new Samgyupbob subdomain (not created yet)
 - [ ] Merge marketing-site and deploy (after the Go-live plan steps below)
 

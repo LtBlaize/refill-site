@@ -191,7 +191,7 @@ Reservations: -> CHOSE B (Messenger/SMS)
 ## Phase 7: Verify and deploy
 - [x] `npm run build` passes (strict TS)
 - [ ] Compare against the original HTML at 390px and 1280px
-- [x] Refill regression on the LuxeSamG test account (2026-12-01): invalid token, closed table, real order, status polling all pass. Not explicitly confirmed: rapid double-tap on Submit, kitchen printer/display output.
+- [x] Refill regression on the LuxeSamG test account (2026-12-01): invalid token, closed table, real order, status polling all pass. Double-tap on Submit verified (one request sent). Not confirmed: kitchen printer/display output.
 - [x] Lighthouse on `/`
 - [x] `/r/<token>` still `noindex`; `/` is indexable (checked on prod build)
 - [ ] QR codes: the old rule "reprint only if the domain changes" no longer holds. The real Samgyupbob business gets its own tables and tokens, so new QR codes must be printed. LuxeSamG tokens are test-only.
@@ -339,7 +339,7 @@ Keep testing and polishing on the test setup. The real Samgyupbob account is NOT
 - [x] Stale requests: the two pending Nov 28 requests were swept to `rejected` / `session_closed` when the POS came online, so old requests cannot replay into a new session.
 - [x] Invalid token still shows "QR code not valid".
 - [x] No test data left behind: both tables unoccupied, all sessions closed or cancelled.
-- [ ] Not proven: rapid double-tap on Submit (one row is consistent with the guard working, but only one tap may have been made). Optional retest.
+- [x] Double-tap on Submit retested 2026-12-01: only one request is sent.
 - [ ] Not confirmed: kitchen printer or display showed the refill.
 - Note: refills were claimed by `3a3a164a...` on Nov 22 and by `28e1a4c9...` on Nov 30. Probably a different POS device or login; works either way. Confirm which device is the real one.
 
@@ -348,7 +348,7 @@ Keep testing and polishing on the test setup. The real Samgyupbob account is NOT
 - Invalid token keeps its "ask your server" message (decision: redirect closed tables only).
 - Only affects page load. A page already open when the session closes still gets the server's rejection on submit (tested, intended).
 - `redirect("/")` is correct because the marketing site and refill pages are the same app on one domain.
-- [ ] Commit this change on `marketing-site`. Delete `page.tsx.bak` first if it still exists (it must not be committed).
+- [x] Committed on `marketing-site` (6dd7206).
 
 ### Go-live plan (do these when ready to launch; none done yet)
 1. [ ] Create the new subdomain for Samgyupbob (DNS and hosting).

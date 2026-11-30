@@ -88,7 +88,7 @@ export default function BillEstimator({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <label htmlFor="calc-tier" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal-muted">
             Select Unli Tier
@@ -133,3 +133,4 @@ export default function BillEstimator({
     </div>
   );
 }
+

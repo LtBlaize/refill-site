@@ -1,5 +1,9 @@
-﻿import Header from "@/components/site/Header";
+﻿import Banchan from "@/components/site/Banchan";
+import Footer from "@/components/site/Footer";
+import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
+import Loyalty from "@/components/site/Loyalty";
+import Location from "@/components/site/Location";
 import MobileNav from "@/components/site/MobileNav";
 import TierExplorer from "@/components/site/TierExplorer";
 
@@ -10,7 +14,10 @@ export default function SiteHome() {
       <main className="mx-auto max-w-3xl space-y-10 px-4 pt-5">
         <Hero />
         <TierExplorer />
-        {/* Phase 3b-ii: Banchan, Loyalty, Location, Footer go here */}
+        <Banchan />
+        <Loyalty />
+        <Location />
+        <Footer />
       </main>
       <MobileNav />
     </>

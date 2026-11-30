@@ -14,13 +14,16 @@ export default function SiteHome() {
     <BookingProvider>
       <JsonLd />
       <Header />
-      <main className="mx-auto max-w-3xl space-y-10 px-4 pt-5">
+      <main className="mx-auto max-w-6xl px-4 pt-5">
         <Hero />
-        <TierExplorer />
-        <SideDishes />
-        <Loyalty />
-        <Location />
-        <Footer />
+        {/* Narrow column until each section is redesigned (phases 5-9) */}
+        <div className="mx-auto mt-10 max-w-3xl space-y-10">
+          <TierExplorer />
+          <SideDishes />
+          <Loyalty />
+          <Location />
+          <Footer />
+        </div>
       </main>
       <MobileNav />
     </BookingProvider>

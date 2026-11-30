@@ -36,6 +36,8 @@
 
   --font-sans: var(--font-jakarta), sans-serif;
   --font-display: var(--font-outfit), sans-serif;
+  --font-brush: var(--font-caveat-brush), cursive;
+  --font-chunky: var(--font-lilita), sans-serif;
 
   --shadow-soft: 0 10px 30px -5px rgb(45 21 14 / 0.08);
   --shadow-card: 0 4px 20px -2px rgb(45 21 14 / 0.06);

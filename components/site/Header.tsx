@@ -4,30 +4,25 @@ import { NAV, SITE } from "@/lib/site-data";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/30 bg-cream-light/95 backdrop-blur-md transition-all">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
-        <a href="#" className="group flex shrink-0 items-center focus:outline-none" aria-label="Samgyupbob, back to top">
-          <div className="relative h-14 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-16">
+    <header className="sticky top-0 z-40 border-b border-charcoal/15 bg-cream/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
+        <a href="#" className="group flex shrink-0 items-center" aria-label="Samgyupbob, back to top">
+          <div className="relative h-12 shrink-0 sm:h-14">
             <Logo priority />
           </div>
-          <h1 className="sr-only">SAMGYUPBOB, Santa Rosa, Laguna</h1>
+          <span className="sr-only">SAMGYUPBOB, Santa Rosa, Laguna</span>
         </a>
 
-        <div className="flex items-center gap-3">
-          <nav className="mr-2 hidden items-center gap-5 whitespace-nowrap text-sm font-semibold text-charcoal-light md:flex">
+        <div className="flex items-center gap-5">
+          <nav className="hidden items-center gap-6 whitespace-nowrap text-sm font-semibold text-charcoal-light md:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="transition-colors hover:text-terracotta-ink">
+              <a key={n.href} href={n.href} className="transition-colors hover:text-crimson">
                 {n.label}
               </a>
             ))}
           </nav>
-          <div className="hidden items-center gap-1.5 rounded-full border border-gold/40 bg-cream px-3 py-1.5 sm:flex md:hidden">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
-            <span className="text-xs font-bold text-charcoal">{SITE.hours}</span>
-          </div>
-          <BookButton className="rounded-full bg-terracotta px-4 py-2.5 font-display text-xs font-bold text-white shadow-sm transition-all hover:bg-terracotta-hover active:scale-95 sm:text-sm">
-            Reserve
-          </BookButton>
+          <p className="hidden text-xs font-semibold text-charcoal-muted lg:block">{SITE.hours}</p>
+          <BookButton className="btn-primary px-5! py-2.5! text-sm">Reserve</BookButton>
         </div>
       </div>
     </header>

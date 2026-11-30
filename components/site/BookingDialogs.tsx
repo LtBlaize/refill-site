@@ -1,9 +1,10 @@
 ﻿"use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import Modal from "./Modal";
 import ReservationForm from "./ReservationForm";
-import { formatDate, type FormDefaults, type Reservation } from "@/lib/reservation";
+import { messengerUrl, smsUrl } from "@/lib/contact";
+import type { FormDefaults, ReservationRequest } from "@/lib/reservation";
 
 export function BookingDialog({
   open,
@@ -51,71 +52,104 @@ export function BookingDialog({
   );
 }
 
-function Row({ label, children, accent }: { label: string; children: ReactNode; accent?: boolean }) {
-  return (
-    <div className="flex justify-between gap-3">
-      <span className="text-charcoal-muted">{label}</span>
-      <span className={accent ? "font-display font-extrabold text-terracotta" : "text-right font-bold text-charcoal"}>
-        {children}
-      </span>
-    </div>
-  );
-}
+const primaryBtn =
+  "flex w-full items-center justify-center rounded-xl bg-terracotta py-3 font-display text-sm font-bold text-white transition-colors hover:bg-terracotta-hover";
+const secondaryBtn =
+  "flex w-full items-center justify-center rounded-xl border border-gold/50 bg-cream py-3 font-display text-sm font-bold text-charcoal transition-colors hover:bg-gold/30";
 
-export function ConfirmationDialog({
-  reservation,
+export function RequestDialog({
+  request,
   onClose,
 }: {
-  reservation: Reservation | null;
+  request: ReservationRequest | null;
   onClose: () => void;
 }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [request]);
+
+  const messenger = messengerUrl();
+  const sms = request ? smsUrl(request.message) : null;
+
+  async function copy() {
+    if (!request) return;
+    try {
+      await navigator.clipboard.writeText(request.message);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   return (
     <Modal
-      open={reservation !== null}
+      open={request !== null}
       onClose={onClose}
-      labelledBy="confirm-title"
+      labelledBy="request-title"
       variant="center"
-      panelClassName="w-full max-w-sm rounded-3xl border-2 border-gold bg-cream-light p-6 text-center shadow-2xl"
+      panelClassName="max-h-[92vh] w-full max-w-sm overflow-y-auto rounded-3xl border-2 border-gold bg-cream-light p-6 text-center shadow-2xl"
     >
-      {reservation && (
+      {request && (
         <>
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-            <svg className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.8" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-terracotta-soft text-terracotta">
+            <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
             </svg>
           </div>
-          <span className="font-kr text-xs font-bold text-terracotta">
-            {"\uC608\uC57D \uC644\uB8CC"} {"\u2022"} Table Reserved!
-          </span>
-          <h3 id="confirm-title" className="mt-1 font-display text-2xl font-black text-charcoal">
-            See You at the Grill!
+          <span className="text-xs font-bold uppercase tracking-widest text-terracotta">Almost done</span>
+          <h3 id="request-title" className="mt-1 font-display text-2xl font-black text-charcoal">
+            Send Your Request
           </h3>
-          <p className="mt-1 text-xs text-charcoal-muted">Show this pass at 364 National Hwy 1, Brgy. Dila</p>
+          <p className="mt-1 text-xs text-charcoal-muted">
+            Your table is <strong>not reserved yet</strong>. Send us this message and we&apos;ll confirm your booking.
+          </p>
 
-          <div className="my-4 space-y-2 rounded-2xl border border-dashed border-gold-dark bg-cream p-4 text-left text-xs">
-            <Row label="Booking Ref:" accent>
-              {reservation.ref}
-            </Row>
-            <Row label="Guest Name:">{reservation.name}</Row>
-            <Row label="Schedule:">
-              {formatDate(reservation.date)} {"\u2022"} {reservation.time}
-            </Row>
-            <Row label="Party & Tier:">
-              {reservation.pax} ({reservation.tier})
-            </Row>
+          <pre className="my-4 whitespace-pre-wrap rounded-2xl border border-dashed border-gold-dark bg-cream p-4 text-left font-sans text-xs text-charcoal">
+            {request.message}
+          </pre>
+
+          <div className="space-y-2">
+            {messenger && (
+              <a href={messenger} target="_blank" rel="noopener noreferrer" onClick={() => void copy()} className={primaryBtn}>
+                Message us on Messenger
+              </a>
+            )}
+            {sms && (
+              <a href={sms} className={messenger ? secondaryBtn : primaryBtn}>
+                Send as a text message
+              </a>
+            )}
+            <button type="button" onClick={() => void copy()} className={secondaryBtn}>
+              {copied ? "Copied!" : "Copy message"}
+            </button>
           </div>
+
+          {messenger && (
+            <p className="mt-2 text-[11px] text-charcoal-muted">
+              We copy your message first. Paste it into the chat and send.
+            </p>
+          )}
+          {!messenger && !sms && process.env.NODE_ENV !== "production" && (
+            <p role="alert" className="mt-2 rounded-xl bg-terracotta-soft px-3 py-2 text-[11px] font-semibold text-terracotta">
+              Dev note: set your Messenger page and phone number in lib/contact.ts.
+            </p>
+          )}
 
           <button
             type="button"
             onClick={onClose}
-            data-autofocus
-            className="w-full rounded-xl bg-charcoal py-3 font-display text-sm font-bold text-cream-light transition-colors hover:bg-charcoal-light"
+            className="mt-3 w-full rounded-xl bg-charcoal py-3 font-display text-sm font-bold text-cream-light transition-colors hover:bg-charcoal-light"
           >
-            Done &amp; Back to Menu
+            Done
           </button>
         </>
       )}
     </Modal>
   );
 }
-

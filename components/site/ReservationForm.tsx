@@ -186,8 +186,9 @@ export default function ReservationForm({
             : "mt-2 w-full rounded-2xl bg-terracotta py-3.5 font-display text-base font-bold text-white shadow-lg shadow-terracotta/25 transition-all hover:bg-terracotta-hover disabled:opacity-60"
         }
       >
-        {sending ? "Confirming\u2026" : inline ? "Confirm Table Reservation" : "Confirm Reservation"}
+        {sending ? "Preparing\u2026" : inline ? "Send Reservation Request" : "Send Reservation Request"}
       </button>
     </form>
   );
 }
+

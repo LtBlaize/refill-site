@@ -9,7 +9,7 @@ export type ReservationInput = {
   tier: string;
 };
 
-export type Reservation = ReservationInput & { ref: string };
+export type ReservationRequest = ReservationInput & { message: string };
 
 export type FormDefaults = { tier: string; pax: string };
 
@@ -71,8 +71,20 @@ export function formatDate(iso: string): string {
   });
 }
 
-// Phase 5: replace the body with the real behavior (Supabase insert, or sms:/m.me link).
-export async function submitReservation(input: ReservationInput): Promise<Reservation> {
-  const ref = "#SGB-" + Math.floor(1000 + Math.random() * 9000);
-  return { ...input, ref };
+export function buildMessage(i: ReservationInput): string {
+  return [
+    "Hi Samgyupbob! I'd like to reserve a table:",
+    "",
+    `Name: ${i.name}`,
+    `Date: ${formatDate(i.date)}`,
+    `Time: ${i.time}`,
+    `Party: ${i.pax}`,
+    `Tier: ${i.tier}`,
+    "",
+    "Please confirm availability. Thank you!",
+  ].join("\n");
+}
+
+export function buildRequest(input: ReservationInput): ReservationRequest {
+  return { ...input, message: buildMessage(input) };
 }

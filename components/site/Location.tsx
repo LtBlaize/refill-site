@@ -1,9 +1,11 @@
-﻿import ReservationForm from "./ReservationForm";
+﻿import { messageLink } from "@/lib/contact";
+import ReservationForm from "./ReservationForm";
 import { DEFAULT_FORM } from "@/lib/reservation";
 
 const MAPS_URL = "https://maps.google.com/?q=364+National+Highway+1+Brgy+Dila+Santa+Rosa+Laguna";
 
 export default function Location() {
+  const messageHref = messageLink();
   return (
     <section id="location" className="scroll-mt-20 space-y-5">
       <div>
@@ -84,17 +86,19 @@ export default function Location() {
               </svg>
               Get Directions
             </a>
-            {/* Phase 5: replace with a real m.me / sms link */}
-            <button
-              type="button"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-gold/50 bg-cream px-3 py-3 font-display text-xs font-bold text-charcoal transition-all hover:bg-gold/30 active:scale-95"
-            >
-              <svg className="h-4 w-4 text-terracotta" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
-              Message Us
-            </button>
-          </div>
+            {messageHref && (
+              <a
+                href={messageHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-gold/50 bg-cream px-3 py-3 font-display text-xs font-bold text-charcoal transition-all hover:bg-gold/30 active:scale-95"
+              >
+                <svg className="h-4 w-4 text-terracotta" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                Message Us
+              </a>
+            )}</div>
         </div>
 
         <div className="rounded-3xl border border-gold/40 bg-cream-light p-5 shadow-card sm:p-6 md:col-span-7">
@@ -114,4 +118,5 @@ export default function Location() {
     </section>
   );
 }
+
 

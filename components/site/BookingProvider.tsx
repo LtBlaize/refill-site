@@ -2,22 +2,22 @@
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { BookingContext, type OpenOptions } from "./booking-context";
-import { BookingDialog, ConfirmationDialog } from "./BookingDialogs";
+import { BookingDialog, RequestDialog } from "./BookingDialogs";
 import {
   DEFAULT_FORM,
+  buildRequest,
   paxValue,
-  submitReservation,
   tierValue,
   type FormDefaults,
-  type Reservation,
   type ReservationInput,
+  type ReservationRequest,
 } from "@/lib/reservation";
 
 export default function BookingProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [defaults, setDefaults] = useState<FormDefaults>(DEFAULT_FORM);
-  const [confirmation, setConfirmation] = useState<Reservation | null>(null);
+  const [request, setRequest] = useState<ReservationRequest | null>(null);
 
   const open = useCallback((o: OpenOptions = {}) => {
     setDefaults({
@@ -29,13 +29,12 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const submit = useCallback(async (input: ReservationInput) => {
-    const reservation = await submitReservation(input);
     setIsOpen(false);
-    setConfirmation(reservation);
+    setRequest(buildRequest(input));
   }, []);
 
   const closeBooking = useCallback(() => setIsOpen(false), []);
-  const closeConfirmation = useCallback(() => setConfirmation(null), []);
+  const closeRequest = useCallback(() => setRequest(null), []);
 
   const api = useMemo(() => ({ open, submit }), [open, submit]);
 
@@ -43,7 +42,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
     <BookingContext.Provider value={api}>
       {children}
       <BookingDialog open={isOpen} onClose={closeBooking} formKey={formKey} defaults={defaults} />
-      <ConfirmationDialog reservation={confirmation} onClose={closeConfirmation} />
+      <RequestDialog request={request} onClose={closeRequest} />
     </BookingContext.Provider>
   );
 }

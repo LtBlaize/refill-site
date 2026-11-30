@@ -1,29 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #F4F1DA;
-  --color-cream-light: #FFFDF9;
-  --color-cream-dark: #EBE3C8;
+  /* Poster palette */
+  --color-parchment: #F5ECE0;
+  --color-parchment-light: #FAF4EB;
+  --color-parchment-deep: #EADBC8;
+  --color-brown: #2D150E;
+  --color-brown-soft: #4E2A1E;
+  --color-brown-muted: #7A5648;
+  --color-caramel: #C18852;
+  --color-caramel-dark: #9D6735;
+  --color-caramel-tint: #E7D1B8;
+  --color-crimson: #A6131D;
+  --color-crimson-dark: #820E16;
+  --color-crimson-tint: #F3D8D6;
 
-  --color-charcoal: #341410;
-  --color-charcoal-light: #4D2A22;
-  --color-charcoal-muted: #6B564B;
+  /* Existing names, re-pointed to the poster palette so components keep working */
+  --color-cream: #F5ECE0;
+  --color-cream-light: #FAF4EB;
+  --color-cream-dark: #EADBC8;
 
-  --color-terracotta: #9A4F1F;
-  --color-terracotta-hover: #7A3E1C; --color-terracotta-ink: #8A4B22;
-  --color-terracotta-soft: #F3E3D0;
+  --color-charcoal: #2D150E;
+  --color-charcoal-light: #4E2A1E;
+  --color-charcoal-muted: #7A5648;
 
-  --color-gold: #D4B483;
-  --color-gold-light: #E8D5B5;
+  --color-terracotta: #A6131D;
+  --color-terracotta-hover: #820E16;
+  --color-terracotta-ink: #820E16;
+  --color-terracotta-soft: #F3D8D6;
+
+  --color-gold: #C18852;
+  --color-gold-light: #E7D1B8;
+  --color-gold-dark: #9D6735;
   --color-beef: #A6131D;
-  --color-gold-dark: #B3602B;
 
   --font-sans: var(--font-jakarta), sans-serif;
   --font-display: var(--font-outfit), sans-serif;
 
-  --shadow-soft: 0 10px 30px -5px rgb(52 20 16 / 0.08);
-  --shadow-card: 0 4px 20px -2px rgb(52 20 16 / 0.06);
-  --shadow-nav: 0 -4px 20px rgb(52 20 16 / 0.08);
+  --shadow-soft: 0 10px 30px -5px rgb(45 21 14 / 0.08);
+  --shadow-card: 0 4px 20px -2px rgb(45 21 14 / 0.06);
+  --shadow-nav: 0 -4px 20px rgb(45 21 14 / 0.08);
 
   --animate-stamp: stampPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 
@@ -34,18 +50,38 @@
   }
 }
 
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 2px;
+  }
+  /* Subtle paper grain, inline SVG (no network request) */
+  body {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
 }
 
 @utility grill-pattern {
-  background-image: radial-gradient(#D4B483 1px, transparent 1px);
+  background-image: radial-gradient(#C18852 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
 @utility brush-edge {
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 18%, 100% 36%, calc(100% - 12px) 58%, 100% 78%, calc(100% - 7px) 100%, 0 100%);
+}
+
+/* Dark dry-brush banner (CSS stand-in until the brush SVGs exist) */
+@utility brush-banner {
+  display: inline-block;
+  background: var(--color-charcoal);
+  color: var(--color-cream-light);
+  padding: 0.3em 1.1em 0.3em 0.8em;
+  clip-path: polygon(0 10%, 5px 0, 100% 0, calc(100% - 11px) 20%, 100% 40%, calc(100% - 14px) 62%, 100% 82%, calc(100% - 9px) 100%, 0 100%, 7px 72%, 0 46%, 5px 26%);
 }
 
 @utility corner-brackets {
@@ -62,6 +98,52 @@
   background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
   background-repeat: no-repeat;
 }
+
+/* Hairlines */
+@utility hairline { border: 1px solid rgb(45 21 14 / 0.16); }
+@utility hairline-t { border-top: 1px solid rgb(45 21 14 / 0.16); }
+@utility hairline-b { border-bottom: 1px solid rgb(45 21 14 / 0.16); }
+
+/* Circular skillet photo frame */
+@utility skillet-frame {
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--color-cream), 0 0 0 4px rgb(45 21 14 / 0.2);
+}
+
+/* Buttons: primary = crimson (Reserve), secondary = brown, tertiary = hairline */
+@utility btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 0.75rem; padding: 0.875rem 1.5rem;
+  background: var(--color-crimson); color: #fff;
+  font-family: var(--font-display); font-weight: 700;
+  transition: background-color 0.15s, transform 0.15s;
+  &:hover { background: var(--color-crimson-dark); }
+  &:active { transform: scale(0.98); }
+}
+@utility btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 0.75rem; padding: 0.875rem 1.5rem;
+  background: var(--color-charcoal); color: var(--color-cream-light);
+  font-family: var(--font-display); font-weight: 700;
+  transition: background-color 0.15s, transform 0.15s;
+  &:hover { background: var(--color-charcoal-light); }
+  &:active { transform: scale(0.98); }
+}
+@utility btn-tertiary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 0.75rem; padding: 0.875rem 1.5rem;
+  border: 1px solid rgb(45 21 14 / 0.3); color: var(--color-charcoal);
+  font-family: var(--font-display); font-weight: 700;
+  transition: background-color 0.15s, transform 0.15s;
+  &:hover { background: var(--color-cream-dark); }
+  &:active { transform: scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
 /* iOS Safari: stop native date input from overflowing its grid cell */
 input[type="date"] {
   -webkit-appearance: none;

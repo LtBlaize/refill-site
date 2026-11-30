@@ -1,0 +1,45 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F2E8;
+  --color-cream-light: #FFFDF9;
+  --color-cream-dark: #EDE4D3;
+
+  --color-charcoal: #2A1D17;
+  --color-charcoal-light: #453229;
+  --color-charcoal-muted: #6B564B;
+
+  --color-terracotta: #C84B31;
+  --color-terracotta-hover: #B03D25;
+  --color-terracotta-soft: #F9EAE6;
+
+  --color-gold: #D4B483;
+  --color-gold-light: #E8D5B5;
+  --color-gold-dark: #B5935F;
+
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-display: var(--font-outfit), sans-serif;
+  --font-kr: var(--font-noto-kr), sans-serif;
+
+  --shadow-soft: 0 10px 30px -5px rgb(42 29 23 / 0.08);
+  --shadow-card: 0 4px 20px -2px rgb(42 29 23 / 0.06);
+  --shadow-nav: 0 -4px 20px rgb(42 29 23 / 0.08);
+
+  --animate-stamp: stampPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  @keyframes stampPop {
+    0% { transform: scale(1.4); opacity: 0; }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility grill-pattern {
+  background-image: radial-gradient(#D4B483 1px, transparent 1px);
+  background-size: 16px 16px;
+}

@@ -99,7 +99,7 @@ export default function ReservationForm({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g., Juan Dela Cruz"
-          className={`${field} placeholder:text-charcoal-muted/60`}
+          className={`${field} placeholder:text-charcoal-muted/90`}
         />
       </div>
 
@@ -194,7 +194,7 @@ export default function ReservationForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Celebration, seating request, allergies"
-          className="hairline block w-full min-w-0 max-w-full bg-cream-light px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/60"
+          className="hairline block w-full min-w-0 max-w-full bg-cream-light px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/90"
         />
       </div>
 

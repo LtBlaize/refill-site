@@ -14,7 +14,7 @@ export default function SiteHome() {
     <BookingProvider>
       <JsonLd />
       <Header />
-      <main className="mx-auto max-w-6xl px-4 pt-5">
+      <main id="main" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24 pt-5 md:pb-0">
         <Hero />
         <div className="mt-10">
           <TierExplorer />

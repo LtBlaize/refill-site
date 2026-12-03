@@ -29,7 +29,7 @@ function Features({ items }: { items: readonly string[] }) {
     <ul className="mt-2 space-y-1 text-sm text-charcoal-light">
       {items.map((f) => (
         <li key={f} className="flex gap-2">
-          <span aria-hidden="true" className="font-bold text-caramel-dark">
+          <span aria-hidden="true" className="font-bold text-crimson">
             {"\u2713"}
           </span>
           <span>{f}</span>

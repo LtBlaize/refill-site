@@ -3,10 +3,44 @@
 **Project:** Samgyupbob marketing website, poster-aligned editorial redesign
 **Branch:** `marketing-site` (nothing merged or deployed yet)
 **Stack:** Next.js 15 App Router + Tailwind CSS v4 + existing Supabase refill app
-**Implementation:** Claude Code
+**Implementation:** Claude Code (Blocks A–F pasted into PowerShell in chat)
+**Last updated:** 2026-12-01
 **Reference:** `index.html` poster-aligned prototype (visual reference only; where it conflicts with this file, this file wins)
 
 This file replaces `samgyupbob_website_redesign_roadmap.md`. It merges that redesign plan with the decisions already made in `site-conversion-roadmap.md`. Read section 1 first. Every rule there overrides anything below it and anything in the prototype.
+
+---
+
+# 0. CURRENT STATUS AND NEXT STEPS (read this first)
+
+| Phase | State | Notes |
+|---|---|---|
+| 0 Baseline | Nearly done | Checkpoint commit, screenshots, env note still open |
+| 1 Tokens | Built in earlier blocks | Utilities in use: `hairline`, `brush-edge`, `skillet-frame`, `btn-primary/tertiary`, `font-brush`, `font-chunky`. Blocks A–C were not in the latest session, so confirm with `git log --oneline` |
+| 2 Photos and brush SVGs | Blocked on owner | Placeholders in use |
+| 3 Header and nav | Done (audited 2026-12-01) | Logo image, 5 links, hours at `lg`, crimson Reserve, mobile bottom nav |
+| 4 Hero | Rebuilt (Block H), visual check and commit to confirm | Logo, brush banner, lattice corners, 4:3 / 4:5 photo placeholder, `h1`, stats from data arrays; JSON-LD street from `site-data.ts` |
+| 5 Menus | Done | Block D, `tsc` clean, build passes, brand check clean |
+| 6 Estimator | Done | Block E; adults and kids passed to the reservation flow in Phase 9 |
+| 7 Side dishes | Done | Block E. Descriptions removed on purpose (section 1.3 #11) |
+| 8 Promo and 3D card | Committed (`4139794`), browser checks passed | `LatticeCorner.tsx` created; `tsc`, build and brand check clean |
+| 9 Location and Messenger | Committed (`721af80`), browser checks passed | `tsc`, build and brand check clean; home route 15.9 kB, first load 119 kB (was 117 kB before Phase 8-9) |
+| 10 Responsive | Passed (owner-tested, 2026-12-01) | |
+| 11 A11y, SEO, perf | In progress | Lighthouse 100/100/100/100 on mobile and desktop; robots, canonical, JSON-LD and `/r/*` noindex verified locally. Block I (skip link, `Main` nav label, `main` bottom padding, check mark and placeholder contrast) written; applying, results and commit not yet confirmed. Open: keyboard pass, reduced-motion pass |
+| 12-13 | Not started | |
+
+Lighthouse (mobile, production build, 2026-12-01): first run 100 / 97 / 100 / 100 (one contrast failure on the old hero stat); after the contrast patch 100 / 100 / 100 / 100, FCP 0.9 s, LCP 0.9 s, TBT 30 ms, CLS 0. Rerun after the Phase 4 hero.
+
+Resolved: the selected menu now lives in the booking context, so every Reserve button and the inline form follow the active menu (verified in the browser). Selects share one edge and a custom chevron (`select` rule appended to `site.css`).
+
+## Next steps, in order
+
+1. **Finish Phase 11.** Confirm Block I applied (five replace counts `1, 1, 1, 1, 1`, `tsc`, build, brand check), paste the `site.css` search for `focus|scroll-behavior|prefers-reduced-motion`, do the keyboard pass and the reduced-motion pass, then commit: `quality: improve accessibility and skip navigation`.
+2. **Phase 12 regression** on a clean build (checklist under Phase 12), including `npm run lint`. Commit: `test: verify marketing and refill application`.
+3. **Send the section 9 list to the owner now.** It is the slowest dependency and needs no code.
+4. **Phase 2 assets** (real photos, brush SVGs) as the owner supplies them: set `src` in `lib/photos.ts`, remove placeholders, rerun Lighthouse.
+5. **Real iPhone and Android pass** (drawer date and time fields, 3D card swipe, Messenger copy and open).
+6. **Phase 13 go-live** (checklist under Phase 13), including `SITE_URL`.
 
 ---
 
@@ -43,6 +77,10 @@ This file replaces `samgyupbob_website_redesign_roadmap.md`. It merges that rede
 | 8 | Messenger prefill | Messenger cannot prefill text. Every "Messenger" action **copies the message to the clipboard, then opens the chat**. Never claim the message was pre-filled. |
 | 9 | Hero stats | `Starts at ₱199` / `4 Menus` / `9 Side Dishes` (the poster lists 9). Owner still confirms. |
 | 10 | Palette | Adopt the prototype tokens in section 3, mapped onto the existing token names where that avoids a rename sweep. Re-run contrast checks and Lighthouse after. Caramel is for backgrounds and large display text only; body text on parchment uses brown. |
+| 11 | Side dish descriptions | None shown. `SideDishes.tsx` has an empty `DESCRIPTIONS` map; add one line per dish only after the owner confirms it. This overrides the earlier "keep placeholder wording" instruction. Emojis and the tofu icon are removed. |
+| 12 | Promo button | `Inquire via Messenger` currently opens the booking drawer with the promo preselected (`PROMO_VALUE`). Phase 9 settles the copy-then-open step so it never claims a prefill. |
+| 13 | Loyalty card wording | The card says it is issued at the restaurant (100 cards). It does not say how stamps are earned. |
+| 14 | Lattice component | Lattice corners are an inline `LatticeCorner` component for now, not a separate `lattice-corner.svg` file. |
 
 ## 1.4 Never regress (already built and verified)
 
@@ -157,21 +195,24 @@ Standards: warm consistent lighting, natural colors, optimized sizes, no broken 
 Desktop:
 
 - [ ] Logo image (not a rebuilt wordmark) at a compact height
-- [ ] Links: `Menu`, `Bill Estimator`, `Side Dishes`, `Rewards`, `Location`
+- [ ] Links: `Menu`, `Estimator`, `Side Dishes`, `Rewards`, `Location` (`Estimator` link added to `lib/site-data.ts` in Block D)
 - [ ] Hours from `lib/site-data.ts` (`Daily 4:00 PM – 12:00 AM`) shown subtly beside a crimson `Reserve` button
 - [ ] `bg-parchment/95 backdrop-blur-md` header
 
 Mobile:
 
 - [ ] Compact header (about `h-16`) so the hero image and tagline stay above the fold
-- [ ] Sticky bottom nav: `Menu`, `Estimate`, `Sides`, `Reserve`
-- [ ] Respect `env(safe-area-inset-bottom)`
-- [ ] Accessible labels and comfortable tap targets
+- [x] Sticky bottom nav: `Menu`, `Estimate`, `Sides`, `Reserve` (Block D; `Reserve` passes the active tier)
+- [x] Respect `env(safe-area-inset-bottom)`
+- [x] Accessible labels and comfortable tap targets
+- [ ] Verify at 390px that `Estimate` scrolls to the calculator
 
 **Files:** `Header.tsx`, `MobileNav.tsx`, `Logo.tsx`
 **Commit:** `design: redesign Samgyupbob navigation`
 
 ## Phase 4: Hero
+
+**Status:** not started. Audit on 2026-12-01 found the old hero still in place (see section 0).
 
 - [ ] Lattice corner ornaments (top-left, bottom-right), `aria-hidden`
 - [ ] Location line: `Brgy. Dila, Santa Rosa, Laguna` (from `site-data.ts`). No Hangul stamp.
@@ -194,26 +235,46 @@ Poster menu data (stays in `lib/site-data.ts`; do not change values):
 | Pork, Chicken and Beef | ₱379 | `UPGRADES:` | Lettuce and rice refills; side dish refills; **cheese refills**; **enoki refills** |
 | All Beef | ₱499 | `UPGRADES:` | Lettuce and rice refills; side dish refills; **cheese refills**; **enoki refills** |
 
+**Status:** built in Block D. `tsc` clean, build passes, brand check clean.
+
 Layout:
 
-- [ ] **Desktop (`lg:grid-cols-12`):** poster-style row ledger on the left (circular skillet photo, brush price badge, tag and list per row) with a sticky active-menu spotlight on the right
-- [ ] **Mobile and tablet:** four compact tabs (`₱199`, `₱299`, `₱379`, `₱499`) above one focused detail panel; no four stacked cards
-- [ ] Selection stays synchronized with the Bill Estimator and the reservation forms
-- [ ] Tab keyboard support (arrow keys), `role="tablist"` semantics
-- [ ] Layout fits the 4 tiers without wrapping pills
+- [x] **Desktop (`lg:grid-cols-12`):** poster-style row ledger on the left (circular skillet photo, brush price badge, tag and list per row) with a sticky active-menu spotlight on the right
+- [x] **Mobile and tablet:** four compact tabs (`₱199`, `₱299`, `₱379`, `₱499`) above one focused detail panel; no four stacked cards
+- [x] Selection stays synchronized with the Bill Estimator and the reservation forms
+- [x] Tab keyboard support (arrows, Home, End), `role="tablist"` semantics
+- [x] Layout fits the 4 tiers without wrapping pills
+- [x] `TierExplorer` moved out of the narrow column (full `6xl` width); duplicate font imports removed, uses shared `font-brush` and `font-chunky`
+- [ ] Visual check at 390px (tabs switch one panel) and 1280px (ledger row click updates spotlight, estimator dropdown and Reserve button)
+- [x] Inclusions text in `lib/tier-data.ts` matches the table above (checked 2026-12-01)
+- [ ] Cosmetic: the "Placeholder photo" label may clip in the 112px circles; goes away with real photos
 
 **Files:** `TierExplorer.tsx`, `lib/site-data.ts`, booking components
 **Commit:** `design: redesign menu and package comparison`
 
 ## Phase 6: Group bill estimator
 
-- [ ] Horizontal editorial strip: menu dropdown plus two steppers (`Adults (Regular Rate)`, `Kids 4ft & Below (50% Off)`)
-- [ ] Bidirectional sync with the active menu in `TierExplorer`
-- [ ] Itemized line, e.g. `4 Adults × ₱199 = ₱796`, and a prominent crimson total
-- [ ] `Reserve This Group →` passes menu, adults and kids into the reservation flow
-- [ ] No "No hidden service charge" claim (unverified)
+**Status:** built in Block E, wrapper widened to `max-w-4xl`. Kids count is not passed to the reservation flow yet (Phase 9).
 
-Verify: one adult; many adults; one kid; many kids (50% math); never zero total guests; all four tiers.
+- [x] Horizontal editorial strip: menu dropdown plus two steppers (`Adults (Regular Rate)`, `Kids 4ft & Below (50% Off)`)
+- [x] Bidirectional sync with the active menu in `TierExplorer`
+- [x] Itemized line, e.g. `4 Adults × ₱199 = ₱796`, and a prominent crimson total
+- [x] `Reserve This Group →` passes menu, adults and kids into the reservation flow (done in Phase 9)
+- [x] No "No hidden service charge" claim (unverified)
+- [x] Square hairline fields, 44px tap targets, adults minimum 1
+
+Verify: one adult; many adults; one kid; many kids (50% math); never zero total guests; all four tiers. Expected totals (kid price is tier × 50%, rounded):
+
+| Menu | Adults | Kids | Total |
+|---|---|---|---|
+| ₱199 | 1 | 0 | ₱199 |
+| ₱199 | 4 | 0 | ₱796 |
+| ₱299 | 2 | 1 | ₱748 (kid ₱150) |
+| ₱379 | 1 | 3 | ₱949 (kid ₱190) |
+| ₱499 | 3 | 2 | ₱1,997 (kid ₱250) |
+
+- [ ] All five rows checked in the browser
+- [ ] Adults minus disabled at 1; dropdown and tabs/ledger sync both ways; Reserve This Group opens the drawer with the right menu and guest count
 
 **File:** `BillEstimator.tsx`
 **Commit:** `design: refine group bill estimator`
@@ -222,23 +283,28 @@ Verify: one adult; many adults; one kid; many kids (50% math); never zero total 
 
 Approved list, in order: `01` Tofu, `02` Pipino, `03` Kimchi, `04` Fishcake, `05` Potato Marble, `06` Corn, `07` Sweet Banana, `08` Atchara, `09` Japchae.
 
-- [ ] Heading with a dark brush pill: `Side Dishes • Refillable with every menu`
-- [ ] Mobile and tablet: horizontal snap-scroll strip with keyboard-accessible previous/next buttons
-- [ ] Desktop: 3×3 grid, `4:3` photos, `01`-`09` index tags
-- [ ] No invented descriptions. Keep the existing placeholder wording marked as placeholder until the owner supplies real text.
-- [ ] No emojis
+**Status:** built in Block E.
+
+- [x] Heading with a dark brush banner: `Side Dishes • Refillable with every menu`
+- [x] Mobile and tablet: horizontal snap-scroll strip with keyboard-accessible previous/next buttons (honors reduced motion)
+- [x] Desktop: 3×3 grid, `4:3` photos, `01`-`09` index tags; `SideDishes` moved to the wide container
+- [x] No invented descriptions. The `DESCRIPTIONS` map is empty (the owner has not confirmed what Potato Marble or Sweet Banana are). Add approved text one line per dish.
+- [x] No emojis, no tofu icon
+- [ ] Visual check: 390px strip and arrows, 1280px 3×3 grid with arrows hidden, Tab reaches both arrows and Enter scrolls
 
 **File:** `SideDishes.tsx`
 **Commit:** `design: redesign side dish presentation`
 
 ## Phase 8: Promo and loyalty card
 
+**Status:** committed as `4139794` (Block F plus `LatticeCorner.tsx`). `tsc`, build and brand check pass. Browser checks below are not yet reported.
+
 ### 8.1 Promo banner
 
-- [ ] Dark brown banner, lattice corner (`aria-hidden`), tag reading `First 50 Customers`
-- [ ] Headline: **50% off for the First 50 Customers**
-- [ ] `Inquire via Messenger` copies a short inquiry note to the clipboard, then opens the chat
-- [ ] Gated by `PROMO_ACTIVE`. No dates, no scope, no per-head or dine-in claims.
+- [x] Dark brown banner, lattice corner (`aria-hidden`), tag reading `First 50 Customers` (written, unverified)
+- [x] Headline: **50% off for the First 50 Customers**, subline "Ask our staff for the promo details."
+- [ ] `Inquire via Messenger` opens the booking drawer with the promo preselected (built). Copy-then-open is finished in Phase 9.
+- [x] Gated by `PROMO_ACTIVE`. No dates, no scope, no per-head or dine-in claims. No fire emoji, no "Opening Offer" or "Limited Promo".
 
 ### 8.2 Interactive 3D loyalty card preview
 
@@ -280,10 +346,26 @@ Technical:
 - [ ] `prefers-reduced-motion`: disable tilt and glare animation, keep the instant Front/Back toggle working
 - [ ] Check performance impact; Lighthouse performance should stay near 99
 
-**Files:** `Loyalty.tsx`, `StampCard.tsx`, `lib/site-data.ts`
+Layout:
+
+- [x] `Loyalty` in the wide container: text left, card right at `lg`
+
+Checks still to run once the build passes:
+
+- [ ] Desktop: hover tilt and glare, drag rotates, double-click flips, Flip Card and Reset View work, both buttons reachable by Tab
+- [ ] Phone 390px: horizontal swipe rotates, vertical swipe still scrolls the page, double-tap flips, logo and 12 positions fit without clipping
+- [ ] Reduced motion: no tilt or animation, flip is instant
+- [ ] Promo button opens the drawer with the promo selected
+- [ ] Front glare may look faint on parchment; strengthen if so
+- [ ] Logo sizing assumes `Logo` fills a relative `h-9` wrapper; if wrong, send `Logo.tsx`
+- [ ] Lighthouse performance stays near 99
+
+**Files:** `Loyalty.tsx`, `StampCard.tsx`, `LatticeCorner.tsx` (new), `lib/site-data.ts`
 **Commit:** `design: implement interactive 3D loyalty card and promo banner`
 
 ## Phase 9: Location and honest Messenger inquiry
+
+**Status:** committed as `721af80`. `tsc`, build and brand check pass; browser checks not yet reported. Changes `reservation.ts` (adults, kids and notes replace the pax string), `booking-context.ts`, `BookButton.tsx`, `BookingProvider.tsx`, `BookingDialogs.tsx`, `ReservationForm.tsx`, `Location.tsx`, `Footer.tsx`, `page.tsx` and `BillEstimator.tsx`, and appends `ADDRESS_FULL`, `ADDRESS_SHORT` and `MAPS_URL` to `lib/site-data.ts` so the address is no longer hardcoded in components. The inline form and the drawer share one `ReservationForm`; they do not share typed values.
 
 Location:
 
@@ -293,13 +375,15 @@ Location:
 
 Messenger flow:
 
+- [ ] Pass adults and kids separately from `BillEstimator` through the booking context into `reservation.ts` (deferred from Phase 6)
+- [ ] Finish the promo inquiry as copy-then-open (see 1.3 #12)
 - [ ] Inline form and modal/drawer share one `ReservationForm` and stay in sync
 - [ ] Live message preview that updates as the guest types name, date, time, menu, adults, kids (4ft and below) and optional notes
 - [ ] Time slots exactly as in `lib/reservation.ts` (no new 11:00 PM slot)
 - [ ] `Copy & Open Messenger` copies the message, opens the chat, and shows two honest steps: paste and send in Messenger, then wait for staff to reply to confirm
 - [ ] No fake reference numbers. Wording stays "not reserved yet" until staff replies.
 
-**Files:** `Location.tsx`, `ReservationForm.tsx`, `BookingDialogs.tsx`, `reservation.ts`, `lib/contact.ts`
+**Files:** `Location.tsx`, `Footer.tsx`, `BookingProvider.tsx`, `BookButton.tsx`, `ReservationForm.tsx`, `BookingDialogs.tsx`, `reservation.ts`, `lib/contact.ts`
 **Commit:** `design: improve location and reservation conversion`
 
 ## Phase 10: Responsive verification
@@ -315,6 +399,8 @@ Zero horizontal overflow, legible type, clean spacing at:
 
 ## Phase 11: Accessibility, SEO, performance
 
+**Verified 2026-12-01:** Lighthouse mobile and desktop both 100/100/100/100 (desktop FCP/LCP 0.2 s, mobile 0.9 s, TBT 70 ms). `robots.txt` allows `/`, blocks `/r/` and `/api/`. Home has a canonical and OG tags, no `noindex`, and the JSON-LD script. `/r/*` returns `noindex`. **Before launch:** the canonical and OG image URLs currently use `https://refill.fluxpoint-os.com` (the test host); set `SITE_URL` to the real marketing domain in Phase 13.
+
 - [ ] Heading hierarchy `h1` to `h3`; contrast on parchment/brown/caramel pairs (caramel never used for small body text)
 - [ ] Descriptive `alt` on photos; `aria-hidden` on lattice and glare layers
 - [ ] Keyboard access: tabs, steppers, side-dish controls, card Flip/Reset, modal (ESC and focus management)
@@ -327,10 +413,22 @@ Zero horizontal overflow, legible type, clean spacing at:
 
 ## Phase 12: Full regression
 
-- [ ] Marketing: menu tabs and rows, estimator math, side dish scroll, promo inquiry, card tilt/drag/flip/reset, Messenger copy and open
-- [ ] Refill app: `/r/[token]`, open and closed table states, order submission, double-tap guard, kitchen order creation, status polling
+- [ ] Marketing at 390px and 1280px, on a clean build (`Remove-Item -Recurse -Force .next; npm run build`):
+  - [ ] Hero buttons: `See the 4 Menus` scrolls to the tabs; `Reserve via Messenger` opens the drawer
+  - [ ] Tabs and ledger switch all four menus; spotlight, estimator dropdown and every Reserve button follow
+  - [ ] Estimator totals: ₱199 × 4 adults = ₱796; ₱299, 2 adults + 1 kid = ₱748; ₱379, 1 adult + 3 kids = ₱949; ₱499, 3 adults + 2 kids = ₱1,997; adults never below 1
+  - [ ] Side dish strip (mobile) and 3×3 grid (desktop)
+  - [ ] Promo button opens the drawer with the promo selected
+  - [ ] Card tilt, drag, double-tap flip, Flip Card, Reset View
+  - [ ] Reservation from the drawer and the inline form: live preview, Copy & Open Messenger copies and opens, "not reserved yet" wording
+  - [ ] Visual scan: no UNLIMITED/UNLI/Hangul/Korean outside the logo image
+- [ ] Refill app (LuxeSamG test account only, never the new business):
+  - [ ] Open table `/r/[token]` loads; ordering works; double-tap guard prevents a duplicate
+  - [ ] Kitchen receives the order; status polling updates
+  - [ ] Closed table redirects to `/`; invalid token shows "QR code not valid"
+  - [ ] Refill pages look unchanged (site CSS does not leak)
 - [ ] Brand-rule check (see section 5) returns zero hits
-- [ ] `npx tsc --noEmit`, lint, and `npm run build` pass
+- [ ] `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass
 
 **Commit:** `test: verify marketing and refill application`
 
@@ -384,12 +482,15 @@ The logo image is excluded because it is a binary file. If `Korean` or `Unlimite
 
 Already built on `marketing-site` and verified: four tiers from the poster, side dishes carousel, bill estimator (kids 50%), 12-stamp preview card, 50% first-50 promo behind `PROMO_ACTIVE`, hours 4:00 PM – 12:00 AM, logo as an image, brown/caramel theme with Lilita One and Caveat Brush, Messenger copy-and-open flow, SEO/OG/JSON-LD/robots, closed-table redirect, Lighthouse 99/100/100/100. Phases 3-9 are visual rework on top of this, not new functionality.
 
+Redesign progress as of 2026-12-01: menus (Phase 5), estimator (6) and side dishes (7) are built; Phase 8 is committed (`4139794`); Phase 9 is committed (`721af80`).
+
 ---
 
 # 9. OWNER CONFIRMATION LIST (nothing here is verified)
 
 - [ ] Prices: ₱199 / ₱299 / ₱379 / ₱499 and `RESTRICTIONS:` vs `UPGRADES:` wording
-- [ ] Nine side dish names and real descriptions
+- [ ] Nine side dish names and real descriptions (what Potato Marble and Sweet Banana are; nothing is shown until confirmed)
+- [ ] Menu inclusions text in `lib/tier-data.ts` matches the poster table (₱199 and ₱299 with cheese and enoki at 1 serving; ₱379 and ₱499 with refills)
 - [ ] Kids 4ft and below at 50% off (not on the poster)
 - [ ] Hours 4:00 PM – 12:00 AM daily
 - [ ] Address (currently kept as in `site-data.ts`)

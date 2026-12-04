@@ -47,9 +47,9 @@ export const TIER_CARDS: TierCard[] = [
   },
   {
     price: 499,
-    tab: "All Beef",
-    title: "All Beef",
-    option: "All Beef",
+    tab: "All Meat",
+    title: "All Meat",
+    option: "All Meat",
     features: [
       "Refill lettuce & rice",
       "Refill side dishes",

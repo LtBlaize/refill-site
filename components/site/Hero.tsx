@@ -47,7 +47,7 @@ export default function Hero() {
             </div>
             <div>
               <dt className={statValue}>{TIERS.length} Menus</dt>
-              <dd className={statLabel}>Pork to All Beef</dd>
+              <dd className={statLabel}>Pork to All Meat</dd>
             </div>
             <div>
               <dt className={statValue}>{SIDE_DISHES.length} Side Dishes</dt>

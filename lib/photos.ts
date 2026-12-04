@@ -29,7 +29,7 @@ export const PHOTOS = {
   "menu-199": { src: null, alt: "Pork platter", label: "Pork platter (199)", ratio: "1 / 1" },
   "menu-299": { src: null, alt: "Pork and chicken platter", label: "Pork and chicken platter (299)", ratio: "1 / 1" },
   "menu-379": { src: null, alt: "Pork, chicken and beef platter", label: "Pork, chicken and beef platter (379)", ratio: "1 / 1" },
-  "menu-499": { src: null, alt: "All beef platter", label: "All beef platter (499)", ratio: "1 / 1" },
+  "menu-499": { src: null, alt: "All meat platter", label: "All meat platter (499)", ratio: "1 / 1" },
   "side-tofu": { src: null, alt: "Tofu side dish", label: "Tofu", ratio: "4 / 3" },
   "side-pipino": { src: null, alt: "Pipino side dish", label: "Pipino", ratio: "4 / 3" },
   "side-kimchi": { src: null, alt: "Kimchi side dish", label: "Kimchi", ratio: "4 / 3" },

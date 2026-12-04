@@ -25,7 +25,7 @@ export const TIERS = [
   { price: 199, name: "Pork" },
   { price: 299, name: "Pork and Chicken" },
   { price: 379, name: "Pork, Chicken and Beef" },
-  { price: 499, name: "All Beef" },
+  { price: 499, name: "All Meat" },
 ] as const;
 
 export const SIDE_DISHES = [

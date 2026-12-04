@@ -19,7 +19,7 @@ const MAX_QTY = 3;
 const COOLDOWN_SECONDS = 60;
 const POLL_MS = 3000;
 const LONG_WAIT_MS = 60_000;
-const GIVE_UP_MS = 120_000;
+const GIVE_UP_MS = 600_000;
 
 const MESSAGES: Record<Exclude<Phase, "idle" | "sending">, { tone: "ok" | "info" | "warn"; text: string }> = {
   waiting: { tone: "info", text: "Sent to the kitchen. Waiting for confirmation…" },
@@ -101,7 +101,7 @@ export default function RefillForm({
         return;
       }
       if (elapsed >= LONG_WAIT_MS) setPhase("waiting_long");
-      timer = setTimeout(tick, POLL_MS);
+      timer = setTimeout(tick, elapsed >= LONG_WAIT_MS ? 10_000 : POLL_MS);
     }
 
     timer = setTimeout(tick, 1500);

@@ -1,6 +1,8 @@
 import BookButton from "./BookButton";
 import LatticeCorner from "./LatticeCorner";
-import StampCard from "./StampCard";
+import LoyaltyCard3D from "./LoyaltyCard3D";
+import cardFront from "@/public/loyalty/card-front.png";
+import cardBack from "@/public/loyalty/card-back.png";
 import { PROMO_ACTIVE } from "@/lib/site-data";
 import { PROMO_VALUE } from "@/lib/reservation";
 
@@ -42,7 +44,7 @@ export default function Loyalty() {
             Join and get a welcome voucher
           </a>
         </div>
-        <StampCard />
+        <LoyaltyCard3D front={cardFront} back={cardBack} />
       </div>
     </section>
   );

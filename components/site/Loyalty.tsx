@@ -38,6 +38,9 @@ export default function Loyalty() {
           <p className="mt-3 max-w-md text-sm text-charcoal-muted">
             This is a preview of the in-store card, not an online stamp tracker. Reward details are confirmed at the restaurant.
           </p>
+          <a href="https://fluxpoint-crm-three.vercel.app/join/samgyupbob" className="btn-primary mt-6 w-full sm:w-auto">
+            Join and get a welcome voucher
+          </a>
         </div>
         <StampCard />
       </div>

@@ -11,7 +11,7 @@ export const SITE = {
 
 // Owner promo: 50% off for the first 50 customers. Set to false when the 50 are gone.
 // Scope of the discount (per head? all tiers? dine-in?) and dates are still unconfirmed.
-export const PROMO_ACTIVE = true;
+export const PROMO_ACTIVE = false; // promos are now managed in the CRM
 
 export const NAV = [
   { href: "#tiers", label: "Menu" },

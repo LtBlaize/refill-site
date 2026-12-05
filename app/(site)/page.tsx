@@ -9,6 +9,9 @@ import Location from "@/components/site/Location";
 import MobileNav from "@/components/site/MobileNav";
 import TierExplorer from "@/components/site/TierExplorer";
 
+// Refresh owner promos from the CRM about once a minute.
+export const revalidate = 60;
+
 export default function SiteHome() {
   return (
     <BookingProvider>

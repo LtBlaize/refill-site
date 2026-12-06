@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getContext, type Context } from "@/lib/refill";
 import RefillForm from "./RefillForm";
 
@@ -35,12 +36,7 @@ export default async function RefillPage({ params }: { params: Promise<{ token: 
     return <Notice title="QR code not valid" text="This QR code isn't valid. Please ask your server." />;
   }
   if (ctx.kind === "closed") {
-    return (
-      <Notice
-        title={`Table ${ctx.tableNumber}`}
-        text="This table isn't open yet. Please ask your server."
-      />
-    );
+    redirect("/");
   }
   if (ctx.items.length === 0) {
     return (

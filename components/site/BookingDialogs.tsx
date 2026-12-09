@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Modal from "./Modal";
 import ReservationForm from "./ReservationForm";
-import { messengerUrl, smsUrl } from "@/lib/contact";
+import { smsUrl } from "@/lib/contact";
+import { ShortAddress, useCrm } from "./crm-context";
 import type { FormDefaults, ReservationRequest } from "@/lib/reservation";
-import { ADDRESS_SHORT } from "@/lib/site-data";
 
 export function BookingDialog({
   open,
@@ -31,7 +31,7 @@ export function BookingDialog({
           <h3 id="booking-title" className="font-display text-2xl uppercase leading-none text-charcoal">
             Book a Grill Table
           </h3>
-          <p className="text-[11px] text-charcoal-muted">{ADDRESS_SHORT}</p>
+          <p className="text-[11px] text-charcoal-muted"><ShortAddress /></p>
         </div>
         <button
           type="button"
@@ -61,7 +61,7 @@ export function RequestDialog({
     setCopy("idle");
   }, [request]);
 
-  const messenger = messengerUrl();
+  const { messengerLink: messenger } = useCrm();
   const sms = request ? smsUrl(request.message) : null;
 
   async function copyMessage() {

@@ -4,14 +4,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useBooking } from "./booking-context";
 import {
   PROMO_VALUE,
-  TIER_CHOICES,
-  TIME_SLOTS,
   buildMessage,
   todayISO,
   tierValue,
   type FormDefaults,
 } from "@/lib/reservation";
-import { PROMO_ACTIVE } from "@/lib/site-data";
+import { PESO, PROMO_ACTIVE } from "@/lib/site-data";
+import { menuLabel } from "@/lib/menus";
+import { useCrm } from "./crm-context";
 import { MAX_ADULTS, MAX_KIDS } from "@/lib/tier-data";
 
 const field = "block h-11 w-full min-w-0 max-w-full border border-charcoal/40 bg-cream-light px-3.5 text-sm text-charcoal";
@@ -28,12 +28,15 @@ export default function ReservationForm({
   defaults: FormDefaults;
 }) {
   const { submit, selectedTier } = useBooking();
+  const { menus, timeSlots } = useCrm();
   const inline = variant === "inline";
 
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [today, setToday] = useState("");
-  const [time, setTime] = useState("7:00 PM");
+  const [pickedTime, setTime] = useState("7:00 PM");
+  const slotList = useCrm().timeSlots;
+  const time = slotList.includes(pickedTime) ? pickedTime : slotList[0];
   const [adults, setAdults] = useState(defaults.adults);
   const [kids, setKids] = useState(defaults.kids);
   const [tier, setTier] = useState(defaults.tier);
@@ -50,8 +53,8 @@ export default function ReservationForm({
 
   // The inline form follows the menu picked in the menu section.
   useEffect(() => {
-    if (inline) setTier(tierValue(selectedTier));
-  }, [inline, selectedTier]);
+    if (inline) setTier(tierValue(menus, selectedTier));
+  }, [inline, menus, selectedTier]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -123,9 +126,9 @@ export default function ReservationForm({
             Time Slot *
           </label>
           <select id={id("time")} value={time} onChange={(e) => setTime(e.target.value)} className={`${field} font-medium`}>
-            {TIME_SLOTS.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.value}
+            {timeSlots.map((s) => (
+              <option key={s} value={s}>
+                {s}
               </option>
             ))}
           </select>
@@ -137,9 +140,9 @@ export default function ReservationForm({
           Preferred Menu
         </label>
         <select id={id("tier")} value={tier} onChange={(e) => setTier(e.target.value)} className={`${field} font-semibold`}>
-          {TIER_CHOICES.map((t) => (
-            <option key={t.value} value={t.value}>
-              {inline ? t.long : t.short}
+          {menus.map((m) => (
+            <option key={m.price} value={menuLabel(m)}>
+              {inline ? `${m.title} (${PESO}${m.amount} / head)` : `${PESO}${m.amount} ${m.title}`}
             </option>
           ))}
           {!inline && PROMO_ACTIVE && <option value={PROMO_VALUE}>First 50 Promo</option>}

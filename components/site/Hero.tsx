@@ -1,12 +1,14 @@
 import BookButton from "./BookButton";
 import Photo from "./Photo";
 import Smoke from "./Smoke";
-import { ADDRESS_SHORT, PESO, SIDE_DISHES, TIERS } from "@/lib/site-data";
+import { PESO, SIDE_DISHES } from "@/lib/site-data";
+import { getBusiness } from "@/lib/crm";
 
 const statValue = "font-display text-lg uppercase leading-none tracking-wide text-orange sm:text-4xl";
 const statLabel = "mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-parchment/75 sm:text-xs";
 
-export default function Hero() {
+export default async function Hero() {
+  const biz = await getBusiness();
   return (
     <section id="hero" className="surface-dark relative isolate flex min-h-[calc(100svh-4.75rem)] flex-col overflow-hidden">
       <div className="absolute inset-0 -z-20">
@@ -22,7 +24,7 @@ export default function Hero() {
             <span className="h-2 w-2 rounded-full bg-orange" aria-hidden="true" />
             Unlimited Korean BBQ
           </span>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-caramel-tint/80">{ADDRESS_SHORT}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-caramel-tint/80">{biz.shortAddress}</p>
         </div>
 
         <h1 className="mt-5 font-display text-[clamp(3.2rem,8vw,7.5rem)] uppercase leading-[0.94] tracking-[0.005em] text-parchment">
@@ -37,7 +39,7 @@ export default function Hero() {
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href="#tiers" className="btn-primary inline-flex w-full items-center justify-center sm:w-auto">
-            See the {TIERS.length} Menus
+            See the {biz.menus.length} Menus
           </a>
           <BookButton className="btn-tertiary w-full sm:w-auto">Reserve via Messenger</BookButton>
         </div>
@@ -46,13 +48,13 @@ export default function Hero() {
           <div className="px-2">
             <dt className={statValue}>
               Starts at {PESO}
-              {TIERS[0].price}
+              {biz.startsAt ?? Math.min(...biz.menus.map((m) => m.amount))}
             </dt>
-            <dd className={statLabel}>Pork menu</dd>
+            <dd className={statLabel}>{biz.menus.reduce((a, b) => (b.amount < a.amount ? b : a)).title} menu</dd>
           </div>
           <div className="px-2">
-            <dt className={statValue}>{TIERS.length} Menus</dt>
-            <dd className={statLabel}>Pork to All Meat</dd>
+            <dt className={statValue}>{biz.menus.length} Menus</dt>
+            <dd className={statLabel}>{biz.menus[0].title} to {biz.menus[biz.menus.length - 1].title}</dd>
           </div>
           <div className="px-2">
             <dt className={statValue}>{SIDE_DISHES.length} Side Dishes</dt>

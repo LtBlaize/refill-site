@@ -1,4 +1,4 @@
-import { PESO, TIERS } from "./site-data";
+import { mergeMenus, menuLabel, type Menu } from "./menus";
 import type { TierPrice } from "./tier-data";
 
 export type ReservationInput = {
@@ -17,12 +17,6 @@ export type FormDefaults = { tier: string; adults: number; kids: number };
 
 export const PROMO_VALUE = "50% Off Promo (First 50)";
 
-export const TIER_CHOICES = TIERS.map((t) => ({
-  value: `${t.name} (${PESO}${t.price})`,
-  short: `${PESO}${t.price} ${t.name}`,
-  long: `${t.name} (${PESO}${t.price} / head)`,
-}));
-
 export const TIME_SLOTS = [
   { value: "4:00 PM", long: "4:00 PM (Opening)" },
   { value: "5:30 PM", long: "5:30 PM (Early Dinner)" },
@@ -31,12 +25,11 @@ export const TIME_SLOTS = [
   { value: "10:00 PM", long: "10:00 PM (Night Grill)" },
 ];
 
-export function tierValue(price: TierPrice): string {
-  const t = TIERS.find((x) => x.price === price) ?? TIERS[1];
-  return `${t.name} (${PESO}${t.price})`;
+export function tierValue(menus: Menu[], id: TierPrice): string {
+  return menuLabel(menus.find((m) => m.price === id) ?? menus[0]);
 }
 
-export const DEFAULT_FORM: FormDefaults = { tier: tierValue(299), adults: 4, kids: 0 };
+export const DEFAULT_FORM: FormDefaults = { tier: tierValue(mergeMenus(), 299), adults: 4, kids: 0 };
 
 // Local calendar date (not UTC), so mornings in PH don't show yesterday.
 export function todayISO(): string {

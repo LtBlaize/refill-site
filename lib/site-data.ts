@@ -6,7 +6,6 @@ export const SITE = {
   hours: "4:00 PM\u201312:00 AM",
   opens: "16:00",
   closes: "24:00",
-  branch: "Brgy. Dila, Santa Rosa",
 } as const;
 
 // Owner promo: 50% off for the first 50 customers. Set to false when the 50 are gone.
@@ -19,13 +18,6 @@ export const NAV = [
   { href: "#side-dishes", label: "Side Dishes" },
   { href: "#loyalty", label: "Rewards" },
   { href: "#location", label: "Location" },
-] as const;
-
-export const TIERS = [
-  { price: 199, name: "Pork" },
-  { price: 299, name: "Pork and Chicken" },
-  { price: 379, name: "Pork, Chicken and Beef" },
-  { price: 499, name: "All Meat" },
 ] as const;
 
 export const SIDE_DISHES = [
@@ -42,4 +34,3 @@ export const SIDE_DISHES = [
 export const ADDRESS_FULL = "364 National Highway 1, Brgy. Dila, Santa Rosa, Laguna";
 export const ADDRESS_SHORT = "Brgy. Dila, Santa Rosa, Laguna";
 export const MAPS_URL = "https://maps.google.com/?q=364+National+Highway+1+Brgy+Dila+Santa+Rosa+Laguna";
-export const ADDRESS_STREET = "364 National Highway 1, Brgy. Dila";

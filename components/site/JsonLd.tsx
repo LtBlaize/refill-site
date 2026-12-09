@@ -1,15 +1,16 @@
-import { ADDRESS_STREET, SITE } from "@/lib/site-data";
+import { getBusiness } from "@/lib/crm";
 
-export default function JsonLd() {
+export default async function JsonLd() {
+  const biz = await getBusiness();
   const data = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: "Samgyupbob",
     servesCuisine: "Grilled pork, chicken and beef",
-    priceRange: "\u20B1199-\u20B1499",
+    priceRange: `\u20B1${Math.min(...biz.menus.map((m) => m.amount))}-\u20B1${Math.max(...biz.menus.map((m) => m.amount))}`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: ADDRESS_STREET,
+      streetAddress: biz.address.split(",").slice(0, 2).join(",").trim(),
       addressLocality: "Santa Rosa",
       addressRegion: "Laguna",
       addressCountry: "PH",
@@ -18,8 +19,8 @@ export default function JsonLd() {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: SITE.opens,
-        closes: SITE.closes,
+        opens: biz.opens,
+        closes: biz.closes,
       },
     ],
   };

@@ -1,13 +1,14 @@
-import { messageLink } from "@/lib/contact";
+﻿import { messageLink } from "@/lib/contact";
 import Photo from "./Photo";
 import ReservationForm from "./ReservationForm";
 import { DEFAULT_FORM } from "@/lib/reservation";
-import { ADDRESS_FULL, MAPS_URL, SITE } from "@/lib/site-data";
+import { getBusiness } from "@/lib/crm";
 
 const term = "text-xs font-extrabold uppercase tracking-[0.18em] text-charcoal-muted";
 
-export default function Location() {
-  const messageHref = messageLink();
+export default async function Location() {
+  const biz = await getBusiness();
+  const messageHref = biz.messengerLink || messageLink();
   return (
     <section id="location" className="scroll-mt-20">
       <div className="mb-8">
@@ -27,18 +28,18 @@ export default function Location() {
           <dl className="mt-10 space-y-5">
             <div>
               <dt className={term}>Address</dt>
-              <dd className="mt-1 text-base text-charcoal">{ADDRESS_FULL}</dd>
+              <dd className="mt-1 text-base text-charcoal">{biz.address}</dd>
             </div>
             <div>
               <dt className={term}>Hours</dt>
               <dd className="mt-1 text-base text-charcoal">
-                <strong>{SITE.hours}</strong> Daily
+                <strong>{biz.hoursText}</strong> Daily
               </dd>
             </div>
           </dl>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <a href={biz.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Google Maps {"\u2197"}
             </a>
             {messageHref && (

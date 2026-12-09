@@ -3,7 +3,8 @@
 import { useState } from "react";
 import BookButton from "./BookButton";
 import { PESO } from "@/lib/site-data";
-import { KID_DISCOUNT, MAX_ADULTS, MAX_KIDS, TIER_CARDS, type TierPrice } from "@/lib/tier-data";
+import { MAX_ADULTS, MAX_KIDS, type TierPrice } from "@/lib/tier-data";
+import { useCrm } from "./crm-context";
 
 const money = (n: number) => `${PESO}${n.toLocaleString("en-US")}`;
 
@@ -62,9 +63,11 @@ export default function BillEstimator({
   const [adults, setAdults] = useState(4);
   const [kids, setKids] = useState(0);
 
+  const { menus, kidDiscountPercent } = useCrm();
+  const amount = menus.find((m) => m.price === tier)?.amount ?? tier;
   const pax = adults + kids;
-  const kidPrice = Math.round(tier * KID_DISCOUNT);
-  const total = adults * tier + kids * kidPrice;
+  const kidPrice = Math.round((amount * (100 - kidDiscountPercent)) / 100);
+  const total = adults * amount + kids * kidPrice;
 
   return (
     <div className="border-2 border-charcoal bg-cream-light p-5 shadow-soft sm:p-8">
@@ -82,16 +85,16 @@ export default function BillEstimator({
             onChange={(e) => onTierChange(Number(e.target.value) as TierPrice)}
             className="hairline block h-11 w-full min-w-0 bg-cream px-3.5 text-sm font-bold text-charcoal"
           >
-            {TIER_CARDS.map((c) => (
+            {menus.map((c) => (
               <option key={c.price} value={c.price}>
-                {`${c.option} \u2014 ${PESO}${c.price}`}
+                {`${c.option} \u2014 ${PESO}${c.amount}`}
               </option>
             ))}
           </select>
         </div>
 
         <Stepper label="Adults (Regular Rate)" noun="adults" value={adults} min={1} max={MAX_ADULTS} onChange={setAdults} />
-        <Stepper label="Kids 4ft & Below (50% Off)" noun="kids" value={kids} min={0} max={MAX_KIDS} onChange={setKids} />
+        <Stepper label={kidDiscountPercent > 0 ? `Kids 4ft & Below (${kidDiscountPercent}% Off)` : "Kids 4ft & Below"} noun="kids" value={kids} min={0} max={MAX_KIDS} onChange={setKids} />
       </div>
 
       <div className="hairline-t mt-5 flex flex-wrap items-end justify-between gap-4 pt-4">
@@ -104,7 +107,7 @@ export default function BillEstimator({
           </p>
           <div className="mt-1 space-y-0.5 text-xs text-charcoal-muted">
             <p>
-              {adults} {adults === 1 ? "Adult" : "Adults"} {"\u00D7"} {money(tier)} = {money(adults * tier)}
+              {adults} {adults === 1 ? "Adult" : "Adults"} {"\u00D7"} {money(amount)} = {money(adults * amount)}
             </p>
             {kids > 0 && (
               <p>

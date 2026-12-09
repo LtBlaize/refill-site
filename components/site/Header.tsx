@@ -1,8 +1,10 @@
 import BookButton from "./BookButton";
 import Logo from "./Logo";
-import { NAV, SITE } from "@/lib/site-data";
+import { NAV } from "@/lib/site-data";
+import { getBusiness } from "@/lib/crm";
 
-export default function Header() {
+export default async function Header() {
+  const biz = await getBusiness();
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-cream-light">Skip to content</a>
@@ -27,7 +29,7 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <p className="hidden border-l-2 border-charcoal/25 pl-5 text-xs font-bold uppercase tracking-wider text-charcoal-muted lg:block">{SITE.hours}</p>
+          <p className="hidden border-l-2 border-charcoal/25 pl-5 text-xs font-bold uppercase tracking-wider text-charcoal-muted lg:block">{biz.hoursText}</p>
           <BookButton className="btn-primary px-5! py-2.5! text-sm">Reserve</BookButton>
         </div>
       </div>

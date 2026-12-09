@@ -7,7 +7,8 @@ import { useBooking } from "./booking-context";
 import Photo from "./Photo";
 import type { PhotoKey } from "@/lib/photos";
 import { PESO } from "@/lib/site-data";
-import { TIER_CARDS, type TierPrice } from "@/lib/tier-data";
+import type { TierPrice } from "@/lib/tier-data";
+import { useCrm } from "./crm-context";
 
 const slot = (p: TierPrice) => `menu-${p}` as PhotoKey;
 const tagFor = (p: TierPrice) => (p >= 379 ? "Upgrades:" : "Restrictions:");
@@ -15,7 +16,8 @@ const tagFor = (p: TierPrice) => (p >= 379 ? "Upgrades:" : "Restrictions:");
 export default function TierExplorer() {
   const { selectedTier: tier, setSelectedTier: setTier } = useBooking();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const order = TIER_CARDS.map((c) => c.price);
+  const { menus } = useCrm();
+  const order = menus.map((c) => c.price);
 
   function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
     const i = order.indexOf(tier);
@@ -52,7 +54,7 @@ export default function TierExplorer() {
               onKeyDown={onTabKey}
               className="grid grid-cols-2 gap-3 lg:col-span-5 lg:grid-cols-1 lg:gap-0 lg:border-t lg:border-parchment/15"
             >
-              {TIER_CARDS.map((c, i) => {
+              {menus.map((c, i) => {
                 const on = c.price === tier;
                 return (
                   <button
@@ -77,7 +79,7 @@ export default function TierExplorer() {
                   >
                     <span className={`block font-display leading-none ${on ? "text-orange" : "text-parchment"}`}>
                       <span className="mr-0.5 align-top text-xl sm:text-2xl">{PESO}</span>
-                      <span className="text-4xl sm:text-5xl lg:text-6xl">{c.price}</span>
+                      <span className="text-4xl sm:text-5xl lg:text-6xl">{c.amount}</span>
                     </span>
                     <span className="mt-2 block text-[11px] font-extrabold uppercase leading-tight tracking-wider text-parchment/80 sm:text-xs">
                       {c.title}
@@ -90,7 +92,7 @@ export default function TierExplorer() {
             {/* Display stage: all four photos stay mounted and cross-fade */}
             <div className="lg:col-span-7">
               <div className="relative aspect-[4/3] overflow-hidden border border-parchment/15 bg-ember-deep">
-                {TIER_CARDS.map((c) => {
+                {menus.map((c) => {
                   const on = c.price === tier;
                   return (
                     <div
@@ -106,7 +108,7 @@ export default function TierExplorer() {
                 })}
               </div>
 
-              {TIER_CARDS.map((c) => (
+              {menus.map((c) => (
                 <div
                   key={c.price}
                   id={`tier-panel-${c.price}`}
@@ -122,7 +124,7 @@ export default function TierExplorer() {
                     </div>
                     <p className="whitespace-nowrap leading-none text-orange">
                       <span className="font-display text-2xl">{PESO}</span>
-                      <span className="font-display text-5xl sm:text-6xl">{c.price}</span>
+                      <span className="font-display text-5xl sm:text-6xl">{c.amount}</span>
                       <span className="ml-2 text-[10px] font-semibold uppercase tracking-widest text-parchment/70">per person</span>
                     </p>
                   </div>

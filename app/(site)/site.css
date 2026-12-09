@@ -1,43 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  /* Poster palette */
-  --color-parchment: #F5ECE0;
-  --color-parchment-light: #FAF4EB;
-  --color-parchment-deep: #EADBC8;
-  --color-brown: #2D150E;
-  --color-brown-soft: #4E2A1E;
-  --color-brown-muted: #7A5648;
+  /* Poster palette (brand colors, unchanged) */
+  --color-parchment: #F5EFE6;
+  --color-parchment-light: #FBF7F1;
+  --color-parchment-deep: #EAE0D2;
+  --color-brown: #181411;
+  --color-brown-soft: #3A302A;
+  --color-brown-muted: #6E625A;
   --color-caramel: #C18852;
   --color-caramel-dark: #9D6735;
   --color-caramel-tint: #E7D1B8;
-  --color-crimson: #A6131D;
-  --color-crimson-dark: #820E16;
+  --color-crimson: #9E1B1B;
+  --color-crimson-dark: #7E1414;
   --color-crimson-tint: #F3D8D6;
 
+  /* Dark section tones: the same brown family, pushed deeper for the "ember" sections.
+     Use caramel / caramel-tint for text and accents on these; crimson is for button fills only. */
+  --color-ember: #12100E;
+  --color-ember-deep: #0C0A09;
+  --color-ember-raised: #241914;
+
   /* Existing names, re-pointed to the poster palette so components keep working */
-  --color-cream: #F5ECE0;
-  --color-cream-light: #FAF4EB;
-  --color-cream-dark: #EADBC8;
+  --color-cream: #F5EFE6;
+  --color-cream-light: #FBF7F1;
+  --color-cream-dark: #EAE0D2;
 
-  --color-charcoal: #2D150E;
-  --color-charcoal-light: #4E2A1E;
-  --color-charcoal-muted: #7A5648;
+  --color-charcoal: #181411;
+  --color-charcoal-light: #3A302A;
+  --color-charcoal-muted: #6E625A;
 
-  --color-terracotta: #A6131D;
-  --color-terracotta-hover: #820E16;
-  --color-terracotta-ink: #820E16;
-  --color-terracotta-soft: #F3D8D6;
+  --color-terracotta: #D9531E;
+  --color-terracotta-hover: #B8420F;
+  --color-terracotta-ink: #A8390F;
+  --color-terracotta-soft: #F9DFD2;
 
   --color-gold: #C18852;
   --color-gold-light: #E7D1B8;
   --color-gold-dark: #9D6735;
-  --color-beef: #A6131D;
+  --color-beef: #9E1B1B;
+  --color-orange: #D9531E;
+  --color-orange-dark: #B8420F;
 
+  /* Type: Anton (condensed poster display + prices), Plus Jakarta Sans (body), Caveat Brush (script accent) */
   --font-sans: var(--font-jakarta), sans-serif;
-  --font-display: var(--font-outfit), sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
   --font-brush: var(--font-caveat-brush), cursive;
-  --font-chunky: var(--font-lilita), sans-serif;
+  --font-chunky: var(--font-anton), "Arial Narrow", Impact, sans-serif;
 
   --shadow-soft: 0 10px 30px -5px rgb(45 21 14 / 0.08);
   --shadow-card: 0 4px 20px -2px rgb(45 21 14 / 0.06);
@@ -54,9 +63,25 @@
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-crimson);
+    outline: 2px solid var(--color-orange);
     outline-offset: 2px;
   }
+
+  /* Anton has one weight. Stop browsers faking bold on the existing font-extrabold / font-black classes. */
+  .font-display,
+  .font-chunky {
+    font-synthesis: none;
+  }
+
+  /* Poster-style headings. CSS only: the words in the page are untouched. */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  :where(h2, h3, h4).font-display {
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+  }
+
   /* Subtle paper grain, inline SVG (no network request) */
   body {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -113,37 +138,77 @@
   box-shadow: 0 0 0 3px var(--color-cream), 0 0 0 4px rgb(45 21 14 / 0.2);
 }
 
-/* Buttons: primary = crimson (Reserve), secondary = brown, tertiary = hairline */
+/* Dark "ember" surface for the dark sections (used from Phase 2 on).
+   Text is parchment, focus rings turn light, and the tertiary button flips to a light outline. */
+@utility surface-dark {
+  background-color: var(--color-ember);
+  color: var(--color-parchment);
+  & :focus-visible { outline-color: var(--color-caramel-tint); }
+  & .btn-tertiary { border-color: rgb(245 236 224 / 0.55); color: var(--color-parchment); }
+  & .btn-tertiary:hover { background: var(--color-parchment); color: var(--color-ember); }
+}
+
+/* Buttons: sharp poster corners, 44px touch targets.
+   primary = crimson (Reserve), secondary = brown, tertiary = outline */
 @utility btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: 0.75rem; padding: 0.875rem 1.5rem;
-  background: var(--color-crimson); color: #fff;
-  font-family: var(--font-display); font-weight: 700;
-  transition: background-color 0.15s, transform 0.15s;
-  &:hover { background: var(--color-crimson-dark); }
-  &:active { transform: scale(0.98); }
+  min-height: 2.75rem;
+  border-radius: 2px; padding: 0.875rem 1.5rem;
+  background: var(--color-orange); color: #fff;
+  font-family: var(--font-sans); font-weight: 800; font-size: 0.875rem;
+  line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+  box-shadow: 0 10px 24px -12px rgb(217 83 30 / 0.7);
+  transition: background-color 0.2s, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s;
+  &:hover { background: var(--color-orange-dark); transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgb(217 83 30 / 0.8); }
+  &:active { transform: translateY(0) scale(0.98); }
+  &:disabled { box-shadow: none; transform: none; }
 }
 @utility btn-secondary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: 0.75rem; padding: 0.875rem 1.5rem;
+  min-height: 2.75rem;
+  border-radius: 2px; padding: 0.875rem 1.5rem;
   background: var(--color-charcoal); color: var(--color-cream-light);
-  font-family: var(--font-display); font-weight: 700;
-  transition: background-color 0.15s, transform 0.15s;
-  &:hover { background: var(--color-charcoal-light); }
-  &:active { transform: scale(0.98); }
+  font-family: var(--font-sans); font-weight: 800; font-size: 0.875rem;
+  line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+  transition: background-color 0.2s, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover { background: var(--color-charcoal-light); transform: translateY(-2px); }
+  &:active { transform: translateY(0) scale(0.98); }
 }
 @utility btn-tertiary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: 0.75rem; padding: 0.875rem 1.5rem;
-  border: 1px solid rgb(45 21 14 / 0.3); color: var(--color-charcoal);
-  font-family: var(--font-display); font-weight: 700;
-  transition: background-color 0.15s, transform 0.15s;
-  &:hover { background: var(--color-cream-dark); }
-  &:active { transform: scale(0.98); }
+  min-height: 2.75rem;
+  border-radius: 2px; padding: 0.875rem 1.5rem;
+  border: 1.5px solid rgb(45 21 14 / 0.55); color: var(--color-charcoal);
+  font-family: var(--font-sans); font-weight: 800; font-size: 0.875rem;
+  line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+  transition: background-color 0.2s, color 0.2s, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover { background: var(--color-charcoal); color: var(--color-cream-light); transform: translateY(-2px); }
+  &:active { transform: translateY(0) scale(0.98); }
+}
+
+/* Scroll reveal with no JavaScript: add the `reveal` class to a block (used from Phase 3 on).
+   Browsers without scroll-driven animation, and users who prefer reduced motion, just see the content. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* iOS Safari: stop native date input from overflowing its grid cell */

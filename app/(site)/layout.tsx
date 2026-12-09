@@ -1,16 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat_Brush, Lilita_One, Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Caveat_Brush, Plus_Jakarta_Sans } from "next/font/google";
 import "./site.css";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-outfit",
-});
-
+// latin-ext is included so the peso sign (U+20B1) can render in the page font where the font has it.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-jakarta" });
+const anton = Anton({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-anton" });
 const brush = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-caveat-brush" });
-const chunky = Lilita_One({ subsets: ["latin"], weight: "400", variable: "--font-lilita" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -35,11 +30,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${jakarta.variable} ${outfit.variable} ${brush.variable} ${chunky.variable}`}
+      className={`scroll-smooth ${jakarta.variable} ${anton.variable} ${brush.variable}`}
     >
-      <body className="bg-cream font-sans text-charcoal antialiased pb-[calc(6rem+env(safe-area-inset-bottom))] selection:bg-terracotta selection:text-white md:pb-12">
+      <body className="bg-cream font-sans text-charcoal antialiased selection:bg-terracotta selection:text-white">
         {children}
       </body>
     </html>
   );
 }
+

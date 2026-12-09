@@ -14,8 +14,8 @@ import {
 import { PROMO_ACTIVE } from "@/lib/site-data";
 import { MAX_ADULTS, MAX_KIDS } from "@/lib/tier-data";
 
-const field = "hairline block h-11 w-full min-w-0 max-w-full bg-cream-light px-3.5 text-sm text-charcoal";
-const label = "mb-1 block text-xs font-bold uppercase tracking-wider text-charcoal-muted";
+const field = "block h-11 w-full min-w-0 max-w-full border border-charcoal/40 bg-cream-light px-3.5 text-sm text-charcoal";
+const label = "mb-1 block text-xs font-extrabold uppercase tracking-[0.14em] text-charcoal-muted";
 
 const ADULT_OPTIONS = Array.from({ length: MAX_ADULTS }, (_, i) => i + 1);
 const KID_OPTIONS = Array.from({ length: MAX_KIDS + 1 }, (_, i) => i);
@@ -194,7 +194,7 @@ export default function ReservationForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Celebration, seating request, allergies"
-          className="hairline block w-full min-w-0 max-w-full bg-cream-light px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/90"
+          className="block w-full min-w-0 max-w-full border border-charcoal/40 bg-cream-light px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/90"
         />
       </div>
 

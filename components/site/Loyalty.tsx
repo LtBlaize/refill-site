@@ -3,7 +3,21 @@ import LoyaltyCard3D from "./LoyaltyCard3D";
 import cardFront from "@/public/loyalty/card-front.png";
 import cardBack from "@/public/loyalty/card-back.png";
 
-export default function Loyalty() {
+const OFFERS_URL = "https://crm.fluxpoint-os.com/api/site/samgyupbob";
+
+async function getVoucherEnabled(): Promise<boolean> {
+  try {
+    const res = await fetch(OFFERS_URL, { next: { revalidate: 60 } });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { voucherEnabled?: boolean };
+    return data.voucherEnabled === true;
+  } catch {
+    return false;
+  }
+}
+
+export default async function Loyalty() {
+  const voucherEnabled = await getVoucherEnabled();
   return (
     <section id="loyalty" className="scroll-mt-20 space-y-12">
       <Promos />
@@ -31,17 +45,21 @@ export default function Loyalty() {
             ))}
           </div>
 
-          <div className="surface-dark mt-3 flex max-w-md items-center gap-4 p-4">
-            <span className="font-display text-5xl leading-none text-orange">50%</span>
-            <div>
-              <p className="font-display text-lg uppercase leading-tight text-parchment">Off</p>
-              <p className="text-xs font-semibold uppercase tracking-wider text-parchment/75">Kids 4ft &amp; Below</p>
+          {voucherEnabled && (
+            <div className="surface-dark mt-3 flex max-w-md items-center gap-4 p-4">
+              <span className="font-display text-5xl leading-none text-orange">50%</span>
+              <div>
+                <p className="font-display text-lg uppercase leading-tight text-parchment">Off</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-parchment/75">Kids 4ft &amp; Below</p>
+              </div>
             </div>
-          </div>
+          )}
 
-          <a href="https://crm.fluxpoint-os.com/join/samgyupbob" className="btn-primary mt-6 w-full sm:w-auto">
-            Join and get a welcome voucher
-          </a>
+          {voucherEnabled && (
+            <a href="https://crm.fluxpoint-os.com/join/samgyupbob" className="btn-primary mt-6 w-full sm:w-auto">
+              Join and get a welcome voucher
+            </a>
+          )}
         </div>
 
         <div className="corner-brackets relative bg-cream-dark/70 px-4 py-10">

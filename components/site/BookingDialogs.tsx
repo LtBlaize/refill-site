@@ -24,11 +24,11 @@ export function BookingDialog({
       onClose={onClose}
       labelledBy="booking-title"
       variant="sheet"
-      panelClassName="max-h-[92dvh] w-full max-w-md overflow-y-auto bg-cream-light p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl"
+      panelClassName="max-h-[92dvh] w-full max-w-md overflow-y-auto border-t-4 border-orange bg-cream-light p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl"
     >
       <div className="hairline-b mb-4 flex items-center justify-between pb-3">
         <div>
-          <h3 id="booking-title" className="font-display text-lg font-extrabold text-charcoal">
+          <h3 id="booking-title" className="font-display text-2xl uppercase leading-none text-charcoal">
             Book a Grill Table
           </h3>
           <p className="text-[11px] text-charcoal-muted">{ADDRESS_SHORT}</p>
@@ -80,12 +80,12 @@ export function RequestDialog({
       onClose={onClose}
       labelledBy="request-title"
       variant="center"
-      panelClassName="max-h-[92vh] w-full max-w-sm overflow-y-auto border-t-4 border-crimson bg-cream-light p-6 text-left shadow-2xl"
+      panelClassName="max-h-[92vh] w-full max-w-sm overflow-y-auto border-t-4 border-orange bg-cream-light p-6 text-left shadow-2xl"
     >
       {request && (
         <>
-          <span className="font-brush text-2xl leading-none text-crimson">Almost done</span>
-          <h3 id="request-title" className="mt-1 font-display text-2xl font-black text-charcoal">
+          <span className="font-brush text-2xl leading-none text-terracotta-ink">Almost done</span>
+          <h3 id="request-title" className="mt-1 font-display text-3xl uppercase leading-none text-charcoal">
             Send Your Request
           </h3>
           <p className="mt-1 text-xs text-charcoal-muted">

@@ -25,7 +25,7 @@ function Stepper({
   return (
     <div>
       <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-charcoal-muted">{label}</p>
-      <div className="hairline flex h-11 items-center justify-between bg-cream-light">
+      <div className="hairline flex h-11 items-center justify-between bg-cream">
         <button
           type="button"
           onClick={() => onChange(Math.max(min, value - 1))}
@@ -67,9 +67,9 @@ export default function BillEstimator({
   const total = adults * tier + kids * kidPrice;
 
   return (
-    <div className="hairline-t hairline-b py-6">
-      <h3 className="font-display text-lg font-extrabold text-charcoal">Group Bill Estimator</h3>
-      <p className="text-xs text-charcoal-muted">Pick a menu and add your group to see the estimated total.</p>
+    <div className="border-2 border-charcoal bg-cream-light p-5 shadow-soft sm:p-8">
+      <h3 className="font-display text-3xl uppercase leading-none text-charcoal sm:text-4xl">Group Bill Estimator</h3>
+      <p className="mt-2 text-xs text-charcoal-muted">Pick a menu and add your group to see the estimated total.</p>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[1.6fr_1fr_1fr]">
         <div className="min-w-0">
@@ -80,7 +80,7 @@ export default function BillEstimator({
             id="calc-tier"
             value={tier}
             onChange={(e) => onTierChange(Number(e.target.value) as TierPrice)}
-            className="hairline block h-11 w-full min-w-0 bg-cream-light px-3.5 text-sm font-bold text-charcoal"
+            className="hairline block h-11 w-full min-w-0 bg-cream px-3.5 text-sm font-bold text-charcoal"
           >
             {TIER_CARDS.map((c) => (
               <option key={c.price} value={c.price}>
@@ -99,7 +99,7 @@ export default function BillEstimator({
           <p className="text-xs font-semibold text-charcoal-muted">
             Estimated total ({pax} {pax === 1 ? "guest" : "guests"})
           </p>
-          <p className="font-display text-3xl font-black text-crimson sm:text-4xl" aria-live="polite">
+          <p className="font-display text-4xl text-terracotta-ink sm:text-5xl" aria-live="polite">
             {money(total)}
           </p>
           <div className="mt-1 space-y-0.5 text-xs text-charcoal-muted">

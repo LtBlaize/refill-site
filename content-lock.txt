@@ -1,0 +1,60 @@
+# One exact string per line. `sgb content` checks each appears in the page text.
+# Lines starting with # are ignored. Add more as you find them on the live site.
+SAMGYUPBOB
+Skip to content
+Eat-all-you-can grilled pork, chicken and beef in Santa Rosa, Laguna. Lettuce, rice and side dishes are refillable with every menu.
+See the 4 Menus
+Reserve via Messenger
+Choose Your Menu
+Per head
+Pork and Chicken
+Pork, Chicken and Beef
+All Meat
+Restrictions:
+Upgrades:
+Refill lettuce & rice
+Refill side dishes
+Refill cheese
+Refill enoki mushroom
+Cheese: 1 serving
+Enoki mushroom: 1 serving
+Reserve this menu
+Group Bill Estimator
+Pick a menu and add your group to see the estimated total.
+Adults (Regular Rate)
+Kids 4ft & Below (50% Off)
+Reserve This Group
+Side Dishes
+Refillable with every menu
+Tofu
+Pipino
+Kimchi
+Fishcake
+Potato Marble
+Corn
+Sweet Banana
+Atchara
+Japchae
+First 50 Customer
+Grand Opening Promo
+50% OFF
+Inquire via Messenger
+12-Stamp Suki Card
+A physical card issued at the restaurant: 100 cards, 12 stamps, with rewards at stamp 6 and stamp 12.
+This is a preview of the in-store card, not an online stamp tracker. Reward details are confirmed at the restaurant.
+Join and get a welcome voucher
+Drag the card to rotate it
+Flip
+Reset
+Visit us in Laguna
+Location, Hours & Booking
+364 National Highway 1, Brgy. Dila, Santa Rosa, Laguna
+4:00 PM
+12:00 AM
+Google Maps
+Message Us
+Reserve Your Grill Table
+Send a request on Messenger. Your table is confirmed once our staff reply.
+Continue to Messenger
+This is the message we copy for you. Nothing is sent until you paste it into Messenger.
+Open Daily

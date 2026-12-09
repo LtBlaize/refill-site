@@ -1,5 +1,6 @@
 import SideDishes from "@/components/site/SideDishes";
 import BookingProvider from "@/components/site/BookingProvider";
+import Finale from "@/components/site/Finale";
 import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
@@ -17,24 +18,19 @@ export default function SiteHome() {
     <BookingProvider>
       <JsonLd />
       <Header />
-      <main id="main" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24 pt-5 md:pb-0">
+      <main id="main" className="scroll-mt-20">
         <Hero />
-        <div className="mt-10">
-          <TierExplorer />
-        </div>
-        <div className="mt-14">
-          <SideDishes />
-        </div>
-        <div className="mt-14">
+        <TierExplorer />
+        <SideDishes />
+        <div className="mx-auto max-w-6xl px-4 pb-20">
           <Loyalty />
+          <div className="mt-20">
+            <Location />
+          </div>
         </div>
-        <div className="mt-14">
-          <Location />
-        </div>
-        <div className="mx-auto mt-14 max-w-3xl">
-          <Footer />
-        </div>
+        <Finale />
       </main>
+      <Footer />
       <MobileNav />
     </BookingProvider>
   );

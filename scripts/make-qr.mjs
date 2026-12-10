@@ -9,6 +9,7 @@
 import { createClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
 import { mkdir, writeFile } from "node:fs/promises";
+const tableLabel = (n) => { const s = String(n ?? "").trim(); return /^\d+$/.test(s) ? `Table ${s}` : s || "Table"; };
 
 const { SUPABASE_URL, SUPABASE_SERVICE_KEY, SITE_URL, BUSINESS_ID } = process.env;
 if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY || !SITE_URL) {
@@ -107,14 +108,14 @@ for (const t of tables) {
   const token = tokens.get(t.id);
   if (!token) continue;
   const url = `${site}/r/${token}`;
-  links.push(`Table ${t.table_number}\t${url}`);
+  links.push(`${tableLabel(t.table_number)}\t${url}`);
   await QRCode.toFile(`out/qr/table-${safeName(t.table_number)}.png`, url, {
     errorCorrectionLevel: "M",
     width: 800,
     margin: 2,
   });
   const dataUrl = await QRCode.toDataURL(url, { errorCorrectionLevel: "M", width: 600, margin: 2 });
-  cards.push(`<section class="card"><h2>Table ${esc(t.table_number)}</h2><img src="${dataUrl}" alt="QR code for table ${esc(t.table_number)}"><p>Scan to order a refill</p></section>`);
+  cards.push(`<section class="card"><h2>${tableLabel(esc(t.table_number))}</h2><img src="${dataUrl}" alt="QR code for table ${esc(t.table_number)}"><p>Scan to order a refill</p></section>`);
 }
 
 const html = `<!doctype html>

@@ -1,4 +1,5 @@
 "use client";
+import { tableLabel } from "../../../../lib/table-label";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -170,7 +171,7 @@ export default function RefillForm({
   return (
     <main className="wrap">
       <header className="head">
-        <p className="eyebrow">Table {tableNumber}</p>
+        <p className="eyebrow">{tableLabel(tableNumber)}</p>
         <h1>Order a refill</h1>
         <p className="sub">Choose what you&apos;d like more of, then send it to the kitchen.</p>
       </header>

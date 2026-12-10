@@ -1,3 +1,4 @@
+import { tableLabel } from "../../../../lib/table-label";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getContext, type Context } from "@/lib/refill";
@@ -41,7 +42,7 @@ export default async function RefillPage({ params }: { params: Promise<{ token: 
   if (ctx.items.length === 0) {
     return (
       <Notice
-        title={`Table ${ctx.tableNumber}`}
+        title={`${tableLabel(ctx.tableNumber)}`}
         text="No refill items are available right now. Please ask your server."
       />
     );
